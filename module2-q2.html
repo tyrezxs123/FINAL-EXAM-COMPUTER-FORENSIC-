@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 (Q2 Mastery) — TEB3213 / TFB2143 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Module 2 &bull; Q2 Mastery</span>
+      </div>
+      <div class="topbar-right">
+        <span id="module-progress-text" class="progress-pill">0 / 6 studied (0%)</span>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Exam Question 2 Focus &bull; 20 Marks &bull; Weeks 2, 3, 5, 6, 7 &amp; 11 + Lab 5</span>
+      <h1>Module 2: 3 Core Principles, Process Diagrams, FTK Imager, Autopsy, Volatility &amp; Hashing</h1>
+      <p>
+        Master every high-yield topic for <strong>Question 2</strong>: the 3 Core Forensic Principles, the famous
+        15-mark Week 11 Slide 20 Mobile vs. Computer Forensics flowchart, Order of Volatility (RFC 3227),
+        forensic imaging vs. disk cloning, step-by-step FTK Imager (RAM + disk), Autopsy &amp; Volatility analysis,
+        and SHA-256 hash mismatch troubleshooting.
+      </p>
+      <div class="progress-track" style="margin-top: 1rem; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
+        <div id="module-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#127919; Q2 Exam Blueprint (Lecturer Tips + Past-Year Papers)</div>
+      <ul style="margin: 0.3rem 0 0; padding-left: 1.25rem;">
+        <li><strong>From Lecturer Voice Note &amp; TIPS.txt:</strong> <span class="kw">3 important principles</span> &bull; Diagrams from the last two lectures (<span class="kw">Week 11 Slide 20 Mobile vs. Computer diagram</span> &amp; Week 10 Network process) &bull; Steps of <span class="kw">FTK Imager</span> &amp; <span class="kw">Autopsy</span> + <span class="kw">last 2 lab activities</span> concepts (hashing &amp; verification).</li>
+        <li><strong>Matching Past Papers:</strong> <em>May 24 &amp; May 25 Q2b</em> (15-mark Mobile vs. Computer flowchart), <em>Jan 26 Q2a–c</em> (Order of Volatility, live vs. static, imaging vs. cloning, SHA-256 hash mismatch after mounting), <em>Jan 26 Q3–4</em> (Volatility <code>svchost.exe</code> in <code>AppData</code> &amp; Autopsy timeline), <em>May/Sep 24 &amp; May 25 Q5c</em> (FTK Imager RAM capture steps, 8 marks).</li>
+      </ul>
+    </div>
+
+    <div class="layout-with-toc">
+      <aside class="toc-sidebar" aria-label="Module 2 sections">
+        <h3 class="toc-title">On This Page</h3>
+        <ul class="toc-list">
+          <li><a href="#sec-2-1">2.1 The 3 Core Principles</a></li>
+          <li><a href="#sec-2-2">2.2 Mobile vs. Computer Flowchart</a></li>
+          <li><a href="#sec-2-3">2.3 Order of Volatility &amp; Live/Static</a></li>
+          <li><a href="#sec-2-4">2.4 Imaging vs. Cloning &amp; Methods</a></li>
+          <li><a href="#sec-2-5">2.5 FTK Imager, Autopsy &amp; Volatility</a></li>
+          <li><a href="#sec-2-6">2.6 Hashing, Mismatches &amp; Traps</a></li>
+          <li><a href="#sec-2-7">2.7 Practice Exam (40 Marks)</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- SECTION 2.1 -->
+        <section id="sec-2-1" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.1 The 3 Core Principles of Digital Forensics</h2>
+              <div class="slide-ref">Sources: Week 3 (Slide 16), TIPS.txt Q2 &amp; Lecturer Voice Note Q2</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m2_t1"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Your lecturer flagged the <strong>three core principles of digital forensics</strong> (Week 3 Slide 16) as a cornerstone of Q2.
+            Every technical action you take &mdash; from taping off a room to running <code>certutil</code> &mdash; exists to uphold these three pillars:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three Core Principles Triangle of Digital Forensics">
+              <polygon points="380,35 125,215 635,215" fill="#eff6ff" stroke="#1e40af" stroke-width="3"/>
+              <!-- Top Node -->
+              <rect x="245" y="14" width="270" height="62" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="380" y="38" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">1. Securing the Crime Scene</text>
+              <text x="380" y="57" text-anchor="middle" fill="#334155" font-size="11">Block access, document state, isolate Wi-Fi/Faraday</text>
+
+              <!-- Bottom Left Node -->
+              <rect x="20" y="168" width="270" height="68" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="155" y="193" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">2. Limiting Evidence Interaction</text>
+              <text x="155" y="212" text-anchor="middle" fill="#334155" font-size="11">Minimal touch, capture RAM cleanly, write-blockers</text>
+
+              <!-- Bottom Right Node -->
+              <rect x="470" y="168" width="270" height="68" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <text x="605" y="193" text-anchor="middle" fill="#854d0e" font-size="13" font-weight="700">3. Maintaining Chain of Custody</text>
+              <text x="605" y="212" text-anchor="middle" fill="#334155" font-size="11">Log exact sequence, timestamps, hashes &amp; handoffs</text>
+
+              <!-- Center Label -->
+              <rect x="305" y="116" width="150" height="36" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.5"/>
+              <text x="380" y="139" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Court Admissibility</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.1 &mdash; The 3 Core Principles of Digital Forensics (Week 3 Slide 16). If any single leg breaks, courtroom admissibility collapses.</div>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>1. <span class="kw">Securing the Crime Scene</span></strong>
+              Prohibit unauthorized people from touching keyboards/devices, photograph all screens, cables, and peripherals before moving anything, and cut wireless connectivity (Faraday bag / Airplane mode).
+            </div>
+            <div class="def-box">
+              <strong>2. <span class="kw">Limiting Evidence Interaction</span></strong>
+              Interact with original suspect devices as little as possible so volatile RAM, MACB timestamps, and unallocated sectors are not altered; always attach a hardware <span class="kw">write-blocker</span> before disk imaging.
+            </div>
+            <div class="def-box">
+              <strong>3. <span class="kw">Maintaining Chain of Custody</span></strong>
+              Document the exact chronological collection sequence, serial numbers, SHA-256 hashes, dates, times, and signed release/receive transfers from seizure to courtroom.
+            </div>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: The Three-Legged Jury Stool</div>
+            <p style="margin:0;">
+              Think of these three principles as a three-legged stool holding up your courtroom testimony:
+              (1) <em>Lock the room</em> so nobody wipes off fingerprints, (2) <em>wear gloves</em> so you don't add your own prints, and
+              (3) <em>sign the evidence locker logbook</em> so the judge knows the exhibit wasn't swapped overnight. Break any single leg and the entire case falls over!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 2.2 -->
+        <section id="sec-2-2" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.2 Key Slide Diagram: Mobile vs. Computer Forensics Flowchart (15 Marks!)</h2>
+              <div class="slide-ref">Sources: Week 11 (Slide 20), Week 10 (7-Stage Network Cycle), May 24 Q2b &amp; May 25 Q2b</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m2_t2"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Your lecturer warned: <em>&ldquo;Use the diagrams from the last two lectures.&rdquo;</em> The #1 diagram tested verbatim in past papers
+            (appearing twice in <strong>May 24 &amp; May 25 Q2b for 15 marks!</strong>) is <strong>Week 11 Slide 20</strong> comparing
+            <strong>Mobile Forensics</strong> and <strong>Computer Forensics</strong> workflows side by side. Memorize every box and arrow below:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 860 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Week 11 Slide 20 Mobile vs Computer Forensics Process Flowchart">
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+                </marker>
+              </defs>
+              <!-- Shared Identification Box -->
+              <rect x="14" y="20" width="185" height="275" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="106" y="45" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">1. Identification Process</text>
+              <rect x="28" y="60" width="157" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="106" y="79" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Start &amp; Victim Interview</text>
+              <rect x="28" y="98" width="157" height="32" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+              <text x="106" y="118" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="700">Mobile OR Computer?</text>
+              <rect x="28" y="138" width="157" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="106" y="157" text-anchor="middle" fill="#0f172a" font-size="11">Verify the Crime / Incident</text>
+              <rect x="28" y="176" width="157" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="106" y="195" text-anchor="middle" fill="#0f172a" font-size="11">Identify Resources &amp; Docs</text>
+              <rect x="28" y="214" width="157" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="106" y="233" text-anchor="middle" fill="#0f172a" font-size="11">Select Trusted Tools</text>
+              <rect x="28" y="252" width="157" height="30" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="106" y="271" text-anchor="middle" fill="#0f172a" font-size="11">Build Investigation Plans</text>
+
+              <!-- Arrows to branches -->
+              <line x1="199" y1="75" x2="235" y2="75" stroke="#1e40af" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="199" y1="225" x2="235" y2="225" stroke="#1e40af" stroke-width="2" marker-end="url(#arr2)"/>
+
+              <!-- Top Mobile Stream -->
+              <rect x="238" y="22" width="465" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="470" y="44" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">MOBILE FORENSICS TRACK (Single Stream)</text>
+              <rect x="252" y="58" width="132" height="44" rx="8" fill="#ffffff" stroke="#10b981"/>
+              <text x="318" y="77" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Collect Mobile Data</text>
+              <text x="318" y="93" text-anchor="middle" fill="#065f46" font-size="11">Tool: XRY</text>
+              <line x1="384" y1="80" x2="408" y2="80" stroke="#059669" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="411" y="58" width="122" height="44" rx="8" fill="#ffffff" stroke="#10b981"/>
+              <text x="472" y="77" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Hashing &amp;</text>
+              <text x="472" y="93" text-anchor="middle" fill="#334155" font-size="11">Verification</text>
+              <line x1="533" y1="80" x2="557" y2="80" stroke="#059669" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="560" y="58" width="130" height="44" rx="8" fill="#ffffff" stroke="#10b981"/>
+              <text x="625" y="77" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Analyze Mobile</text>
+              <text x="625" y="93" text-anchor="middle" fill="#065f46" font-size="11">Tool: XAMN</text>
+
+              <!-- Bottom Computer Dual Stream -->
+              <rect x="238" y="138" width="465" height="157" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="470" y="160" text-anchor="middle" fill="#3730a3" font-size="12.5" font-weight="700">COMPUTER FORENSICS TRACK (Dual Parallel Streams)</text>
+
+              <!-- Volatile subtrack -->
+              <rect x="252" y="172" width="132" height="48" rx="8" fill="#fff1f2" stroke="#e11d48"/>
+              <text x="318" y="192" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="700">Collect Volatile (RAM)</text>
+              <text x="318" y="208" text-anchor="middle" fill="#334155" font-size="10.5">Tool: FTK Imager</text>
+              <line x1="384" y1="196" x2="408" y2="196" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="411" y="172" width="122" height="48" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+              <text x="472" y="192" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Hash RAM Dump</text>
+              <text x="472" y="208" text-anchor="middle" fill="#334155" font-size="10.5">SHA-256 / MD5</text>
+              <line x1="533" y1="196" x2="557" y2="196" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="560" y="172" width="130" height="48" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+              <text x="625" y="192" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Analyze RAM</text>
+              <text x="625" y="208" text-anchor="middle" fill="#3730a3" font-size="10.5">Tool: Volatility</text>
+
+              <!-- Non-volatile subtrack -->
+              <rect x="252" y="232" width="132" height="48" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+              <text x="318" y="252" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="700">Collect Non-Volatile</text>
+              <text x="318" y="268" text-anchor="middle" fill="#334155" font-size="10.5">Tool: FTK Imager</text>
+              <line x1="384" y1="256" x2="408" y2="256" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="411" y="232" width="122" height="48" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+              <text x="472" y="252" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Hash Disk Image</text>
+              <text x="472" y="268" text-anchor="middle" fill="#334155" font-size="10.5">SHA-256 / MD5</text>
+              <line x1="533" y1="256" x2="557" y2="256" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="560" y="232" width="130" height="48" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+              <text x="625" y="252" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Analyze Disk</text>
+              <text x="625" y="268" text-anchor="middle" fill="#3730a3" font-size="10.5">Tool: Autopsy</text>
+
+              <!-- Converge to Final Report -->
+              <line x1="703" y1="80" x2="735" y2="145" stroke="#1e40af" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="703" y1="220" x2="735" y2="170" stroke="#1e40af" stroke-width="2" marker-end="url(#arr2)"/>
+              <rect x="738" y="102" width="110" height="110" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <text x="793" y="142" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Final</text>
+              <text x="793" y="160" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Report &amp;</text>
+              <text x="793" y="178" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Docs</text>
+              <text x="793" y="198" text-anchor="middle" fill="#475569" font-size="10">Shared Stage</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.2 &mdash; Mobile vs. Computer Forensics Investigation Flowchart (Week 11 Slide 20; 15-mark question in May 24 &amp; May 25).</div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Investigation Stage</th>
+                  <th>Mobile Forensics Path (Single Stream)</th>
+                  <th>Computer Forensics Path (Dual Stream)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Shared Identification</strong></td>
+                  <td colspan="2">Start &rarr; <span class="kw">Victim Interview</span> &rarr; Classify (<span class="kw">Mobile or Computer</span>) &rarr; <span class="kw">Verify Crime</span> &rarr; Resources &rarr; Select <span class="kw">Trusted Tools</span> &rarr; Build <span class="kw">Plans</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Collection &amp; Preservation</strong></td>
+                  <td>Single stream using <span class="kw">XRY</span> (Diagnose &rarr; Live / Dead Extraction inside Faraday bag) + Cryptographic Hash.</td>
+                  <td>Splits into TWO parallel tracks: <span class="kw">Volatile (RAM)</span> captured via FTK Imager + Hash, AND <span class="kw">Non-Volatile (Disk)</span> imaged via write-blocked FTK Imager + Hash.</td>
+                </tr>
+                <tr>
+                  <td><strong>Analysis</strong></td>
+                  <td>Analyze mobile extraction using <span class="kw">XAMN</span> (messages, SIM, app DBs, call logs).</td>
+                  <td>Analyze RAM dump using <span class="kw">Volatility</span>; analyze disk image using <span class="kw">Autopsy</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Shared Output</strong></td>
+                  <td colspan="2"><span class="kw">Documentation &amp; Final Report</span> (combining timelines, findings, hashes, and Chain of Custody for court).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2.3 -->
+        <section id="sec-2-3" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.3 Order of Volatility (RFC 3227) &amp; Live vs. Static Acquisition</h2>
+              <div class="slide-ref">Sources: Week 3 (S48), Week 5 (S06–09) &amp; Jan 26 Q2a</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m2_t3"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            In <strong>Jan 26 Q2a</strong>, first responders find a workstation powered on with suspected active malware.
+            If you immediately pull the power cord, everything in <span class="kw">RAM</span> disappears forever! You must acquire evidence
+            following the <span class="kw">Order of Volatility</span> &mdash; collecting the fastest-vanishing data first:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Order of Volatility Pyramid from Most Volatile to Least Volatile">
+              <polygon points="380,18 690,222 70,222" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="275" y="28" width="210" height="36" rx="7" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <text x="380" y="51" text-anchor="middle" fill="#9f1239" font-size="12" font-weight="700">1. CPU Registers &amp; Cache (Nanoseconds)</text>
+
+              <rect x="220" y="72" width="320" height="36" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+              <text x="380" y="95" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="700">2. System RAM (Processes, Encryption Keys, Passwords)</text>
+
+              <rect x="165" y="116" width="430" height="36" rx="7" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <text x="380" y="139" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="700">3. Active Network Connections, Routing Tables, ARP &amp; Temp Files</text>
+
+              <rect x="110" y="160" width="540" height="36" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="380" y="183" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">4. Non-Volatile Storage (SSD, HDD, USB Flash Drives &mdash; Write-Blocked)</text>
+
+              <rect x="55" y="204" width="650" height="34" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="380" y="226" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">5. Remote Logs, Archival Media, Optical Discs &amp; Physical Printouts (Least Volatile)</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.3 &mdash; Order of Volatility Pyramid (collect top-down: most fragile data first!).</div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Acquisition Mode</th>
+                  <th>When to Use</th>
+                  <th>Pros &amp; Risks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="kw">Live Acquisition</span></strong><br><em>(Powered-on PC)</em></td>
+                  <td>Suspected active malware/C2, full-disk encryption (BitLocker), or open network sessions in RAM.</td>
+                  <td>Rescues decryption keys, passwords &amp; injected processes before loss; slight OS footprint must be minimized &amp; documented.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Static Acquisition</span></strong><br><em>(Powered-off PC)</em></td>
+                  <td>System is already powered off, or after volatile RAM has been captured cleanly.</td>
+                  <td>Repeatable &amp; zero modification to original disk when routed through a hardware <span class="kw">write-blocker</span>; misses RAM contents.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2.4 -->
+        <section id="sec-2-4" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.4 Forensic Imaging vs. Disk Cloning &amp; 4 Acquisition Methods</h2>
+              <div class="slide-ref">Sources: Week 3 (S49), Week 6 (S15), Jan 25 Q2d &amp; Jan 26 Q2b</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m2_t4"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Comparison Factor</th>
+                  <th><span class="kw">Forensic Disk Image</span></th>
+                  <th><span class="kw">Disk Clone</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Output Created</strong></td>
+                  <td>One container file or segmented files (<span class="kw">Raw <code>.dd</code></span>, <span class="kw"><code>.E01</code></span>, <span class="kw">SMART</span>, <span class="kw">AFF</span>) holding a bit-for-bit copy.</td>
+                  <td>An exact physical hard-drive duplicate of the suspect drive onto another physical disk.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bootable?</strong></td>
+                  <td><strong>No</strong> &mdash; mounted read-only or opened inside Autopsy / FTK Imager.</td>
+                  <td><strong>Yes</strong> &mdash; immediately bootable just like the original computer drive.</td>
+                </tr>
+                <tr>
+                  <td><strong>Metadata &amp; Hashing</strong></td>
+                  <td>Embeds case numbers, examiner notes, timestamps &amp; built-in MD5/SHA-256 hashes (e.g., <code>.E01</code>).</td>
+                  <td>No forensic container metadata; harder to verify integrity continuously.</td>
+                </tr>
+                <tr>
+                  <td><strong>Best Forensic Use</strong></td>
+                  <td><strong>Preferred for courtroom &amp; lab analysis:</strong> easy to compress, clone working copies, and verify integrity.</td>
+                  <td>Practical for covert field swaps (leaving suspect unaware) or booting damaged hardware.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4 Data Collection Methods (Week 3 Slide 49) &amp; Formats</h3>
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>1. <span class="kw">Disk-to-Image</span> (Most Common)</strong>
+              Copies every bit/sector including deleted &amp; unallocated space into an image file (Raw <code>.dd</code>, EnCase <code>.E01</code>, SMART, AFF). Flexible, compressed, multiple copies.
+            </div>
+            <div class="def-box">
+              <strong>2. <span class="kw">Disk-to-Disk</span></strong>
+              Creates an exact sector duplicate onto another disk when imaging software fails or when disk geometry adjustments are needed.
+            </div>
+            <div class="def-box">
+              <strong>3. <span class="kw">Logical Disk-to-Disk / Data File</span></strong>
+              Captures only a specific partition/logical drive rather than an entire multi-terabyte RAID server array (time/size limit).
+            </div>
+            <div class="def-box">
+              <strong>4. <span class="kw">Sparse Data Copy</span></strong>
+              Extracts targeted folders/files (e.g., email PSTs only) when full imaging is legally restricted or practically impossible. Misses unallocated space!
+            </div>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Digital Vault vs. Spare House Key</div>
+            <p style="margin:0;">
+              A <strong>Disk Clone</strong> is like cutting a functional spare metal key &mdash; you can stick it straight into the front door (boot the PC).
+              A <strong>Forensic Image (<code>.E01</code>)</strong> is like sealing the entire crime scene inside a tamper-proof photograph album with signed labels
+              and serial numbers &mdash; you cannot live inside the album, but every detective and juror can inspect exact copies safely without touching the house!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 2.5 -->
+        <section id="sec-2-5" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.5 Tool Workflows: FTK Imager (Lab 5), Autopsy &amp; Volatility</h2>
+              <div class="slide-ref">Sources: Week 3 (S24–27, S50–56), Week 7 (S03–10), Lab 5, May 24/25 Q5c &amp; Jan 26 Q3–4</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m2_t5"> Mark as Studied
+            </label>
+          </div>
+
+          <h3>A. <span class="kw">FTK Imager</span> &mdash; 8-Mark RAM Capture + Lab 5 Integrity Steps</h3>
+          <ol>
+            <li><strong>Connect Sterile External Media:</strong> Never save captures onto the suspect <code>C:</code> drive (Lab 5 Step 1: avoid overwriting unallocated evidence!).</li>
+            <li><strong>Launch FTK Imager &amp; Capture RAM:</strong> Click <span class="kw">File &rarr; Capture Memory...</span>, browse to your clean external drive, name output <code>memdump.mem</code> (optionally tick <em>Include pagefile</em> and <em>Create AD1</em>), and click <strong>Capture Memory</strong>.</li>
+            <li><strong>Verify Hash &amp; Transfer (Lab 5):</strong> Generate original SHA-256 using <code>certutil -hashfile memdump.mem SHA256</code>, copy to your lab machine, re-run <code>certutil</code>, and run Windows <code>fc</code> compare to confirm zero transit corruption.</li>
+            <li><strong>Create Non-Volatile Disk Image:</strong> Click <span class="kw">File &rarr; Create Disk Image...</span> &rarr; choose <strong>Physical Drive</strong> &rarr; pick image format (<span class="kw">Raw (dd) / SMART / E01 / AFF</span>) &rarr; enter Case/Evidence/Examiner metadata &rarr; verify image hash upon completion.</li>
+          </ol>
+
+          <h3>B. <span class="kw">Autopsy</span> (The Sleuth Kit GUI &mdash; 7 Core Capabilities)</h3>
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Disk &amp; File Recovery</strong>
+              File System Analysis (NTFS, FAT, exFAT, HFS+, Ext4), <span class="kw">Deleted Data Recovery</span>, Data Carving, Hash Filtering (NSRL), and Keyword/Regex search.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Timeline Analysis</span> &amp; Artifacts</strong>
+              Chronologically plots file creation, modification, USB plug-in, browser history, email, and registry artifacts so investigators can reconstruct <em>Who, What, When, How</em> (Jan 26 Q4).
+            </div>
+          </div>
+
+          <h3>C. <span class="kw">Volatility</span> (Memory Forensics &mdash; 6 Exam Plugins)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Plugin</th>
+                  <th>What It Inspects</th>
+                  <th>Exam Case Clue (Jan 26 Q3 &amp; Week 7 S09)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>pslist</code> / <code>pstree</code></td>
+                  <td>Running processes &amp; Parent-Child hierarchy (PID / PPID)</td>
+                  <td>Spots <span class="kw">anomalous parent/path</span>: Jan 26 Q3 caught fake <code>svchost.exe</code> (PID 704) spawned by <code>explorer.exe</code> (PPID 388) inside <code>C:\Users\Admin\AppData\Roaming</code> instead of <code>System32</code> under <code>services.exe</code>!</td>
+                </tr>
+                <tr>
+                  <td><code>netscan</code> / <code>connscan</code></td>
+                  <td>Active TCP/UDP sockets, ports &amp; remote IPs</td>
+                  <td>Week 7 S09 caught malware <code>smsfwdr.exe</code> (PID 6336) opening TCP ports <code>443</code> / <code>8080</code> (<code>SYN_SENT</code>) to external C2 servers.</td>
+                </tr>
+                <tr>
+                  <td><code>cmdline</code></td>
+                  <td>Exact command-line arguments passed at launch</td>
+                  <td>Reveals PowerShell flags, malicious scripts, or hidden payload paths.</td>
+                </tr>
+                <tr>
+                  <td><code>malfind</code></td>
+                  <td>Hidden injected DLLs / shellcode in process memory</td>
+                  <td>Detects fileless malware &amp; code injection without a clean disk EXE.</td>
+                </tr>
+                <tr>
+                  <td><code>hivelist</code> / <code>filescan</code></td>
+                  <td>In-memory Registry hives &amp; open file handles</td>
+                  <td>Recovers volatile registry keys &amp; deleted file handles still cached in RAM.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2.6 -->
+        <section id="sec-2-6" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.6 Hash Verification, Mismatch Protocol &amp; Q2 Traps</h2>
+              <div class="slide-ref">Sources: Week 2 (S20), Lab 5 &amp; Jan 26 Q2c</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m2_t6"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="card card-example">
+            <div class="card-title">&#128269; Worked Example: Jan 26 Q2c &mdash; Hash Match on Transfer, Mismatch After Mounting</div>
+            <ul style="margin:0.2rem 0 0; padding-left:1.25rem;">
+              <li><strong>At Acquisition:</strong> <code>SHA-256 = A5F6B2C1...B54C8E12</code></li>
+              <li><strong>After Lab Transfer:</strong> <code>SHA-256 = A5F6B2C1...B54C8E12</code> &rarr; <strong>MATCH!</strong> Proves transit was bit-for-bit intact.</li>
+              <li><strong>After Mounting Image:</strong> <code>SHA-256 = 93B4C1D2...B54C8E12</code> &rarr; <strong>MISMATCH!</strong> Why? Even a single modified bit flips the entire hash (<span class="kw">avalanche effect</span>). The working image was likely mounted <strong>with write permissions</strong> (missing read-only flag/write-blocker), letting Windows indexing, antivirus, or user clicks write metadata.</li>
+              <li><strong>Immediate Remedy &amp; Court Impact:</strong> Integrity of the working copy is compromised &rarr; it would be ruled <strong>inadmissible</strong> in court. Discard the altered working copy immediately and make a fresh copy from the verified sealed backup (Lab 5 Step 8)!</li>
+            </ul>
+          </div>
+
+          <div class="card card-summary">
+            <div class="card-title">&#128203; Q2 One-Minute Memory Recap</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>3 Core Principles:</strong> 1) Secure Crime Scene &rarr; 2) Limit Evidence Interaction &rarr; 3) Maintain Chain of Custody.</li>
+              <li><strong>Week 11 S20 Diagram:</strong> Shared Identification &rarr; Mobile (<code>XRY &rarr; Hash &rarr; XAMN</code>) vs. Computer (Volatile <code>FTK Imager &rarr; Hash &rarr; Volatility</code> + Non-Volatile <code>FTK Imager &rarr; Hash &rarr; Autopsy</code>) &rarr; Final Report.</li>
+              <li><strong>Order of Volatility:</strong> Registers/Cache &rarr; RAM &rarr; Network/Processes &rarr; Disk/SSD &rarr; Backups.</li>
+              <li><strong>Imaging vs. Cloning:</strong> Image = container file (<code>.dd</code>/<code>.E01</code>), non-bootable, stores hashes &amp; metadata; Clone = physical bootable drive copy.</li>
+              <li><strong>Lab 5 Integrity:</strong> Capture to external USB (<code>File &rarr; Capture Memory</code>), verify via <code>certutil -hashfile &lt;file&gt; SHA256</code> &amp; <code>fc</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card card-trap">
+            <div class="card-title">&#9888;&#65039; Top 5 Q2 Exam Traps</div>
+            <ol style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Forgetting tool names on the Week 11 Slide 20 diagram:</strong> You MUST explicitly label <code>XRY</code> &amp; <code>XAMN</code> on Mobile, and <code>FTK Imager</code>, <code>Volatility</code> &amp; <code>Autopsy</code> on Computer!</li>
+              <li><strong>Shutting down a powered-on malware PC first:</strong> Pulling the plug destroys RAM (Order of Volatility violation); always capture live RAM before static disk imaging.</li>
+              <li><strong>Confusing <code>svchost.exe</code> normalcy:</strong> Legitimate <code>svchost.exe</code> runs in <code>C:\Windows\System32</code> spawned by <code>services.exe</code> &mdash; never in <code>AppData\Roaming</code> spawned by <code>explorer.exe</code>!</li>
+              <li><strong>Calling a hash mismatch &ldquo;minor corruption&rdquo;:</strong> Any mismatch proves alteration and destroys admissibility until reverted to the verified master backup.</li>
+              <li><strong>Saving FTK output onto suspect <code>C:</code>:</strong> Instant evidence contamination &mdash; always export to sterile external forensic storage.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 2.7: PRACTICE EXAM -->
+        <section id="sec-2-7" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>2.7 Past-Paper-Format Practice Questions (Q2 Style &mdash; 40 Marks)</h2>
+              <div class="slide-ref">Aligned to May 24/25 Q2b (15m Diagram), Jan 26 Q2–4 &amp; May 25 Q5c</div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar">
+            <span><strong>Instructions:</strong> Allocate ~36 minutes per 20-mark question and label every tool and hash step clearly.</span>
+            <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+          </div>
+
+          <!-- PRACTICE QUESTION 2A -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 2A &mdash; Volatility, Imaging, Volatility Plugins &amp; Hashing (Jan 26 Q2–Q3 Style)</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="q-stem">
+              <p style="margin:0;">
+                <strong>2A.</strong> First responders enter a laboratory workstation that is still powered on after an intrusion alert.
+                They capture a RAM dump onto a sterile external drive and image the SSD using FTK Imager (<code>SHA-256: A5F6B2C1...B54C8E12</code>).
+                During transport to the lab the hash remains identical, but after an analyst double-clicks and mounts the working image on a Windows machine,
+                its hash changes to <code>93B4C1D2...B54C8E12</code>. Meanwhile, running Volatility <code>pstree</code> on the RAM dump reveals:
+                <code>explorer.exe (PID 388) &rarr; svchost.exe (PID 704)</code> running from <code>C:\Users\Admin\AppData\Roaming\svchost.exe</code>.
+              </p>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> Using the <strong>Order of Volatility</strong>, explain why investigators must capture RAM before shutting down the workstation, listing <strong>FOUR (4)</strong> volatile items collected first.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>Justification (1m):</strong> Order of Volatility mandates acquiring the fastest-vanishing data first because power loss permanently erases volatile memory (registers/RAM).</p>
+                  <p><strong>4 Volatile Items Collected First (4m, 1m each):</strong> (1) CPU registers and cache; (2) System RAM contents (running processes, unencrypted passwords, BitLocker/encryption keys); (3) Active network connections, open ports &amp; routing/ARP tables; (4) Temporary files &amp; running service state before disk imaging.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Compare <strong>Forensic Disk Imaging</strong> and <strong>Disk Cloning</strong>, and state why forensic imaging is preferred for this courtroom investigation.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Format &amp; Bootability <span class="scheme-tag">2 marks</span>:</strong> Disk Cloning makes a physical, immediately bootable duplicate drive; Forensic Imaging produces a container/segment file (<code>.E01</code>, Raw <code>.dd</code>, AFF, SMART) that is non-bootable directly.</li>
+                    <li><strong>Metadata &amp; Integrity <span class="scheme-tag">2 marks</span>:</strong> Forensic images embed case metadata, timestamps, and cryptographic hashes (<code>SHA-256</code>/<code>MD5</code>) for easy multiple working copies; clones lack forensic containers.</li>
+                    <li><strong>Preference <span class="scheme-tag">1 mark</span>:</strong> Forensic imaging is preferred for court admissibility because it preserves deleted/unallocated sectors intact, supports compression/verification, and never touches the original evidence.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Explain what the <code>SHA-256</code> match during transport followed by the mismatch after mounting proves, identify the likely root cause, and state the corrective action.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Meaning <span class="scheme-tag">2 marks</span>:</strong> The identical hash proves zero alteration during transit; the subsequent mismatch proves the working copy was modified (even a 1-bit change invalidates SHA-256), destroying integrity &amp; admissibility.</li>
+                    <li><strong>Root Cause <span class="scheme-tag">1.5 marks</span>:</strong> Mounted without read-only protection/write-blocker, allowing OS indexing, filesystem journaling, or antivirus scans to write data.</li>
+                    <li><strong>Corrective Action <span class="scheme-tag">1.5 marks</span>:</strong> Discard the altered working copy immediately, revert to the verified sealed master backup, generate a fresh working copy, and verify its SHA-256 hash matches before mounting strictly read-only.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>d.</strong> Identify <strong>TWO (2)</strong> anomalies in the <code>svchost.exe (PID 704)</code> Volatility output and name <strong>THREE (3)</strong> additional Volatility plugins to investigate it further.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Two Anomalies <span class="scheme-tag">2 marks (1m each)</span>:</strong> (1) Executable path is <code>C:\Users\Admin\AppData\Roaming\</code> instead of legitimate <code>C:\Windows\System32\</code>; (2) Parent process is <code>explorer.exe (PID 388)</code> instead of legitimate <code>services.exe</code> (masquerading malware!).</li>
+                    <li><strong>Three Plugins <span class="scheme-tag">3 marks (1m each)</span>:</strong> <code>netscan</code> (check external C2 IPs/ports), <code>cmdline</code> (inspect launch arguments), and <code>malfind</code> (detect injected malicious code/DLLs).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- PRACTICE QUESTION 2B -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 2B &mdash; 3 Principles, Slide 20 Diagram &amp; FTK Imager Steps (May 25 Q2b + Q5c Style)</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> State and briefly explain the <strong>THREE (3)</strong> core principles of digital forensics that protect courtroom admissibility.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li><strong>Securing the Crime Scene <span class="scheme-tag">2 marks</span>:</strong> Prevent unauthorized access, photograph connections/screens, and disconnect wireless signals (Faraday/Airplane).</li>
+                    <li><strong>Limiting Evidence Interaction <span class="scheme-tag">2 marks</span>:</strong> Minimize direct interaction with original devices, capture volatile RAM safely, and apply hardware write-blockers prior to imaging.</li>
+                    <li><strong>Maintaining Chain of Custody <span class="scheme-tag">2 marks</span>:</strong> Document collection sequence, timestamps, hashes, and signed handler transfers continuously until trial.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Draw or outline the complete <strong>Mobile Forensics vs. Computer Forensics Investigation Process Diagram</strong> (Week 11 Slide 20), clearly naming all shared phases and branch-specific collection, hashing, and analysis tools.
+                </div>
+                <span class="marks-badge">[8 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li><strong>Shared Identification Phase <span class="scheme-tag">2 marks</span>:</strong> Start &rarr; Victim Interview &rarr; Decide Mobile or Computer &rarr; Verify Crime &rarr; Identify Resources &amp; Docs &rarr; Select Trusted Tools &rarr; Develop Plans.</li>
+                    <li><strong>Mobile Forensics Track <span class="scheme-tag">2 marks</span>:</strong> Collect Mobile Data (using <span class="kw">XRY</span>) &rarr; Cryptographic Hashing &rarr; Analyze Mobile Data (using <span class="kw">XAMN</span>) &rarr; Final Report.</li>
+                    <li><strong>Computer Forensics Track (Dual Stream) <span class="scheme-tag">3 marks</span>:</strong> Splits into <em>Volatile RAM</em> (<span class="kw">FTK Imager</span> &rarr; Hash &rarr; <span class="kw">Volatility</span>) AND <em>Non-Volatile Disk</em> (<span class="kw">FTK Imager</span> &rarr; Hash &rarr; <span class="kw">Autopsy</span>).</li>
+                    <li><strong>Shared Final Stage <span class="scheme-tag">1 mark</span>:</strong> Converge findings into Documentation &amp; Formal Forensic Report.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Outline the step-by-step procedure using <strong>FTK Imager</strong> and Lab 5 verification commands to capture volatile memory (RAM) from a live Windows PC safely.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li>Connect a sterile external USB/drive (never save captures to the suspect <code>C:</code> drive) <span class="scheme-tag">1 mark</span>.</li>
+                    <li>Run FTK Imager and select <strong>File &rarr; Capture Memory...</strong> <span class="scheme-tag">1.5 marks</span>.</li>
+                    <li>Set the external destination path, name the file (e.g., <code>memdump.mem</code>), optionally select <em>Include pagefile</em>, and click <strong>Capture Memory</strong> <span class="scheme-tag">1.5 marks</span>.</li>
+                    <li>Compute initial hash via <code>certutil -hashfile memdump.mem SHA256</code>, transfer to lab storage, rehash, and compare with <code>fc</code> to confirm zero tampering <span class="scheme-tag">2 marks</span>.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

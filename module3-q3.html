@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 (Q3 Mastery) — TEB3213 / TFB2143 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Module 3 &bull; Q3 Mastery</span>
+      </div>
+      <div class="topbar-right">
+        <span id="module-progress-text" class="progress-pill">0 / 6 studied (0%)</span>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Exam Question 3 Focus &bull; 20 Marks &bull; Weeks 1, 2, 3, 10 &amp; Lab 8</span>
+      <h1>Module 3: Cyber Attacks, Threat Model Triangle, Cloud/Email Verification &amp; Data Privacy</h1>
+      <p>
+        Master every requirement for <strong>Question 3</strong>: all 10 cybercrime types, Passive vs. Active network attacks (X.800 / RFC 4949),
+        drawing and analyzing the Threat Model Triangle (<code>Risk = Threats &times; Vulnerabilities</code>), solving the lecturer's
+        3-sub-suspect cloud/email verification case study, and enforcing UTP + external data privacy and secure evidence storage rules.
+      </p>
+      <div class="progress-track" style="margin-top: 1rem; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
+        <div id="module-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#127919; Q3 Exam Blueprint (Lecturer Tips + Voice Note)</div>
+      <ul style="margin: 0.3rem 0 0; padding-left: 1.25rem;">
+        <li><strong>From Lecturer Voice Note &amp; TIPS.txt:</strong> Memorize <span class="kw">all cyber attacks</span> &bull; Draw the <span class="kw">Threat Model triangle</span> and apply it to a case study &bull; <strong>3 sub-suspects</strong> storing data across <span class="kw">shared drives, OneDrive, Dropbox &amp; email</span> &mdash; explain how to verify activity &amp; trust (<span class="kw">Autopsy, SHA-256 hash values</span>) &bull; Identify key entities (<span class="kw">Student, Lecturer, University, External</span>) &bull; Enforce <span class="kw">data privacy</span> &amp; <span class="kw">secure storage</span> (no corruption, no deletion).</li>
+        <li><strong>Matching Past Papers:</strong> <em>May 25 Q3a</em> (cybercrimes &amp; attack categorization), <em>Sep 24 / Jan 25</em> (threat/risk concepts &amp; corporate/cloud verification), plus Lab 8 cloud/browser/hash verification.</li>
+      </ul>
+    </div>
+
+    <div class="layout-with-toc">
+      <aside class="toc-sidebar" aria-label="Module 3 sections">
+        <h3 class="toc-title">On This Page</h3>
+        <ul class="toc-list">
+          <li><a href="#sec-3-1">3.1 All 10 Cybercrime Types</a></li>
+          <li><a href="#sec-3-2">3.2 Passive vs. Active &amp; Email Attacks</a></li>
+          <li><a href="#sec-3-3">3.3 Threat Model Triangle &amp; Risk</a></li>
+          <li><a href="#sec-3-4">3.4 Cloud/Email Case Study (3 Suspects)</a></li>
+          <li><a href="#sec-3-5">3.5 Data Privacy &amp; Secure Storage</a></li>
+          <li><a href="#sec-3-6">3.6 Summary &amp; Exam Traps</a></li>
+          <li><a href="#sec-3-7">3.7 Practice Exam (40 Marks)</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- SECTION 3.1 -->
+        <section id="sec-3-1" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.1 All 10 Cybercrime Types to Memorize</h2>
+              <div class="slide-ref">Sources: Week 1 (Slides 6, 16–25), May 25 Q3a &amp; Lecturer Voice Note Q3</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m3_t1"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Your lecturer said directly: <em>&ldquo;Study all the cyber attacks. Memorise them.&rdquo;</em> First note from Week 1 Slide 6
+            that cybercrimes stem from two sources: <span class="kw">Internal threats</span> (malicious or careless insiders/employees) and
+            <span class="kw">External attacks</span> (outside hackers, competitors, or organized groups). Memorize all 10 cybercrime types:
+          </p>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cybercrime Type</th>
+                  <th>Meaning &amp; Mechanism</th>
+                  <th>Typical Forensic Artifacts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong><span class="kw">Identity Theft / Fraud</span></strong></td>
+                  <td>Stealing personally identifiable info (MyKad/SSN, bank/license IDs) to commit financial fraud in the victim's name.</td>
+                  <td>Browser autofill/cookies, phishing PDFs, keylogger logs, unauthorized login IP logs.</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><strong><span class="kw">Botnets</span></strong></td>
+                  <td>Network of malware-infected &ldquo;zombie&rdquo; computers controlled remotely by a <span class="kw">C2 server</span> to launch attacks/spam.</td>
+                  <td>Volatility <code>netscan</code> C2 IPs/ports, anomalous <code>svchost.exe</code>, firewall outbound beacons.</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><strong><span class="kw">Cyberstalking</span></strong></td>
+                  <td>Using email, messaging, or social platforms repeatedly to threaten, monitor, or harass a target online.</td>
+                  <td>Email headers (<code>ESMTP</code>/origin IP), chat SQLite DBs, mobile GPS/SMS evidence.</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><strong><span class="kw">Social Engineering</span></strong></td>
+                  <td>Psychologically manipulating humans (pretexting, urgency, authority) into disclosing passwords or approvals.</td>
+                  <td>Phone/email call logs, pretext emails, helpdesk reset tickets.</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><strong><span class="kw">Flood Attacks (DoS / DDoS)</span></strong></td>
+                  <td>Overwhelming a server or network bandwidth with traffic so legitimate users are denied service.</td>
+                  <td>Router/firewall NetFlow spikes, SYN flood PCAPs in Wireshark, web server logs.</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td><strong><span class="kw">Potentially Unwanted Programs (PUPs)</span></strong></td>
+                  <td>Bundled adware, spyware, dialers, or rogue utilities installed silently alongside freeware downloads.</td>
+                  <td>Browser download DB, <code>SOFTWARE</code> hive, <code>HKCU\...\Run</code> persistence keys.</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td><strong><span class="kw">Phishing</span></strong></td>
+                  <td>Deceptive emails/fake login sites masquerading as banks or universities to steal user credentials.</td>
+                  <td>Spoofed headers, lookalike domain URLs in <code>BrowsingHistoryView</code>.</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td><strong><span class="kw">Illegal Content</span></strong></td>
+                  <td>Possessing or distributing prohibited material (copyright piracy, narcotics trade, CSAM, malicious deepfakes).</td>
+                  <td>Unallocated space graphics carving (JPEG <code>FF D8</code>), P2P logs, cloud syncs.</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td><strong><span class="kw">Online Scams</span></strong></td>
+                  <td>Fraudulent auction listings, advance-fee schemes, fake tech support, or bogus investment portals.</td>
+                  <td>Chat transcripts, transaction receipts, spoofed domains, IP WHOIS.</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td><strong><span class="kw">Exploit Kits</span></strong></td>
+                  <td>Automated toolkits probing unpatched browsers/plugins during drive-by visits to silently drop malware.</td>
+                  <td>Browser cache/referrers, RAM <code>malfind</code> shellcode, anomalous child processes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: The Zombie Coffee Shop Rush (Botnet DDoS)</div>
+            <p style="margin:0;">
+              A <strong>Botnet</strong> is like a master puppeteer secretly hypnotizing 10,000 normal shoppers so they all charge into one coffee shop at the
+              exact same second asking nonsensical questions &mdash; blocking genuine customers from ever ordering coffee (<strong>DDoS</strong>)!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 3.2 -->
+        <section id="sec-3-2" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.2 Passive vs. Active Attacks (X.800 / RFC 4949) &amp; Email Threats</h2>
+              <div class="slide-ref">Sources: Week 10 (Slides 8–18, 31–32)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m3_t2"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Classification</th>
+                  <th>Specific Attack</th>
+                  <th>How It Works &amp; Detection Clues</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="kw">Passive Attack</span></strong><br><em>(Monitors without altering system/data)</em></td>
+                  <td>1. Release of Message Contents<br>2. Traffic Analysis</td>
+                  <td>Reads unencrypted emails/files silently, OR observes packet frequency, sender/receiver IPs &amp; lengths even when encrypted. Hard to detect &rarr; prevented by strong encryption.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Active Attack</span></strong><br><em>(Modifies data stream or creates false stream)</em></td>
+                  <td>1. Masquerade<br>2. Replay Attack<br>3. Modification of Messages<br>4. Denial of Service (DoS)</td>
+                  <td>Impersonating another entity; re-transmitting captured valid credentials/requests; altering or reordering packets; flooding services to block users. Easier to detect via logs/hashes.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Email Threats</span></strong></td>
+                  <td>Phishing / Pharming / Spoofing</td>
+                  <td><strong>Phishing:</strong> fake clickable email link. <strong>Pharming:</strong> DNS poisoning redirecting real domain traffic to a fake IP. <strong>Spoofing:</strong> forged <code>From:</code> display header (caught via true originating IP &amp; <code>ESMTP</code> header ID).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Eavesdropper vs. Forged Bank Check</div>
+            <p style="margin:0;">
+              A <strong>Passive Attack</strong> is like pressing a glass against a hotel wall to hear secrets (no damage left behind, so only talking in secret code &mdash; encryption &mdash; stops it).
+              An <strong>Active Attack</strong> is like stealing someone's signed check and cashing it twice (<em>Replay</em>), scratching $100 into $10,000 (<em>Modification</em>), or wearing a fake uniform (<em>Masquerade</em>).
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 3.3 -->
+        <section id="sec-3-3" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.3 Threat Model Triangle, Risk Formula &amp; Key Players</h2>
+              <div class="slide-ref">Sources: Week 1 (S11), Week 3 (S03), Week 10 (S04–06), TIPS.txt &amp; Voice Note Q3</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m3_t3"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Your lecturer specifically said: <em>&ldquo;There is a case study on the threat model. Draw the triangle!&rdquo;</em>
+            Always draw BOTH triangles cleanly if needed: the <strong>Security Threat Model Triangle</strong> (connecting <em>Threat</em>, <em>Vulnerability</em>, and <em>Asset</em> around <em>Risk</em>)
+            alongside Week 1 Slide 11's <strong>Investigation Triad</strong> (<em>Intrusion Detection &amp; Response</em> &harr; <em>Digital Forensics Investigation</em> &harr; <em>Vulnerability Assessment</em>).
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 800 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Security Threat Model Triangle and University Entities">
+              <!-- Left Triangle: Security Threat Model -->
+              <polygon points="215,38 55,218 375,218" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+              <rect x="130" y="18" width="170" height="44" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <text x="215" y="44" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="700">THREAT / ACTOR</text>
+
+              <rect x="14" y="192" width="160" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="94" y="214" text-anchor="middle" fill="#3730a3" font-size="12.5" font-weight="700">VULNERABILITY</text>
+              <text x="94" y="231" text-anchor="middle" fill="#334155" font-size="10.5">(Weakness / Gap)</text>
+
+              <rect x="256" y="192" width="160" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="336" y="214" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">ASSET / DATA</text>
+              <text x="336" y="231" text-anchor="middle" fill="#334155" font-size="10.5">(Cloud, Email, PCs)</text>
+
+              <rect x="135" y="120" width="160" height="46" rx="8" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="215" y="140" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="700">RISK = Threats &times;</text>
+              <text x="215" y="156" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="700">Vulnerabilities</text>
+
+              <!-- Right Box: Entities & Investigation Triad -->
+              <rect x="445" y="22" width="340" height="225" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="615" y="48" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">4 Key Players + Investigation Triad</text>
+              <rect x="462" y="62" width="146" height="42" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="535" y="80" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">1. Student(s)</text>
+              <text x="535" y="96" text-anchor="middle" fill="#475569" font-size="10">Internal user / suspect</text>
+
+              <rect x="622" y="62" width="146" height="42" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="695" y="80" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">2. Lecturer / Staff</text>
+              <text x="695" y="96" text-anchor="middle" fill="#475569" font-size="10">Data owner / custodian</text>
+
+              <rect x="462" y="114" width="146" height="42" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="535" y="132" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">3. University (UTP)</text>
+              <text x="535" y="148" text-anchor="middle" fill="#475569" font-size="10">Shared drives, IT/Policy</text>
+
+              <rect x="622" y="114" width="146" height="42" rx="7" fill="#fff1f2" stroke="#fca5a5"/>
+              <text x="695" y="132" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="700">4. External Parties</text>
+              <text x="695" y="148" text-anchor="middle" fill="#475569" font-size="10">Hackers / Cloud / Public</text>
+
+              <rect x="462" y="170" width="306" height="62" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="615" y="191" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">Week 1 S11 Investigation Triad:</text>
+              <text x="615" y="209" text-anchor="middle" fill="#0f172a" font-size="11">Intrusion Detection &amp; Response &harr; Digital Forensics</text>
+              <text x="615" y="224" text-anchor="middle" fill="#0f172a" font-size="11">Investigation &harr; Vulnerability Assessment</text>
+            </svg>
+            <div class="diagram-caption">Figure 3.1 &mdash; Threat Model Triangle, <code>Risk = Threats &times; Vulnerabilities</code>, University Entities &amp; Investigation Triad.</div>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Core Definitions (Week 10 S04)</strong>
+              <span class="kw">Threat</span> = potential cause of harm/loss. <span class="kw">Vulnerability</span> = weakness exploited by an attacker.
+              <span class="kw">Exploit</span> = successful attack realizing a threat. Formula: <code>Risk = Threats &times; Vulnerabilities</code>.
+            </div>
+            <div class="def-box">
+              <strong>5 Threat Agents (Week 10 S06)</strong>
+              1) Natural disaster (fire/flood), 2) Unintentional Insider (accidental leak), 3) <span class="kw">Intentional Insider</span> (malicious theft),
+              4) Non-Hostile Outsider, 5) <span class="kw">Hostile Outsider</span> (external attacker/competitor).
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3.4 -->
+        <section id="sec-3-4" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.4 Lecturer Case Study: 3 Sub-Suspects, Cloud Drives &amp; Email Verification</h2>
+              <div class="slide-ref">Sources: Lecturer Voice Note Q3, TIPS.txt Q3 &amp; Lab 8 Artifacts</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m3_t4"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Look directly at your lecturer's Q3 prompt: <em>&ldquo;3 sub-suspects; data stored across shared drives, OneDrive, Dropbox, and email;
+            how can you trust them / verify those activities?&rdquo;</em> Never trust verbal claims alone &mdash; verify using <strong>four independent forensic pillars</strong>:
+          </p>
+
+          <ol>
+            <li><strong><span class="kw">Cryptographic Hashing (SHA-256)</span>:</strong> Compute the baseline <code>SHA-256</code> hash of the lecturer's / company's original file. Hash the files inside each suspect's shared drive, OneDrive, Dropbox folder, or USB. <em>Identical hashes prove exact duplication; changed hashes expose alteration!</em></li>
+            <li><strong><span class="kw">Autopsy Disk &amp; Cloud Sync Examination</span>:</strong> Image each suspect workstation with FTK Imager (write-blocked) and inspect in Autopsy: local OneDrive/Dropbox sync caches &amp; logs, Windows <code>LNK</code> shortcut files, <code>Jump Lists</code>, Recycle Bin (<code>$I</code>/<code>$R</code> metadata), and Chromium/Edge SQLite <code>History</code> via <span class="kw">BrowsingHistoryView</span> (Lab 8).</li>
+            <li><strong><span class="kw">Email &amp; Header Tracing</span>:</strong> Acquire <code>.pst</code>/<code>.ost</code> mail stores and extract full headers (<code>OutlookHeader.txt</code>) to examine the true originating IP address, exact UTC/UTC+8 timestamps, attachment filenames, and <code>ESMTP</code> relay IDs.</li>
+            <li><strong><span class="kw">Cloud Audit &amp; University Proxy/Firewall Logs</span>:</strong> Inspect OneDrive/Dropbox version history &amp; audit logs (login IPs, share links, upload bytes, delete events) and corroborate against UTP firewall/proxy/VPN logs &mdash; proving which sub-suspect actually accessed, uploaded, or deleted the data.</li>
+          </ol>
+
+          <div class="card card-example">
+            <div class="card-title">&#128269; Answering &ldquo;Is the Data Still There?&rdquo; Forensically</div>
+            <p style="margin:0;">
+              Check (1) active shared/cloud folders, (2) OneDrive/Dropbox cloud Recycle Bin &amp; version history, (3) local endpoint Windows Recycle Bin &amp; shadow copies, and
+              (4) <span class="kw">Unallocated Space</span> &amp; <span class="kw">File Slack Space</span> in Autopsy via file carving &mdash; proving whether files remain recoverable or were securely wiped!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 3.5 -->
+        <section id="sec-3-5" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.5 Data Privacy (UTP + External) &amp; Secure Evidence Storage</h2>
+              <div class="slide-ref">Sources: Week 2 (Slides 10–12, 21) &amp; Lecturer Voice Note Q3</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m3_t5"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Requirement Area</th>
+                  <th>Mandatory Controls &amp; Policy Rules (Week 2 S10–12, S21)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="kw">Privacy Scope (UTP &amp; External)</span></strong></td>
+                  <td>Privacy protections cover <strong>internal UTP entities</strong> (students, lecturers, IT staff) AND <strong>external parties</strong> (industry partners, contractors, clients, general public).</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Policies &amp; Expectation of Privacy</span></strong></td>
+                  <td>Legal advisors must review IT monitoring policies and login warning banners stating <span class="kw">no expectation of privacy</span> on institutional systems before covert monitoring begins.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Customer Privacy &amp; Confidentiality</span></strong></td>
+                  <td>Transfer forensic evidence securely; store working files <span class="kw">locally offline</span> (never leave evidence on open network shared drives); restrict physical &amp; logical access strictly to authorized team members.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">No Corruption &amp; No Deletion</span></strong></td>
+                  <td>Use hardware write-blockers, calculate &amp; re-verify <span class="kw">SHA-256 hashes</span>, store inside encrypted vaults/containers (e.g., BitLocker), and maintain at least <span class="kw">two identical master backups (1 kept offsite)</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Post-Case Retention</span></strong></td>
+                  <td>Retain sealed evidence strictly for the legally required appeal/litigation window after case closure, then sanitize securely under policy.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3.6 -->
+        <section id="sec-3-6" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.6 Summary &amp; Top 5 Q3 Exam Traps</h2>
+              <div class="slide-ref">Quick revision before practicing Q3 past-paper scenarios</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m3_t6"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="card card-summary">
+            <div class="card-title">&#128203; Q3 One-Minute Memory Recap</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>10 Cybercrimes:</strong> ID Theft, Botnets, Cyberstalking, Social Engineering, Flood Attacks (DoS/DDoS), PUPs, Phishing, Illegal Content, Online Scams, Exploit Kits.</li>
+              <li><strong>Passive vs. Active:</strong> Passive (no modification: Traffic Analysis, Release of Contents) vs. Active (modifies: Masquerade, Replay, Modification, DoS).</li>
+              <li><strong>Threat Model:</strong> Draw Triangle (Threat &harr; Vulnerability &harr; Asset; <code>Risk = Threats &times; Vulnerabilities</code>) + list entities (Student, Lecturer, UTP, External).</li>
+              <li><strong>3-Suspect Cloud/Email Verification:</strong> Baseline SHA-256 hash comparison + Autopsy sync/browser/LNK inspection + full email header IP tracing + firewall/proxy/cloud audit logs.</li>
+              <li><strong>Privacy &amp; Storage:</strong> Covers UTP + External; store locally offline (NEVER open shared drive!), encrypted, 2 copies (1 offsite), zero corruption/deletion.</li>
+            </ul>
+          </div>
+
+          <div class="card card-trap">
+            <div class="card-title">&#9888;&#65039; Top 5 Q3 Exam Traps</div>
+            <ol style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Describing the Threat Model without drawing it:</strong> Always sketch the labeled triangle cleanly when the question mentions Threat Model.</li>
+              <li><strong>Trusting cloud timestamps/usernames blindly:</strong> Require SHA-256 hash comparison + network/firewall log corroboration before blaming any of the 3 sub-suspects.</li>
+              <li><strong>Storing acquired evidence on a shared Google Drive/OneDrive:</strong> Violates Week 2 Slide 12! Forensic images must be stored locally/offline with strict access control.</li>
+              <li><strong>Mixing up Phishing vs. Pharming:</strong> Phishing lures users via fake emails/links; Pharming poisons DNS so typing the legitimate URL still routes to the attacker's server.</li>
+              <li><strong>Forgetting External Privacy:</strong> Mention BOTH internal university stakeholders (student/lecturer) AND external third parties/industry partners.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 3.7: PRACTICE EXAM -->
+        <section id="sec-3-7" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>3.7 Past-Paper-Format Practice Questions (Q3 Style &mdash; 40 Marks)</h2>
+              <div class="slide-ref">Built directly from Lecturer Voice Note Q3, TIPS.txt &amp; May 25 Q3</div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar">
+            <span><strong>Instructions:</strong> Draw triangles neatly, name exact verification tools, and address both technical integrity and data privacy.</span>
+            <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+          </div>
+
+          <!-- PRACTICE QUESTION 3A -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 3A &mdash; Threat Model &amp; 3 Sub-Suspects Cloud/Email Case Study</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="q-stem">
+              <p style="margin:0;">
+                <strong>3A.</strong> A UTP lecturer feeds confidential exam-bank datasets and lab evaluation rubrics to a project folder for moderation.
+                Three sub-suspects (Student Assistant A, Teaching Assistant B, and an external contractor C) had access across a university shared drive,
+                <strong>OneDrive</strong>, <strong>Dropbox</strong>, and university <strong>Email</strong>. Several files later appear externally and some folders were deleted.
+                Management wants to know whether the employees/students can be trusted, whether the original files still exist, and how privacy will be protected.
+              </p>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> Draw a labeled <strong>Threat Model Triangle</strong> for this scenario, state the Risk formula, and identify the <strong>FOUR (4)</strong> key entities/players involved.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Triangle &amp; Formula <span class="scheme-tag">3 marks</span>:</strong> Draw triangle linking <strong>Threat (Actor)</strong>, <strong>Vulnerability (shared access / weak permissions)</strong>, and <strong>Asset (exam datasets across cloud/email)</strong> around central <code>Risk = Threats &times; Vulnerabilities</code> (2m diagram + 1m formula).</li>
+                    <li><strong>4 Key Entities <span class="scheme-tag">3 marks</span>:</strong> (1) Student Assistant A, (2) Lecturer / Data Owner, (3) University (UTP IT &amp; shared infrastructure), and (4) External Parties (Contractor C, OneDrive/Dropbox cloud providers, outside recipients).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Explain step-by-step how you would use <strong>Autopsy</strong>, <strong>SHA-256 hash values</strong>, and <strong>Email/Cloud logs</strong> to verify the 3 sub-suspects' activities rather than trusting them at face value, and determine whether deleted data is still recoverable.
+                </div>
+                <span class="marks-badge">[8 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li><strong>SHA-256 Hash Comparison <span class="scheme-tag">2 marks</span>:</strong> Compute <code>SHA-256</code> on the lecturer's seeded original datasets and compare against copies inside OneDrive, Dropbox, shared drives, and local machines; matching hashes prove identical file copies.</li>
+                    <li><strong>Autopsy Endpoint Analysis <span class="scheme-tag">2 marks</span>:</strong> Image suspects' devices and run Autopsy to inspect local OneDrive/Dropbox sync databases, browser SQLite <code>History</code>, <code>LNK</code>/<code>Jump Lists</code>, and Windows Recycle Bin.</li>
+                    <li><strong>Email &amp; Cloud Audit Logs <span class="scheme-tag">2 marks</span>:</strong> Inspect full email headers (originating IP, <code>ESMTP</code>, timestamps, attachments) plus OneDrive/Dropbox audit trails &amp; university proxy/firewall logs to confirm actual upload/login source IPs.</li>
+                    <li><strong>Proving &ldquo;Is Data Still There?&rdquo; <span class="scheme-tag">2 marks</span>:</strong> Inspect OneDrive/Dropbox version history &amp; cloud Recycle Bin, plus carve Unallocated Space &amp; File Slack Space in Autopsy for intact deleted fragments.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Discuss <strong>Data Privacy</strong> obligations covering both UTP members and external parties, and specify <strong>THREE (3)</strong> secure storage rules to prevent corruption or deletion of the seized datasets.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Privacy Scope &amp; Policy <span class="scheme-tag">3 marks</span>:</strong> Protects personal/academic data of both internal UTP users (students/lecturers) and external partners under institutional policies &amp; legal review (limiting access strictly to authorized examiners so unrelated personal files aren't leaked).</li>
+                    <li><strong>3 Secure Storage Controls <span class="scheme-tag">3 marks (1m each)</span>:</strong> (1) Store forensic images locally offline &amp; encrypted &mdash; never on open shared network drives; (2) Use hardware write-blockers and re-verify <code>SHA-256</code> hashes; (3) Keep at least two tamper-evident copies (one offsite in a locked vault) with strict Chain of Custody.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- PRACTICE QUESTION 3B -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 3B &mdash; Cybercrimes, Passive vs. Active Attacks &amp; Risk Assessment</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> State the <strong>TWO (2)</strong> main sources of cybercrime and explain any <strong>FOUR (4)</strong> cybercrime types taught in Week 1, providing one digital forensic artifact for each.
+                </div>
+                <span class="marks-badge">[10 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [10 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>2 Sources (2m):</strong> Internal threats (insiders) and External attacks (outsiders).</p>
+                  <p><strong>Any 4 Cybercrime Types (8m — 1m explanation + 1m artifact each):</strong> e.g., (1) <em>Botnets</em> (zombie network via C2; Volatility <code>netscan</code>); (2) <em>Phishing</em> (fake credential email/site; email header + browser history); (3) <em>Identity Theft</em> (stolen PII for fraud; login IPs/autofill); (4) <em>DoS/DDoS Flood</em> (traffic overload; router/Wireshark PCAP spikes).</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Contrast <strong>Passive Attacks</strong> and <strong>Active Attacks</strong> under X.800 / RFC 4949, naming <strong>TWO (2)</strong> examples of each category.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Passive Attacks <span class="scheme-tag">3 marks</span>:</strong> Eavesdrop/monitor data without altering system contents (hard to detect, prevented via encryption). Examples: <em>Release of Message Contents</em> &amp; <em>Traffic Analysis</em>.</li>
+                    <li><strong>Active Attacks <span class="scheme-tag">3 marks</span>:</strong> Alter transmitted data or inject false streams (easier to detect via logs/hashes). Examples: <em>Masquerade</em>, <em>Replay Attack</em>, <em>Modification of Messages</em>, or <em>DoS</em> (any 2).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Differentiate between <strong>Phishing</strong> and <strong>Pharming</strong> in corporate email/web incidents, and explain how an investigator detects <strong>Email Spoofing</strong>.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Phishing vs. Pharming <span class="scheme-tag">2 marks</span>:</strong> Phishing tricks the user into clicking a fake link in an email/SMS; Pharming poisons DNS/hosts resolution so typing the legitimate URL secretly redirects to a fake server.</li>
+                    <li><strong>Detecting Email Spoofing <span class="scheme-tag">2 marks</span>:</strong> Extract raw email headers (<code>OutlookHeader.txt</code>), trace <code>Received:</code> hops bottom-to-top to find the real originating IP &amp; <code>ESMTP</code> ID, and verify SPF/DKIM failure rather than trusting the forged <code>From:</code> header.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 (Q4 Mastery) — TEB3213 / TFB2143 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Module 4 &bull; Q4 Mastery</span>
+      </div>
+      <div class="topbar-right">
+        <span id="module-progress-text" class="progress-pill">0 / 5 studied (0%)</span>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Exam Question 4 Focus &bull; 20 Marks &bull; Weeks 1, 5, 10 &amp; 11 + Labs 7 &amp; 9</span>
+      <h1>Module 4: Police Arrival (Physical &amp; Digital), Forensic Standards &amp; Innocent Suspects</h1>
+      <p>
+        Master every topic stressed by your lecturer for <strong>Question 4</strong>: dual physical + digital scene investigation
+        when police arrive (NIJ 4 steps), forensic standards (NIST SP 800-101, NIJ, SWGDE, DFRWS, ISO/OSI, FRE &amp; Hearsay),
+        protecting <span class="kw">innocent</span> information via Limiting Phrases &amp; Plain View Doctrine, and exonerating
+        innocent suspects in <strong>Lab 9</strong> (physical door cards vs. PC logs) and <strong>Lab 7</strong> (Addison SSH logs).
+      </p>
+      <div class="progress-track" style="margin-top: 1rem; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
+        <div id="module-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#127919; Q4 Exam Blueprint (Lecturer Voice Note + TIPS.txt)</div>
+      <ul style="margin: 0.3rem 0 0; padding-left: 1.25rem;">
+        <li><strong>From Lecturer Voice Note &amp; TIPS.txt:</strong> Police arrive at the scene &rarr; investigate <strong>BOTH sides</strong> (<span class="kw">physical AND digital</span>) &bull; Read the <span class="kw">forensic standards</span> (NIST, NIJ, ISO, SWGDE, FRE) &bull; Follow the lecture &amp; lab methodology when investigations involve <span class="kw">innocent</span> people (stresses the keyword <em>&ldquo;innocent&rdquo;</em>!).</li>
+        <li><strong>Why &ldquo;Innocent&rdquo; Has Two Exam Meanings:</strong> (1) Separating unrelated <span class="kw">innocent information</span> via a Search Warrant <span class="kw">Limiting Phrase</span> (Week 5 S28), AND (2) Correlating physical + digital evidence (CCTV, door badge logs, SSH brute-force patterns) to avoid falsely blaming an innocent account owner (Labs 7 &amp; 9)!</li>
+      </ul>
+    </div>
+
+    <div class="layout-with-toc">
+      <aside class="toc-sidebar" aria-label="Module 4 sections">
+        <h3 class="toc-title">On This Page</h3>
+        <ul class="toc-list">
+          <li><a href="#sec-4-1">4.1 Police Arrival: Physical + Digital</a></li>
+          <li><a href="#sec-4-2">4.2 Forensic Standards &amp; Hearsay</a></li>
+          <li><a href="#sec-4-3">4.3 Innocent Info, Warrants &amp; Plain View</a></li>
+          <li><a href="#sec-4-4">4.4 Innocent Suspects: Lab 9 &amp; Lab 7</a></li>
+          <li><a href="#sec-4-5">4.5 Summary &amp; Exam Traps</a></li>
+          <li><a href="#sec-4-6">4.6 Practice Exam (40 Marks)</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- SECTION 4.1 -->
+        <section id="sec-4-1" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>4.1 Police Arrival: Physical + Digital Crime Scene Investigation</h2>
+              <div class="slide-ref">Sources: Week 11 (Slide 22 — NIJ Guide) &amp; Week 5 (Slides 30–43)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m4_t1"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            When police arrive at an incident scene, Q4 asks how investigators protect and gather <strong>both physical and digital evidence</strong>.
+            Follow the U.S. Department of Justice <span class="kw">NIJ Electronic Crime Scene Guide</span> (Week 11 Slide 22) together with Week 5's field rules:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 840 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIJ Four First-Responder Steps for Physical and Digital Evidence">
+              <defs>
+                <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+                </marker>
+              </defs>
+              <rect x="12" y="22" width="186" height="145" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <text x="105" y="47" text-anchor="middle" fill="#9f1239" font-size="12.5" font-weight="700">1. Secure &amp; Evaluate</text>
+              <text x="105" y="72" text-anchor="middle" fill="#334155" font-size="11">Safety first, check HAZMAT,</text>
+              <text x="105" y="89" text-anchor="middle" fill="#334155" font-size="11">yellow tape perimeter,</text>
+              <text x="105" y="106" text-anchor="middle" fill="#334155" font-size="11">keep unauthorized hands</text>
+              <text x="105" y="123" text-anchor="middle" fill="#334155" font-size="11">off keyboards &amp; mice.</text>
+
+              <line x1="198" y1="95" x2="222" y2="95" stroke="#1e40af" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="225" y="22" width="186" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="318" y="47" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">2. Document Scene</text>
+              <text x="318" y="72" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Physical + Digital:</text>
+              <text x="318" y="90" text-anchor="middle" fill="#334155" font-size="11">Photo screens, rear cables,</text>
+              <text x="318" y="107" text-anchor="middle" fill="#334155" font-size="11">handwritten sticky notes,</text>
+              <text x="318" y="124" text-anchor="middle" fill="#334155" font-size="11">dongles &amp; prints (AFIS).</text>
+
+              <line x1="411" y1="95" x2="435" y2="95" stroke="#1e40af" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="438" y="22" width="186" height="145" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <text x="531" y="47" text-anchor="middle" fill="#854d0e" font-size="12.5" font-weight="700">3. Evidence Collection</text>
+              <text x="531" y="72" text-anchor="middle" fill="#334155" font-size="11">Volatile RAM first if ON;</text>
+              <text x="531" y="89" text-anchor="middle" fill="#334155" font-size="11">image onsite if seizing</text>
+              <text x="531" y="106" text-anchor="middle" fill="#334155" font-size="11">server harms innocent biz;</text>
+              <text x="531" y="123" text-anchor="middle" fill="#334155" font-size="11">Faraday bag for phones.</text>
+
+              <line x1="624" y1="95" x2="648" y2="95" stroke="#1e40af" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="651" y="22" width="177" height="145" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="740" y="47" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">4. Package &amp; Transport</text>
+              <text x="740" y="72" text-anchor="middle" fill="#334155" font-size="11">Anti-static &amp; tamper-</text>
+              <text x="740" y="89" text-anchor="middle" fill="#334155" font-size="11">evident bags; avoid</text>
+              <text x="740" y="106" text-anchor="middle" fill="#334155" font-size="11">magnets/heat/shock;</text>
+              <text x="740" y="123" text-anchor="middle" fill="#334155" font-size="11">complete Chain of Custody.</text>
+            </svg>
+            <div class="diagram-caption">Figure 4.1 &mdash; NIJ Four First-Responder Steps integrating Physical and Digital Scene Processing (Week 11 S22 &amp; Week 5 S30–43).</div>
+          </div>
+
+          <h3>Dual-Side Checklist + 6 Questions Before Acquisition (Week 5 Slide 42)</h3>
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Physical Side Evidence</strong>
+              Verify officer safety &amp; <span class="kw">HAZMAT</span> decontamination/heat hazards; secure door access badges &amp; CCTV footage; photograph room &amp; cable labels; bag handwritten password sticky notes, printed receipts, USB dongles, and collect latent fingerprints via <span class="kw">AFIS</span>.
+            </div>
+            <div class="def-box">
+              <strong>Digital Side Evidence &amp; Field Kits</strong>
+              Use a <span class="kw">Technical Advisor</span> plus <span class="kw">Initial</span> &amp; <span class="kw">Extensive Field Kits</span>. Capture volatile RAM if powered on, isolate phones in <span class="kw">Faraday / Paraben StrongHold bags</span>, image servers onsite if seizure would destroy an innocent business, and ask the senior examiner:
+              <em>(1) Take whole PC + peripherals? (2) Protect in transport? (3) Is PC powered on? (4) Suspect nearby? (5) Might suspect damage media? (6) Need to separate suspect from PC?</em>
+            </div>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Dual-Lens ATM Camera Check</div>
+            <p style="margin:0;">
+              Investigating only the digital side without the physical side is like reading a bank receipt saying <em>&ldquo;Card #4412 withdrew RM5,000 at 12:43 PM&rdquo;</em>
+              without checking the ATM's physical street CCTV camera to verify who was actually standing at the machine!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 4.2 -->
+        <section id="sec-4-2" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>4.2 Forensic Standards, Rules of Evidence &amp; Hearsay Rule</h2>
+              <div class="slide-ref">Sources: Week 1, Week 5 (Slides 18–26, Cyan Highlight!), Week 10 (S26) &amp; Week 11 (S21–22)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m4_t2"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Standard / Rule</th>
+                  <th>Issuing Body</th>
+                  <th>Key Phases &amp; Exam Application</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="kw">NIST SP 800-101 Rev. 1 (2014)</span></strong></td>
+                  <td>National Institute of Standards &amp; Technology</td>
+                  <td>Guidelines on Mobile Device Forensics in 4 steps: <code>Preservation &rarr; Acquisition &rarr; Examination &amp; Analysis &rarr; Reporting</code> (also reference NIST SP 800-86 for general forensic integration).</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">NIJ Electronic Crime Scene Guide</span></strong></td>
+                  <td>U.S. Dept. of Justice (NIJ)</td>
+                  <td>4 First-Responder steps: <code>Secure &amp; Evaluate &rarr; Document &rarr; Collect &rarr; Package, Transport &amp; Store</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">SWGDE Guidelines</span></strong></td>
+                  <td>Scientific Working Group on Digital Evidence</td>
+                  <td>Establishes peer-reviewed best practices for recovering, preserving, validating, and examining digital media cleanly across labs.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">DFRWS (2001) &amp; ISO / OSI</span></strong></td>
+                  <td>DFRWS &amp; ISO</td>
+                  <td>DFRWS defines the 5/6-step investigation process; ISO standards (ISO/OSI 7 layers, ISO/IEC 27037) standardize acquisition and network explanation in court.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">FRE / FRCP &amp; FOIA</span></strong></td>
+                  <td>Federal Rules of Evidence / Civil Procedure</td>
+                  <td>Governs relevance, authenticity, business-record exceptions &amp; <span class="kw">Hearsay</span> in court; FOIA grants citizens legal access to public agency records.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-example">
+            <div class="card-title">&#128269; Week 5 Slide 23 Cyan Highlight: The Hearsay Rule &amp; ISP Limits</div>
+            <ul style="margin:0.2rem 0 0; padding-left:1.25rem;">
+              <li><strong>Computer-Generated Records</strong> (automatic DHCP leases, firewall logs, Windows Event IDs): Usually admitted as an <span class="kw">exception to the hearsay rule</span> provided the software/hardware was functioning properly (authenticated by business/system record rules).</li>
+              <li><strong>Computer-Stored Records</strong> (human-typed emails, chat logs, Word docs): Contain human statements &mdash; require corroborating testimony or business-record foundation to pass hearsay objections.</li>
+              <li><strong>ISP Investigation Rule (Week 5):</strong> An ISP may investigate <em>employee</em> abuse internally, but may <strong>not</strong> inspect <em>customer</em> traffic unless an emergency / lawful warrant applies!</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 4.3 -->
+        <section id="sec-4-3" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>4.3 &ldquo;Innocent&rdquo; Information in Warrants &amp; Plain View Doctrine</h2>
+              <div class="slide-ref">Sources: Week 5 (Slides 27–29) &amp; Lecturer Voice Note (Stress on &ldquo;Innocent&rdquo;)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m4_t3"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Why did your lecturer emphasize the word <strong>&ldquo;innocent&rdquo;</strong>? The first reason sits squarely in
+            <strong>Week 5 Slides 27–29</strong>: a suspect's hard drive almost always mixes target evidence with unrelated personal, family,
+            or third-party files belonging to innocent people:
+          </p>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong><span class="kw">Probable Cause</span> &amp; Search Warrants</strong>
+              Legal threshold required before police can search property or seize digital devices. Warrants must specifically state what crimes and files are targeted.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Innocent Information</span> &amp; <span class="kw">Limiting Phrase</span></strong>
+              Unrelated innocent files commingled on a seized drive (e.g., medical bills, third-party client records). A judge adds a <strong>Limiting Phrase</strong> inside the warrant instructing examiners how to filter out and leave innocent information untouched.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Plain View Doctrine</span> (3 Criteria)</strong>
+              Officers may seize unmentioned contraband visible without a warrant <strong>ONLY IF</strong> all 3 conditions hold: (1) Officer has a <em>legal right</em> to be there; (2) Ordinary senses are <em>NOT enhanced by advanced tech</em>; (3) Discovery is purely <em>by chance</em> (otherwise obtain a second warrant!).
+            </div>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Dolphin-Safe Fishing Net</div>
+            <p style="margin:0;">
+              Target evidence is the tuna; unrelated medical/family documents are innocent dolphins swimming nearby. A judge's <strong>Limiting Phrase</strong>
+              is the dolphin-safe mesh specification telling examiners to pull out <em>only</em> the exact files listed in the warrant and ignore innocent files.
+              And if an examiner intentionally digs through hidden unrelated folders with scanning software, that is NOT <em>&ldquo;by chance&rdquo;</em> &mdash; so <strong>Plain View Doctrine does NOT apply!</strong>
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 4.4 -->
+        <section id="sec-4-4" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>4.4 Exonerating Innocent Suspects: Lab 9 &amp; Lab 7 Case Studies</h2>
+              <div class="slide-ref">Sources: Lab 9 (20 Nov 2026 — The Leaked Price List) &amp; Lab 7 (6 Nov 2026 — Addison SSH Logs)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m4_t4"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            The second meaning of <strong>&ldquo;innocent&rdquo;</strong> comes straight from your course labs: never rush to convict someone simply because
+            their <strong>username</strong>, <strong>IP address</strong>, or <strong>browser search</strong> appears in logs! Compare physical and digital timelines:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 840 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 9 Physical Door Card vs Digital PC Log Timeline Contradiction">
+              <!-- Timeline Track -->
+              <rect x="18" y="16" width="804" height="172" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <text x="420" y="40" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Lab 9 Correlation: Why Account &ldquo;meiling&rdquo; Was Innocent During 12:41–12:43 PM Theft</text>
+
+              <!-- Track Labels -->
+              <text x="32" y="84" fill="#065f46" font-size="11.5" font-weight="700">PHYSICAL (Door Cards)</text>
+              <text x="32" y="144" fill="#9f1239" font-size="11.5" font-weight="700">DIGITAL (PC-SALES-07)</text>
+
+              <line x1="190" y1="80" x2="795" y2="80" stroke="#10b981" stroke-width="3"/>
+              <line x1="190" y1="140" x2="795" y2="140" stroke="#e11d48" stroke-width="3"/>
+
+              <!-- Node 1: 12:31 -->
+              <circle cx="245" cy="80" r="8" fill="#059669"/>
+              <rect x="195" y="48" width="118" height="25" rx="5" fill="#ecfdf5" stroke="#059669"/>
+              <text x="254" y="64" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">12:31 Mei Ling EXITS</text>
+
+              <!-- Node 2: 12:39 -->
+              <circle cx="385" cy="80" r="8" fill="#ea580c"/>
+              <rect x="322" y="48" width="128" height="25" rx="5" fill="#ffedd5" stroke="#ea580c"/>
+              <text x="386" y="64" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="700">12:39 Tech Daniel ENTERS</text>
+
+              <!-- Node 3: 12:41 -->
+              <circle cx="485" cy="140" r="8" fill="#e11d48"/>
+              <rect x="415" y="152" width="136" height="26" rx="5" fill="#fff1f2" stroke="#e11d48"/>
+              <text x="483" y="169" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="700">12:41 `meiling` UNLOCK (4801)</text>
+
+              <!-- Node 4: 12:43 -->
+              <circle cx="620" cy="140" r="8" fill="#e11d48"/>
+              <rect x="556" y="152" width="150" height="26" rx="5" fill="#fff1f2" stroke="#e11d48"/>
+              <text x="631" y="169" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="700">12:43 Copy to KINGSTON 16GB</text>
+
+              <!-- Node 5: 13:33 -->
+              <circle cx="755" cy="80" r="8" fill="#059669"/>
+              <rect x="690" y="48" width="122" height="25" rx="5" fill="#ecfdf5" stroke="#059669"/>
+              <text x="751" y="64" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">13:33 Mei Ling RETURNS</text>
+
+              <!-- Contradiction Callout -->
+              <rect x="445" y="96" width="235" height="28" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+              <text x="562" y="114" text-anchor="middle" fill="#854d0e" font-size="10.5" font-weight="700">ALIBI WINDOW: Needs CCTV + USB Serial!</text>
+            </svg>
+            <div class="diagram-caption">Figure 4.2 &mdash; Lab 9 Physical vs. Digital Correlation: proving <code>username &ne; physical person</code>.</div>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Lab 9: The Leaked Price List (Sinar Electronics)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>Accusation:</strong> Account <code>meiling</code> unlocked <code>PC-SALES-07</code> at <code>12:41</code> and copied <code>Price_List_2027.xlsx</code> to a <code>KINGSTON 16GB</code> USB at <code>12:43</code>.</li>
+                <li><strong>Physical Alibi:</strong> Door card logs show Mei Ling swiped OUT at <code>12:31</code> for lunch and returned at <code>1:33</code>; IT tech <strong>Daniel</strong> swiped INTO the sales office at <code>12:39</code> (2 min before unlock!).</li>
+                <li><strong>Golden Rules:</strong> (1) <code>Username &ne; physical person</code> (4 password compromise paths: IT admin access/reset, shoulder surfing, sticky note/shared password, USB hardware keylogger); (2) A door badge swipe proves card use, not holder &rarr; verify BOTH with <span class="kw">CCTV footage</span>, extract USB serial from <code>USBSTOR</code>/<code>MountedDevices</code>, inspect Event IDs <code>4624/4801/4663</code>, and check Thu search query wasn't staged.</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>Lab 7: Addison SSH Logs (Exonerating Account Compromise)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>Accusation:</strong> Server admin Addison (<code>admin</code>) suspected of stealing financial data.</li>
+                <li><strong>Exonerating Digital Clues:</strong> At <code>3:27 AM</code> (odd hours), external subnet <code>43.1.128.x</code> systematically brute-forced <code>guest</code>, <code>test</code>, <code>mysql</code>, <code>root</code> before hitting <code>Accepted password for admin</code> at <code>03:36:27</code> reusing source port <code>41541</code>.</li>
+                <li><strong>Log Tampering Trap:</strong> Entry <code>03:30:03</code> appeared <em>after</em> <code>03:30:14</code> (broken chronological order)!</li>
+                <li><strong>Next Actions:</strong> Subpoena ISP via WHOIS on <code>43.1.128.x</code>, verify Addison's normal login IP/physical alibi, disable root SSH, and enforce MFA + <code>fail2ban</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4.5 -->
+        <section id="sec-4-5" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>4.5 Summary &amp; Top 5 Q4 Exam Traps</h2>
+              <div class="slide-ref">Final Q4 checklist before tackling the 40-mark Q4 practice set</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m4_t5"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="card card-summary">
+            <div class="card-title">&#128203; Q4 One-Minute Memory Recap</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Police Arrival (NIJ 4 Steps):</strong> <code>Secure &amp; Evaluate (HAZMAT) &rarr; Document (Physical + Digital) &rarr; Collect (RAM first / onsite if business harm / Faraday) &rarr; Package &amp; Transport (Chain of Custody)</code>.</li>
+              <li><strong>Standards:</strong> <code>NIST SP 800-101 Rev.1</code> (Mobile 4 steps), <code>NIJ</code> (First Responder), <code>SWGDE</code> (Lab recovery), <code>DFRWS/ISO</code>, <code>FRE</code> (Computer-generated logs = Hearsay exception).</li>
+              <li><strong>Innocent Info &amp; Warrants:</strong> Judge adds a <code>Limiting Phrase</code> to separate unrelated files; <code>Plain View Doctrine</code> requires (1) legal right, (2) ordinary senses only, (3) strictly by chance.</li>
+              <li><strong>Innocent Suspects (Labs 7 &amp; 9):</strong> <code>Username &ne; Person</code> &amp; <code>Badge Swipe &ne; Person</code> &mdash; verify via CCTV, <code>USBSTOR</code> serials, SSH brute-force patterns, and timestamp tampering checks!</li>
+            </ul>
+          </div>
+
+          <div class="card card-trap">
+            <div class="card-title">&#9888;&#65039; Top 5 Q4 Exam Traps</div>
+            <ol style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Only answering the digital side:</strong> When police arrive, Q4 requires BOTH physical steps (perimeter, HAZMAT, sticky notes, AFIS fingerprints, CCTV/door cards) AND digital steps!</li>
+              <li><strong>Blaming &ldquo;meiling&rdquo; or &ldquo;Addison&rdquo; from one log:</strong> A login name only proves those credentials ran &mdash; explain compromise paths and demand physical CCTV / multi-source corroboration.</li>
+              <li><strong>Claiming Plain View allows targeted scanning:</strong> Searching outside the warrant with specialized tools is NOT <em>&ldquo;by chance&rdquo;</em> and violates Plain View Doctrine (requires a second warrant).</li>
+              <li><strong>Confusing Computer-Generated vs. Computer-Stored hearsay:</strong> Auto server logs (DHCP/firewall) are exceptions; human emails require corroboration/testimony.</li>
+              <li><strong>Shutting down a mission-critical server:</strong> Seizing hardware offsite when it destroys an innocent business violates Week 5 rules &mdash; acquire an onsite image instead.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 4.6: PRACTICE EXAM -->
+        <section id="sec-4-6" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>4.6 Past-Paper-Format Practice Questions (Q4 Style &mdash; 40 Marks)</h2>
+              <div class="slide-ref">Built directly from Lecturer Voice Note Q4, Week 5/11 Slides &amp; Labs 7 &amp; 9</div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar">
+            <span><strong>Instructions:</strong> Always cover physical + digital steps, name exact standards, and protect innocent third parties/suspects.</span>
+            <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+          </div>
+
+          <!-- PRACTICE QUESTION 4A -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 4A &mdash; Police Arrival, Physical + Digital &amp; Innocent Suspect Scenario</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="q-stem">
+              <p style="margin:0;">
+                <strong>4A.</strong> Police arrive at Sinar Electronics HQ after an insider leak of confidential tender files.
+                Digital logs on workstation <code>PC-SALES-07</code> show employee Mei Ling's account (<code>meiling</code>) unlocked the machine at
+                <code>12:41 PM</code> (Event <code>4801</code>) and copied <code>Price_List_2027.xlsx</code> onto a <code>KINGSTON 16GB</code> USB drive at <code>12:43 PM</code>.
+                However, physical building access logs show Mei Ling swiped out at <code>12:31 PM</code> for lunch while an IT technician swiped into the office at <code>12:39 PM</code>.
+                The office workstation is still powered on with a smartphone sitting unlocked on the desk, alongside a live accounting server shared by 20 unrelated departments.
+              </p>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> Using the <strong>NIJ Electronic Crime Scene Guide</strong>, describe how police should secure and process BOTH the <strong>physical side</strong> and <strong>digital side</strong> of this office (including how to handle the shared server and smartphone).
+                </div>
+                <span class="marks-badge">[8 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li><strong>Secure &amp; Evaluate Scene <span class="scheme-tag">2 marks</span>:</strong> Verify personal safety/HAZMAT, tape off office, block unauthorized hands from keyboards, and obtain physical building door-card &amp; CCTV records immediately.</li>
+                    <li><strong>Document Physical + Digital <span class="scheme-tag">2 marks</span>:</strong> Photograph running workstation screen, rear cable layout, handwritten password notes, dongles, and collect latent fingerprints (<code>AFIS</code>) on keyboard/mouse.</li>
+                    <li><strong>Collect Evidence Properly <span class="scheme-tag">2.5 marks</span>:</strong> Capture volatile RAM first on powered-on <code>PC-SALES-07</code>; place unlocked smartphone into a <span class="kw">Faraday / Paraben StrongHold bag</span> immediately; image the shared accounting server <em>onsite</em> rather than seizing hardware so the business/innocent departments aren't crippled.</li>
+                    <li><strong>Package, Transport &amp; CoC <span class="scheme-tag">1.5 marks</span>:</strong> Place seized drives/USB items in anti-static, tamper-evident bags away from heat/magnets with complete Chain of Custody forms.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Explain why seeing <code>meiling</code> unlock the PC at <code>12:41 PM</code> does <strong>NOT</strong> automatically prove she committed the theft, list <strong>TWO (2)</strong> ways her credentials may have been compromised, and specify <strong>THREE (3)</strong> forensic corroboration steps to protect an innocent suspect.
+                </div>
+                <span class="marks-badge">[8 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Digital Limitation <span class="scheme-tag">2 marks</span>:</strong> A username proves only that valid credentials were entered &mdash; not who physically typed them; similarly, a door badge proves card swipe, not holder, directly conflicting with her <code>12:31–1:33</code> exit log.</li>
+                    <li><strong>2 Compromise Paths <span class="scheme-tag">2 marks</span>:</strong> (1) IT admin privilege/password reset misuse, (2) Shoulder surfing, sticky-note passwords, or hardware USB keylogger (any 2).</li>
+                    <li><strong>3 Corroboration Steps <span class="scheme-tag">4 marks</span>:</strong> (1) Review hallway/office CCTV at <code>12:31–12:45 PM</code> (~1.3m); (2) Extract <code>KINGSTON 16GB</code> serial from <code>USBSTOR</code> &amp; match drive letter in <code>MountedDevices</code> to see whose pocket it's in (~1.3m); (3) Inspect Event IDs <code>4624/4801/4663</code> and the IT tech's helpdesk tickets/workstation (~1.4m).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Explain how a <strong>Limiting Phrase</strong> and the <strong>Plain View Doctrine</strong> protect unrelated <strong>innocent information</strong> on the shared accounting server.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Limiting Phrase <span class="scheme-tag">2 marks</span>:</strong> Specific wording placed by a judge in the search warrant instructing investigators how to filter out and leave unrelated innocent department files untouched while extracting only target tender records.</li>
+                    <li><strong>Plain View Doctrine <span class="scheme-tag">2 marks</span>:</strong> Unmentioned contraband/files spotted on screen can only be seized without a second warrant if (1) police are legally present, (2) ordinary senses aren't enhanced by specialized tools, and (3) discovery is strictly <em>by chance</em>.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- PRACTICE QUESTION 4B -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 4B &mdash; Forensic Standards, Hearsay &amp; Lab 7 SSH Attribution</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> Identify the issuing organization and core investigative role of the following <strong>FOUR (4)</strong> standards: <strong>NIST SP 800-101 Rev. 1</strong>, <strong>SWGDE</strong>, <strong>ISO/OSI</strong>, and <strong>FRE</strong>.
+                </div>
+                <span class="marks-badge">[8 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li><strong>NIST SP 800-101 Rev. 1 <span class="scheme-tag">2 marks</span>:</strong> NIST; standardizes mobile forensics into 4 phases: Preservation, Acquisition, Examination &amp; Analysis, and Reporting.</li>
+                    <li><strong>SWGDE <span class="scheme-tag">2 marks</span>:</strong> Scientific Working Group on Digital Evidence; establishes validated lab guidelines for collecting, preserving &amp; examining digital evidence consistently.</li>
+                    <li><strong>ISO / OSI <span class="scheme-tag">2 marks</span>:</strong> International Organization for Standardization; provides the 7-layer OSI model helping examiners explain email/network packet flow to judges and juries.</li>
+                    <li><strong>FRE <span class="scheme-tag">2 marks</span>:</strong> Federal Rules of Evidence; governs evidence authenticity, relevance, business-record exceptions, and hearsay admissibility in court.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Distinguish between <strong>Computer-Generated Records</strong> and <strong>Computer-Stored Records</strong> under the <strong>Hearsay Rule</strong>, giving one example of each.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Computer-Generated Records <span class="scheme-tag">3 marks</span>:</strong> Automatically created by software without human input (e.g., DHCP/SSH server logs); generally admissible as an <span class="kw">exception to the hearsay rule</span> once proper system operation is proven.</li>
+                    <li><strong>Computer-Stored Records <span class="scheme-tag">3 marks</span>:</strong> Human-authored text saved electronically (e.g., an email or Word report); treated as hearsay requiring corroborating witness testimony or business-record certification.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Referring to a Lab 7 SSH intrusion scenario where admin <code>Addison</code> is blamed after an <code>03:36:27 Accepted password</code> login from <code>43.1.128.x</code> (preceded by failed attempts on <code>guest</code>/<code>root</code> from port <code>41541</code> and an out-of-order log timestamp <code>03:30:03</code> after <code>03:30:14</code>), state <strong>THREE (3)</strong> reasons pointing toward external brute-force compromise and <strong>TWO (2)</strong> next verification/hardening steps.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>3 Exonerating Clues <span class="scheme-tag">3 marks (1m each)</span>:</strong> (1) Sequential probing of non-existent accounts (<code>guest</code>, <code>mysql</code>, <code>root</code>) at <code>3:27 AM</code> from external subnet <code>43.1.128.x</code> indicates dictionary/brute force; (2) Reused TCP source port <code>41541</code> signals automated attack tooling; (3) Out-of-order timestamp (<code>03:30:03</code> after <code>03:30:14</code>) indicates possible log tampering.</li>
+                    <li><strong>2 Verification/Hardening Steps <span class="scheme-tag">3 marks</span>:</strong> (1) Run WHOIS/subpoena ISP on <code>43.1.128.x</code> &amp; check Addison's normal login IP/alibi (1.5m); (2) Disable root SSH login and enforce MFA + <code>fail2ban</code> (1.5m).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

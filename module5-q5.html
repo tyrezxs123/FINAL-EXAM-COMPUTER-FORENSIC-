@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 (Q5 Mastery) — TEB3213 / TFB2143 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Module 5 &bull; Q5 Mastery</span>
+      </div>
+      <div class="topbar-right">
+        <span id="module-progress-text" class="progress-pill">0 / 6 studied (0%)</span>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Exam Question 5 Focus &bull; 20 Marks &bull; Weeks 3, 5, 6, 7 &amp; Labs 8 &amp; 9</span>
+      <h1>Module 5: Storage Blocks Visual Deep-Dive, File Systems, Windows Registry &amp; Labs 8–9</h1>
+      <p>
+        Everything tested in <strong>Question 5</strong> plus the complete <strong>Storage Blocks visual walkthrough</strong> you requested:
+        platters, tracks, sectors, clusters, CHS math, Logical Cluster Number (LCN), MBR/GPT partitions, Active vs. Slack vs. Unallocated space,
+        write-blockers &amp; RAID, Windows/Mac/Linux file systems, all 7 yellow-highlighted Registry Hives, and exact Lab 8 &amp; Lab 9 forensic keys!
+      </p>
+      <div class="progress-track" style="margin-top: 1rem; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
+        <div id="module-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#127919; Q5 Exam Blueprint (Lecturer Tips + Past-Year Papers + Special Request)</div>
+      <ul style="margin: 0.3rem 0 0; padding-left: 1.25rem;">
+        <li><strong>From Lecturer Voice Note &amp; TIPS.txt:</strong> Storage formats across <strong>Windows &amp; Macintosh</strong> (<span class="kw">FAT32, exFAT, NTFS, HFS+, APFS</span>) &bull; <span class="kw">Windows Registry</span> (important forensic keys &amp; all 7 hives) &bull; <strong>Last 2 Labs</strong> (<span class="kw">Lab 8 BrowsingHistoryView &amp; PowerShell</span> + <span class="kw">Lab 9 USBSTOR, MountedDevices &amp; Event IDs</span>).</li>
+        <li><strong>Matching Past Papers:</strong> <em>Jan 26 Q5</em> (USB timeline/registry correlation), <em>Sep 25 Q2 &amp; Q3</em> (8-hr UTC vs. UTC+8 mismatch &amp; <code>LastVisitedPidlMRU / TypedPaths / WordWheelQuery</code>), <em>Jan 25 Q1d, Q4b–c</em> (RAID, Linux Inodes, LCN).</li>
+      </ul>
+    </div>
+
+    <div class="layout-with-toc">
+      <aside class="toc-sidebar" aria-label="Module 5 sections">
+        <h3 class="toc-title">On This Page</h3>
+        <ul class="toc-list">
+          <li><a href="#sec-5-1">5.1 Storage Blocks: Tracks, Sectors, LCN &amp; MBR</a></li>
+          <li><a href="#sec-5-2">5.2 Active vs. Slack vs. Unallocated Space</a></li>
+          <li><a href="#sec-5-3">5.3 File Systems, Write-Blockers &amp; RAID</a></li>
+          <li><a href="#sec-5-4">5.4 Registry HKEYs &amp; All 7 Hives</a></li>
+          <li><a href="#sec-5-5">5.5 Key Registry Paths, Lab 9 &amp; Lab 8</a></li>
+          <li><a href="#sec-5-6">5.6 Summary &amp; Exam Traps</a></li>
+          <li><a href="#sec-5-7">5.7 Practice Exam (40 Marks)</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- SECTION 5.1 -->
+        <section id="sec-5-1" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.1 Storage Blocks Deep-Dive: Platters, Tracks, Sectors, Clusters, LCN &amp; MBR</h2>
+              <div class="slide-ref">Sources: Week 5 (S13–15), Week 7 (S22–24 &ldquo;Understanding Disk Drives&rdquo;) &amp; Jan 25 Q4c</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m5_t1"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Storage blocks stop being confusing the moment you picture how an operating system actually packs bytes onto physical media.
+            Study the disk platter diagram below from the physical ring down to logical cluster addresses:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HDD Platter, Concentric Track, 512-byte Sector, Cluster, Cylinder, and MBR 0x01BE Diagram">
+              <!-- Platter SVG Left -->
+              <circle cx="155" cy="132" r="110" fill="#eff6ff" stroke="#1e40af" stroke-width="2.5"/>
+              <circle cx="155" cy="132" r="82" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <circle cx="155" cy="132" r="54" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+              <circle cx="155" cy="132" r="22" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <!-- Sector Pizza Slices -->
+              <line x1="155" y1="22" x2="155" y2="110" stroke="#1e40af" stroke-width="1.5"/>
+              <line x1="155" y1="132" x2="250" y2="78" stroke="#1e40af" stroke-width="1.5"/>
+              <line x1="155" y1="132" x2="265" y2="132" stroke="#1e40af" stroke-width="1.5"/>
+              <!-- Highlighted Cluster wedge -->
+              <path d="M 155 50 A 82 82 0 0 1 226 91 L 202 105 A 54 54 0 0 0 155 78 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+              <text x="155" y="136" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">Spindle</text>
+              <text x="155" y="255" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Yellow Arc = Cluster (4+ Sectors)</text>
+
+              <!-- Right Breakdown Cards -->
+              <rect x="295" y="18" width="248" height="72" rx="9" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="310" y="39" fill="#1e3a8a" font-size="12" font-weight="700">1. Track &amp; Cylinder</text>
+              <text x="310" y="57" fill="#334155" font-size="11">Track = concentric ring on platter.</text>
+              <text x="310" y="74" fill="#334155" font-size="11">Cylinder = same track across all platters.</text>
+
+              <rect x="558" y="18" width="248" height="72" rx="9" fill="#fefce8" stroke="#ca8a04"/>
+              <text x="573" y="39" fill="#854d0e" font-size="12" font-weight="700">2. Sector vs. Cluster</text>
+              <text x="573" y="57" fill="#334155" font-size="11">Sector = smallest physical unit (512 B / 4 KB).</text>
+              <text x="573" y="74" fill="#334155" font-size="11">Cluster = smallest OS allocation block (e.g. 4 sectors).</text>
+
+              <rect x="295" y="102" width="511" height="68" rx="9" fill="#ecfdf5" stroke="#059669"/>
+              <text x="310" y="123" fill="#065f46" font-size="12" font-weight="700">3. CHS Capacity Formula (Week 7 S23) &amp; Logical Cluster Number (LCN)</text>
+              <text x="310" y="142" fill="#0f172a" font-size="11">Bytes = Cylinders &times; Heads &times; Sectors/Track &times; 512 (Ex: 1024 &times; 32 &times; 63 &times; 512 = 1.056 GB)</text>
+              <text x="310" y="159" fill="#334155" font-size="11">LCN (Jan 25 Q4c) numbers every cluster starting at 0 (Boot Sector) so $MFT tracks fragments!</text>
+
+              <rect x="295" y="182" width="511" height="68" rx="9" fill="#fff1f2" stroke="#e11d48"/>
+              <text x="310" y="203" fill="#9f1239" font-size="12" font-weight="700">4. Master Boot Record (MBR &mdash; Sector 0, 512 Bytes)</text>
+              <text x="310" y="222" fill="#0f172a" font-size="11">[ 446B Bootloader ] + [ 64B Partition Table @ 0x01BE–0x01FD (4 entries) ] + [ 55 AA @ 0x01FE ]</text>
+              <text x="310" y="239" fill="#9f1239" font-size="11">Rule: Max 4 Primary OR 3 Primary + 1 Extended. Suspects hide data in hidden/deleted partitions!</text>
+            </svg>
+            <div class="diagram-caption">Figure 5.1 &mdash; Physical Disk Geometry, CHS Capacity Formula, LCN Addressing &amp; MBR Sector 0 Layout (Week 5 S13–15, Week 7 S22–24).</div>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Apartment Building Directory &amp; Unit Numbers</div>
+            <p style="margin:0;">
+              A <strong>Partition</strong> (viewed via <code>Win+R &rarr; diskmgmt.msc</code>) is like splitting one big building into separate shops (<code>C:</code> OS and <code>D:</code> Data).
+              The <strong>MBR at Sector 0</strong> is the lobby directory sign ending with seal <code>55 AA</code>. Inside each partition, every <strong>Cluster</strong> is an apartment unit
+              and its <strong>LCN (Logical Cluster Number)</strong> is simply the sequential apartment number (<code>#0, #1, #2...</code>) recorded by NTFS <code>$MFT</code> even if your belongings are fragmented across units #12, #88, and #204!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 5.2 -->
+        <section id="sec-5-2" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.2 Active Space vs. File Slack Space vs. Unallocated Space</h2>
+              <div class="slide-ref">Sources: Week 5 (S13–15), Week 7 &amp; File Carving Mechanics</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m5_t2"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Why doesn't hitting <strong>Delete &rarr; Empty Recycle Bin</strong> actually erase confidential files? Because file systems manage storage in <strong>clusters</strong>:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 KB Cluster Cutaway showing 1 KB Active Data plus 3 KB File Slack plus Unallocated Space">
+              <!-- Cluster 1: Active + Slack -->
+              <rect x="20" y="25" width="380" height="115" rx="10" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="210" y="47" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">Cluster #14 (4 KB Allocation Unit = 8 &times; 512B Sectors)</text>
+              <rect x="34" y="60" width="95" height="65" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="81" y="88" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">Active Data</text>
+              <text x="81" y="105" text-anchor="middle" fill="#334155" font-size="10">secret.txt (1 KB)</text>
+
+              <rect x="135" y="60" width="250" height="65" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <text x="260" y="85" text-anchor="middle" fill="#854d0e" font-size="11.5" font-weight="700">File Slack Space (3 KB Wasted Gap)</text>
+              <text x="260" y="103" text-anchor="middle" fill="#334155" font-size="10">RAM Slack (rest of current 512B sector) +</text>
+              <text x="260" y="117" text-anchor="middle" fill="#334155" font-size="10">Drive Slack (unused trailing sectors hold old scraps!)</text>
+
+              <!-- Cluster 2: Unallocated -->
+              <rect x="425" y="25" width="375" height="115" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <text x="612" y="47" text-anchor="middle" fill="#9f1239" font-size="12" font-weight="700">Clusters #15–#19 (Unallocated Space)</text>
+              <rect x="442" y="60" width="340" height="65" rx="6" fill="#ffffff" stroke="#e11d48" stroke-dasharray="6,3"/>
+              <text x="612" y="87" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="700">Orphaned Deleted Files Sit Intact Here!</text>
+              <text x="612" y="105" text-anchor="middle" fill="#334155" font-size="10.5">Delete only clears the directory/MFT pointer; data remains</text>
+              <text x="612" y="120" text-anchor="middle" fill="#334155" font-size="10.5">until overwritten &rarr; recovered via File Carving (FF D8 / FF D9).</text>
+
+              <text x="410" y="168" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Analogy: A 4 KB moving box holding a 1 KB book leaves 3 KB of slack stuffed with old newspaper scraps!</text>
+            </svg>
+            <div class="diagram-caption">Figure 5.2 &mdash; Inside a Cluster: Active Data, RAM/Drive Slack Space, and Unallocated Space where File Carving searches.</div>
+          </div>
+        </section>
+
+        <!-- SECTION 5.3 -->
+        <section id="sec-5-3" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.3 Storage Formats (Windows, Mac &amp; Linux), Write-Blockers, RAID &amp; Timestamps</h2>
+              <div class="slide-ref">Sources: Week 3 (S32–37, S66), Week 5 (S16–17), Week 6 (S03, S18–19), Jan 25 Q1d/Q4b &amp; Sep 25 Q2</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m5_t3"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>OS / Platform</th>
+                  <th>File System</th>
+                  <th>Forensic Architecture &amp; Exam Buzzwords</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Windows (Legacy)</strong></td>
+                  <td><span class="kw">FAT16 / FAT32</span></td>
+                  <td>Simple File Allocation Table tracking cluster chains &amp; <span class="kw">vital metadata</span>; 4 GB max file size; timestamps stored in <strong>local time</strong>; easy reconstruction.</td>
+                </tr>
+                <tr>
+                  <td><strong>USB / SD Flash</strong></td>
+                  <td><span class="kw">exFAT</span></td>
+                  <td>Extended FAT built for large flash drives &amp; SD cards (&gt;4 GB files) without NTFS permission overhead.</td>
+                </tr>
+                <tr>
+                  <td><strong>Windows (Standard)</strong></td>
+                  <td><span class="kw">NTFS</span></td>
+                  <td>Tracks every object via <span class="kw">Master File Table (<code>$MFT</code>)</span>; supports ACLs, <span class="kw">EFS</span> encryption, journaling (<code>$LogFile</code>, <code>$UsnJrnl</code>), <span class="kw">Alternate Data Streams (ADS)</span>, and stores timestamps in <strong>UTC</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Windows Server</strong></td>
+                  <td><span class="kw">ReFS</span></td>
+                  <td>Resilient File System for enterprise data centers: auto-healing bit-rot protection, integrity streams &amp; huge scalability.</td>
+                </tr>
+                <tr>
+                  <td><strong>macOS / iOS</strong></td>
+                  <td><span class="kw">HFS+</span> &amp; <span class="kw">APFS</span></td>
+                  <td>HFS+ (legacy Macs); <span class="kw">APFS</span> (2017+, macOS &amp; iOS) built for flash/SSDs with native per-file encryption &amp; snapshots. <em>Exam note (Week 6):</em> Intel Macs via Boot Camp can also run Windows NTFS!</td>
+                </tr>
+                <tr>
+                  <td><strong>Linux / Unix</strong></td>
+                  <td><span class="kw">Ext2 / Ext3 / Ext4</span></td>
+                  <td>Ext3/4 add journaling; metadata stored inside <span class="kw">Inodes</span> (Jan 25 Q4b &mdash; 6 fields: file permissions, owner UID/GID, file size, timestamps, link count &amp; block pointers).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong><span class="kw">Write-Blockers</span> &amp; <span class="kw">RAID Identification</span> (Jan 25 Q1d)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>Hardware Write-Blocker:</strong> Permits 100% READ traffic while physically blocking every WRITE command so original timestamps &amp; unallocated sectors stay unchanged.</li>
+                <li><strong>4 Ways to Identify RAID:</strong> (1) Physical inspection (matched drives + RAID controller card/NAS); (2) BIOS/controller boot screen; (3) Windows Disk Management / Device Manager; (4) Stripe headers across disks before rebuilding array geometry.</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>Sep 25 Q2 Trap: 8-Hour Timestamp Discrepancy</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>Why did <code>ConfidentialData.zip</code> show 8 hours ahead?</strong></li>
+                <li>(1) <span class="kw">Timezone mismatch</span>: NTFS &amp; Event logs store <strong>UTC</strong> while FAT32/viewer shows local Malaysia time (<strong>UTC+8</strong>)!</li>
+                <li>(2) BIOS clock skew or <span class="kw">Timestomping</span> anti-forensics &rarr; cross-check <code>$STANDARD_INFORMATION</code> vs. <code>$FILE_NAME</code> in <code>$MFT</code> + Registry <code>TimeZoneInformation</code>!</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5.4 -->
+        <section id="sec-5-4" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.4 Windows Registry Architecture, 6 HKEYs &amp; All 7 Hives</h2>
+              <div class="slide-ref">Sources: Week 7 (Slide 11 — ALL 7 Paths Yellow-Highlighted! &amp; Slide 28)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m5_t4"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Memorize Week 7 Slide 11's terminology (<span class="kw">Registry &rarr; HKEY &rarr; Key &rarr; Subkey &rarr; Branch &rarr; Value &rarr; Hives</span>)
+            and all <strong>seven highlighted physical hive files</strong> on disk. Forensic viewers include <code>regedit</code>, <code>regedt32</code>,
+            Eric Zimmerman's <strong>Registry Explorer</strong>, FTK, and Autopsy:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Windows Registry Architecture showing Root HKEYs and All 7 Physical Hive Files">
+              <!-- Top Banner -->
+              <rect x="20" y="14" width="780" height="44" rx="9" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+              <text x="410" y="41" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">6 Logical Root HKEYs: HKLM | HKCU | HKU | HKCR | HKCC | HKDD (Win 9x legacy)</text>
+
+              <!-- 5 System Hives Box -->
+              <rect x="20" y="72" width="445" height="142" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <text x="242" y="94" text-anchor="middle" fill="#854d0e" font-size="12.5" font-weight="700">5 System Hives: C:\Windows\System32\config\</text>
+              <text x="38" y="118" fill="#0f172a" font-size="11.5">&bull; <tspan font-weight="700">SYSTEM</tspan> &rarr; Hardware, USBSTOR, MountedDevices, TimeZone</text>
+              <text x="38" y="138" fill="#0f172a" font-size="11.5">&bull; <tspan font-weight="700">SOFTWARE</tspan> &rarr; Installed apps, OS version, ProfileList, Run keys</text>
+              <text x="38" y="158" fill="#0f172a" font-size="11.5">&bull; <tspan font-weight="700">SECURITY</tspan> &rarr; Local security &amp; audit policies</text>
+              <text x="38" y="178" fill="#0f172a" font-size="11.5">&bull; <tspan font-weight="700">SAM</tspan> &rarr; Local user accounts, SIDs, password NTLM hashes</text>
+              <text x="38" y="198" fill="#0f172a" font-size="11.5">&bull; <tspan font-weight="700">DEFAULT</tspan> &rarr; Default profile settings (HKU\.DEFAULT)</text>
+
+              <!-- 2 User Hives Box -->
+              <rect x="482" y="72" width="318" height="142" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="641" y="94" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">2 Per-User Hives (HKCU)</text>
+              <text x="498" y="122" fill="#0f172a" font-size="11" font-weight="700">6. NTUSER.DAT</text>
+              <text x="498" y="139" fill="#334155" font-size="10.5">C:\Users\&lt;user&gt;\NTUSER.DAT</text>
+              <text x="498" y="155" fill="#475569" font-size="10">MRUs, WordWheelQuery, TypedPaths, Run</text>
+
+              <text x="498" y="179" fill="#0f172a" font-size="11" font-weight="700">7. UsrClass.dat</text>
+              <text x="498" y="196" fill="#334155" font-size="10.5">...\AppData\Local\Microsoft\Windows\</text>
+              <text x="498" y="210" fill="#475569" font-size="10">Shellbags (folder views even after deletion!)</text>
+            </svg>
+            <div class="diagram-caption">Figure 5.3 &mdash; All 7 Yellow-Highlighted Windows Registry Hives (Week 7 Slide 11) and 6 Root HKEYs (Slide 28).</div>
+          </div>
+        </section>
+
+        <!-- SECTION 5.5 -->
+        <section id="sec-5-5" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.5 Must-Know Forensic Registry Keys, Lab 9 (USB) &amp; Lab 8 (Browser)</h2>
+              <div class="slide-ref">Sources: Week 5 (S10–11), Sep 25 Q3e, Jan 26 Q5, Lab 9 &amp; Lab 8 (Project TurbineX)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m5_t5"> Mark as Studied
+            </label>
+          </div>
+
+          <h3>A. Week 5 &amp; Sep 25 Q3e Forensic Registry Keys</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Registry Key</th>
+                  <th>Hive / Path</th>
+                  <th>Forensic Evidence Revealed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="kw">RunMRU</span></strong></td>
+                  <td><code>HKCU\...\Explorer\RunMRU</code></td>
+                  <td>Commands typed into <code>Win+R</code> Run box (<code>cmd</code>, <code>regedit</code>, <code>powershell</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Run</span></strong></td>
+                  <td><code>HKCU\...\CurrentVersion\Run</code></td>
+                  <td>Programs configured to auto-launch at user logon (malware persistence check).</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">TypedURLs</span> &amp; Download Dir</strong></td>
+                  <td><code>HKCU\...\Internet Explorer</code></td>
+                  <td>Manually typed legacy browser URLs &amp; last file save folder path (<code>REG_SZ</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">ProfileList</span></strong></td>
+                  <td><code>HKLM\...\Windows NT\...\ProfileList</code></td>
+                  <td>Maps user Security Identifiers (<code>S-1-5-21-...</code>) to user profile directories on disk.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">LastVisitedPidlMRU</span></strong> <em>(Sep 25 Q3e)</em></td>
+                  <td><code>NTUSER.DAT\...\Explorer\ComDlg32</code></td>
+                  <td>Tracks specific applications &amp; last folder paths used inside Open/Save file dialogs.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">TypedPaths</span> &amp; <span class="kw">WordWheelQuery</span></strong></td>
+                  <td><code>NTUSER.DAT\...\Explorer</code></td>
+                  <td>Paths typed into the File Explorer address bar (<code>TypedPaths</code>) and exact Windows search keywords (<code>WordWheelQuery</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>B. Lab 9 Deep Dive &mdash; The Two Critical USB Keys &amp; Event IDs (Jan 26 Q5 &amp; Voice Note)</h3>
+          <div class="card card-example">
+            <div class="card-title">&#128269; Linking a USB Flash Drive to the Crime Timeline</div>
+            <ol style="margin:0.2rem 0 0; padding-left:1.25rem;">
+              <li><strong>Key 1 &mdash; <span class="kw"><code>USBSTOR</code></span></strong> (<code>HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR</code>): Records Vendor, Product Name, and <strong>unique hardware serial number</strong> of every USB storage device ever attached (e.g., <code>KINGSTON 16GB</code>, <code>SanDisk CruzerBlade</code>).</li>
+              <li><strong>Key 2 &mdash; <span class="kw"><code>MountedDevices</code></span></strong> (<code>HKLM\SYSTEM\MountedDevices</code>): Maps that exact USB device/serial to its assigned Windows <strong>drive letter</strong> (<code>\DosDevices\E:</code>, <code>F:</code>) or volume GUID!</li>
+              <li><strong>Setup Timestamp:</strong> Check <code>C:\Windows\inf\setupapi.dev.log</code> for exact first plug-in date/time (watch UTC vs. UTC+8!).</li>
+              <li><strong>Windows Security Event IDs (Lab 9):</strong> <span class="kw"><code>4624</code></span> (Account logged on), <span class="kw"><code>4801</code></span> (Workstation unlocked), <span class="kw"><code>4663</code></span> (Attempt to access a file/object).</li>
+            </ol>
+          </div>
+
+          <h3>C. Lab 8 Deep Dive &mdash; Web Browser Forensics (Project TurbineX)</h3>
+          <ul>
+            <li><strong>Target Chromium SQLite Databases:</strong> Chrome (<code>AppData\Local\Google\Chrome\User Data\Default\History</code>) and Microsoft Edge (<code>AppData\Local\Microsoft\Edge\User Data\Default\History</code>).</li>
+            <li><strong>Tool &amp; Fields:</strong> NirSoft <span class="kw">BrowsingHistoryView</span> extracts <code>URL</code>, <code>Title</code>, <code>Visit Time</code>, <code>Visit Count</code>, <code>Visited From</code> (referrer), <code>Visit Type</code> (<em>Link</em> vs. <em>Typed URL</em>), <code>Visit Duration</code>, and <code>User Profile</code>.</li>
+            <li><strong>PowerShell Hash Verification Command (Lab 8):</strong><br>
+              <code>Get-ChildItem -Recurse -Filter History .\Image | Get-FileHash -Algorithm SHA256</code> (run BEFORE and AFTER opening to prove zero tampering).</li>
+            <li><strong>Anti-Forensic Query Limit:</strong> Searches like <em>&ldquo;how to delete browser history&rdquo;</em>, <em>&ldquo;does inprivate hide history&rdquo;</em>, or <em>&ldquo;ccleaner free download&rdquo;</em> prove <strong>intent/preparation</strong>, NOT actual data theft &mdash; always corroborate with firewall/proxy/cloud upload or USB artifacts!</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 5.6 -->
+        <section id="sec-5-6" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.6 Summary &amp; Top 5 Q5 Exam Traps</h2>
+              <div class="slide-ref">Final Q5 review before the 40-mark Q5 practice set</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m5_t6"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="card card-summary">
+            <div class="card-title">&#128203; Q5 One-Minute Memory Recap</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Storage Hierarchy:</strong> Sector (512B/4KB) &rarr; Cluster (allocation block) &rarr; LCN (starts at 0) &rarr; MBR Sector 0 (<code>0x01BE</code> partition table + <code>55 AA</code>).</li>
+              <li><strong>Deleted Data:</strong> Slack Space (inside assigned cluster tail) + Unallocated Space (free clusters still holding deleted files until overwritten).</li>
+              <li><strong>File Systems:</strong> Windows (<code>FAT32, exFAT, NTFS $MFT, ReFS</code>), Mac (<code>HFS+, APFS</code> + Boot Camp NTFS), Linux (<code>Ext3/4</code> + Inodes).</li>
+              <li><strong>7 Registry Hives:</strong> <code>SYSTEM, SOFTWARE, SECURITY, SAM, DEFAULT</code> (<code>System32\config\</code>) + <code>NTUSER.DAT, UsrClass.dat</code> (User profile).</li>
+              <li><strong>Labs 8 &amp; 9 Gold:</strong> <code>USBSTOR</code> + <code>MountedDevices</code> + Event IDs <code>4624/4801/4663</code> + <code>BrowsingHistoryView</code> + <code>Get-FileHash -Algorithm SHA256</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card card-trap">
+            <div class="card-title">&#9888;&#65039; Top 5 Q5 Exam Traps</div>
+            <ol style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Stopping at <code>USBSTOR</code> alone:</strong> <code>USBSTOR</code> gives brand/serial #, while <code>MountedDevices</code> maps it to drive letter <code>E:</code> &mdash; always cite BOTH!</li>
+              <li><strong>Ignoring the 8-hour UTC vs. UTC+8 gap:</strong> Always check <code>TimeZoneInformation</code> and NTFS UTC vs. FAT32 local timestamps before declaring timestomping!</li>
+              <li><strong>Saying sector = cluster:</strong> Sector is physical (512B); Cluster is the logical OS allocation block grouping multiple sectors.</li>
+              <li><strong>Treating a browser search as guilt:</strong> Lab 8 proves searches show <em>interest/preparation</em>, requiring endpoint/network corroboration.</li>
+              <li><strong>Imaging only one RAID disk:</strong> Must rebuild RAID stripe geometry or image logical RAID array so data isn't corrupted.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 5.7: PRACTICE EXAM -->
+        <section id="sec-5-7" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>5.7 Past-Paper-Format Practice Questions (Q5 Style &mdash; 40 Marks)</h2>
+              <div class="slide-ref">Aligned to Lecturer Tips Q5, Jan 25 Q1d/Q4b–c, Sep 25 Q2–Q3, Jan 26 Q5 &amp; Labs 8–9</div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar">
+            <span><strong>Instructions:</strong> Draw clean block/registry diagrams where helpful and cite exact Registry hive/key names and Event IDs.</span>
+            <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+          </div>
+
+          <!-- PRACTICE QUESTION 5A -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 5A &mdash; Storage Blocks, File Systems, RAID &amp; Timestamps</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> Explain the relationship between a <strong>Sector</strong>, a <strong>Cluster</strong>, <strong>Logical Cluster Number (LCN)</strong>, <strong>File Slack Space</strong>, and <strong>Unallocated Space</strong>, illustrating with a 4 KB cluster holding a 1 KB file that is later deleted.
+                </div>
+                <span class="marks-badge">[7 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [7 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Sector vs. Cluster <span class="scheme-tag">2 marks</span>:</strong> A sector is the smallest physical unit on disk (512 B / 4 KB); a cluster groups adjacent sectors (e.g., 8 &times; 512 B = 4 KB) as the smallest unit the OS allocates to a file.</li>
+                    <li><strong>LCN <span class="scheme-tag">1.5 marks</span>:</strong> Logical Cluster Number sequentially indexes every cluster in a partition from <code>0</code> so NTFS <code>$MFT</code> can track fragmented file blocks.</li>
+                    <li><strong>File Slack Space <span class="scheme-tag">2 marks</span>:</strong> Storing a 1 KB file inside a 4 KB cluster leaves 3 KB unused tail space (RAM slack + Drive slack) that may preserve remnants of previous deleted data.</li>
+                    <li><strong>Unallocated Space <span class="scheme-tag">1.5 marks</span>:</strong> Deleting only removes the directory/MFT reference; the cluster becomes unallocated while the 1 KB payload stays intact until overwritten, allowing <span class="kw">File Carving</span> recovery.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Compare the primary storage formats used across <strong>Windows (FAT32, exFAT, NTFS)</strong> and <strong>Macintosh (HFS+, APFS)</strong> in terms of structure/metadata and forensic capability.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>FAT32 / exFAT <span class="scheme-tag">2 marks</span>:</strong> Simple allocation table, 4 GB file limit on FAT32 (removed in exFAT for flash/SD), local timestamps, no built-in ACLs/encryption, simple deleted-chain carving.</li>
+                    <li><strong>NTFS <span class="scheme-tag">1.5 marks</span>:</strong> Uses <code>$MFT</code> (Master File Table), UTC timestamps, ACL permissions, journaling (<code>$LogFile</code>, <code>$UsnJrnl</code>), EFS &amp; Alternate Data Streams (ADS).</li>
+                    <li><strong>HFS+ / APFS <span class="scheme-tag">1.5 marks</span>:</strong> Legacy Apple HFS+ replaced by APFS (2017+) optimized for SSD/iOS flash storage with native per-file encryption and snapshots (Intel Macs may also dual-host NTFS via Boot Camp).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Explain <strong>FOUR (4)</strong> methods used to identify whether a suspect server uses a <strong>RAID</strong> array, and explain why you must not simply image one drive in isolation.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>4 Identification Ways (3m):</strong> (1) Physical inspection (multiple matched drives + hardware RAID controller card/NAS bay); (2) BIOS/UEFI or controller boot utility; (3) Windows Disk Management / Device Manager; (4) Acquisition tools reading RAID stripe metadata.</p>
+                  <p><strong>Why Not Image One Drive Alone (1m):</strong> Files are striped and parity-split across disks &mdash; pulling a single disk produces unreadable fragments unless the full array geometry is reconstructed.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>d.</strong> During analysis of a seized laptop in Malaysia (UTC+8), <code>SecretPlan.zip</code> on an NTFS drive shows a timestamp <strong>8 hours different</strong> from the suspect's FAT32 USB log. Give <strong>TWO (2)</strong> forensic causes and explain how to verify them.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Cause 1 &mdash; Timezone Storage Difference <span class="scheme-tag">1.5 marks</span>:</strong> NTFS/Windows Event logs store UTC internally while FAT32 / local OS views display UTC+8 (Malaysia time).</li>
+                    <li><strong>Cause 2 &mdash; Clock Skew or Timestomping <span class="scheme-tag">1 mark</span>:</strong> BIOS clock offset or anti-forensic timestamp manipulation.</li>
+                    <li><strong>Verification <span class="scheme-tag">1.5 marks</span>:</strong> Inspect <code>HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation</code> and compare <code>$STANDARD_INFORMATION</code> vs. <code>$FILE_NAME</code> timestamps inside NTFS <code>$MFT</code>.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- PRACTICE QUESTION 5B -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 5B &mdash; 7 Registry Hives, Lab 9 USB Keys &amp; Lab 8 Browser Forensics</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="q-stem">
+              <p style="margin:0;">
+                <strong>5B.</strong> An investigator receives a bit-stream image of a suspect's Windows 11 laptop in an intellectual-property theft case (<em>Project TurbineX</em>).
+                Before shutting down the office PC earlier, the suspect ran clean-up queries in Chrome and Edge, searched folders inside Windows Explorer,
+                opened dialogs in a text editor, and copied confidential blueprints onto an external USB flash drive.
+              </p>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> List all <strong>SEVEN (7)</strong> Windows Registry hive files and state the exact disk directory path where system hives vs. user hives are stored.
+                </div>
+                <span class="marks-badge">[7 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [7 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>5 System Hives in <code>C:\Windows\System32\config\</code> <span class="scheme-tag">4.5 marks</span>:</strong> <code>SYSTEM</code>, <code>SOFTWARE</code>, <code>SECURITY</code>, <code>SAM</code>, and <code>DEFAULT</code> (0.7m per hive + 1m exact path).</li>
+                    <li><strong>2 User Hives <span class="scheme-tag">2.5 marks</span>:</strong> <code>NTUSER.DAT</code> at <code>C:\Users\&lt;user&gt;\NTUSER.DAT</code> (1.25m) and <code>UsrClass.dat</code> at <code>C:\Users\&lt;user&gt;\AppData\Local\Microsoft\Windows\UsrClass.dat</code> (1.25m).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Identify the <strong>TWO (2)</strong> critical Windows Registry keys used to prove which specific USB drive was connected and which drive letter it received, plus <strong>TWO (2)</strong> supporting Windows logs / Event IDs (Lab 9).
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Key 1 &mdash; <code>USBSTOR</code> <span class="scheme-tag">1.5 marks</span>:</strong> <code>HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR</code> reveals USB Vendor, Product Name, and unique Serial Number.</li>
+                    <li><strong>Key 2 &mdash; <code>MountedDevices</code> <span class="scheme-tag">1.5 marks</span>:</strong> <code>HKLM\SYSTEM\MountedDevices</code> maps that USB device/serial to the assigned drive letter (e.g., <code>E:</code>).</li>
+                    <li><strong>Supporting Logs / Event IDs <span class="scheme-tag">2 marks</span>:</strong> <code>C:\Windows\inf\setupapi.dev.log</code> (first plug-in timestamp) and Security Event IDs <code>4624</code> (logon), <code>4801</code> (workstation unlock), <code>4663</code> (file/object access).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Explain what forensic evidence is recovered from <code>RunMRU</code>, <code>LastVisitedPidlMRU</code>, <code>TypedPaths</code>, and <code>WordWheelQuery</code>.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ol>
+                    <li><strong><code>RunMRU</code> <span class="scheme-tag">1 mark</span>:</strong> Commands executed via the Windows <code>Win+R</code> Run dialog (e.g., <code>cmd</code>, <code>powershell</code>).</li>
+                    <li><strong><code>LastVisitedPidlMRU</code> <span class="scheme-tag">1 mark</span>:</strong> Applications and the last folder path accessed in Open/Save dialogs.</li>
+                    <li><strong><code>TypedPaths</code> <span class="scheme-tag">1 mark</span>:</strong> Directory paths manually typed into the Windows File Explorer address bar.</li>
+                    <li><strong><code>WordWheelQuery</code> <span class="scheme-tag">1 mark</span>:</strong> Exact keywords searched using the Windows Explorer search box.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>d.</strong> Referring to Lab 8, name the Chromium database file &amp; forensic tool used to examine Edge/Chrome activity, write the PowerShell verification step, and state why finding searches like <em>&ldquo;how to delete browser history&rdquo;</em> alone is insufficient to prove data exfiltration.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>File &amp; Tool <span class="scheme-tag">1.5 marks</span>:</strong> SQLite <code>History</code> database inside Chrome/Edge <code>User Data\Default\</code> analyzed with NirSoft <span class="kw">BrowsingHistoryView</span>.</li>
+                    <li><strong>PowerShell Integrity Step <span class="scheme-tag">1.5 marks</span>:</strong> Run <code>Get-ChildItem -Recurse -Filter History .\Image | Get-FileHash -Algorithm SHA256</code> before and after analysis to verify hashes match.</li>
+                    <li><strong>Evidentiary Limitation <span class="scheme-tag">1 mark</span>:</strong> Search queries prove only <em>interest or preparation</em>, not actual theft &mdash; must corroborate with firewall/proxy logs, upload durations, or USB/file artifacts.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
