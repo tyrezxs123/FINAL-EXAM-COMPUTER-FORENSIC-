@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 (Q1 Mastery) — TEB3213 / TFB2143 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Module 1 &bull; Q1 Mastery</span>
+      </div>
+      <div class="topbar-right">
+        <span id="module-progress-text" class="progress-pill">0 / 6 studied (0%)</span>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Exam Question 1 Focus &bull; 20 Marks &bull; Weeks 1, 2, 3 &amp; 5</span>
+      <h1>Module 1: Investigation Process, Team Prep, Evidence Handling &amp; Key Comparisons</h1>
+      <p>
+        Master everything tested in <strong>Question 1</strong>: the 5-step crime scene investigation framework,
+        receiving an official report and assembling a team, proper evidence handling for courtroom admissibility,
+        and crisp distinctions between Cyber Security, Computer Forensics, Cryptography, and Steganography.
+      </p>
+      <div class="progress-track" style="margin-top: 1rem; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
+        <div id="module-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#127919; Q1 Exam Blueprint (Lecturer Tips + Past-Year Papers)</div>
+      <ul style="margin: 0.3rem 0 0; padding-left: 1.25rem;">
+        <li><strong>From Lecturer Voice Note &amp; TIPS.txt:</strong> Case scenario with subparts &bull; Detailed <span class="kw">5-step crime scene investigation process</span> (collection comes first!) &bull; Receiving a report from police/department &rarr; preparing a team (<span class="kw">public vs. private organizations</span>, checking sites) &bull; <span class="kw">Proper handling of evidence</span> &bull; Differentiating <span class="kw">Cyber Security, Computer Forensics, Cryptography &amp; Steganography</span>.</li>
+        <li><strong>Matching Past Papers:</strong> <em>Jan 26 Q1</em> (4 improper handling mistakes, legal admissibility, 3 preservation procedures), <em>Sep 25 Q1</em> (forensically sound, forensics vs. data recovery, workflow, artifact vs. evidence, mindsets), <em>May 25 Q1</em> &amp; <em>May/Sep 24 Q1</em> (types, investigator roles), <em>Jan 25 Q3</em> (initial assessment, public vs. private, legal terms).</li>
+      </ul>
+    </div>
+
+    <div class="layout-with-toc">
+      <aside class="toc-sidebar" aria-label="Module 1 sections">
+        <h3 class="toc-title">On This Page</h3>
+        <ul class="toc-list">
+          <li><a href="#sec-1-1">1.1 Core Foundations &amp; Roles</a></li>
+          <li><a href="#sec-1-2">1.2 5-Step Forensic Process</a></li>
+          <li><a href="#sec-1-3">1.3 Report, Team &amp; Public vs. Private</a></li>
+          <li><a href="#sec-1-4">1.4 Evidence Handling &amp; Admissibility</a></li>
+          <li><a href="#sec-1-5">1.5 Differentiating Key Terms</a></li>
+          <li><a href="#sec-1-6">1.6 Summary &amp; Exam Traps</a></li>
+          <li><a href="#sec-1-7">1.7 Practice Exam (40 Marks)</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- SECTION 1.1 -->
+        <section id="sec-1-1" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.1 Core Foundations: Forensics, Forensically Sound &amp; Artifacts vs. Evidence</h2>
+              <div class="slide-ref">Sources: Week 1 (S07–08, S37), Week 2 (S05), Week 3 (S15, S45–46), Sep 25 Q1 &amp; May 25 Q1</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m1_t1"> Mark as Studied
+            </label>
+          </div>
+
+          <h3>What is Computer Forensics?</h3>
+          <p>
+            <span class="kw">Computer forensics</span> (also called <em>cyber forensics</em> or <em>digital forensics</em>) is the
+            <span class="kw">application of investigation and analysis techniques</span> to <span class="kw">gather and preserve evidence</span>
+            from a computing device in a way that is <span class="kw">suitable for presentation in a court of law</span>.
+            Its core goal is to perform a structured investigation and maintain a <span class="kw">documented chain of evidence</span>
+            to determine <strong>what happened</strong> on a device and <strong>who was responsible</strong>.
+          </p>
+          <p>
+            In Week 2 (Slide 5) and CHFI (Week 3 Slide 45), digital forensics is defined as:
+            <em>&ldquo;The <span class="kw">preservation, identification, extraction, documentation, and interpretation</span> of digital media for <span class="kw">evidentiary and/or root cause analysis</span>.&rdquo;</em>
+          </p>
+
+          <h3>What Does &ldquo;Forensically Sound&rdquo; Mean? (Sep 25 Q1a &mdash; 2 Marks)</h3>
+          <p>
+            A procedure is <span class="kw">forensically sound</span> when digital evidence is acquired, preserved, and analyzed
+            using <span class="kw">scientifically validated tools and methods</span> that <span class="kw">do not alter the original evidence</span>
+            (e.g., using <span class="kw">write-blockers</span>, <span class="kw">bit-stream imaging</span>, <span class="kw">cryptographic hashing</span>,
+            and complete <span class="kw">chain-of-custody documentation</span>) so that another examiner can repeat the process and obtain
+            the exact same results in court.
+          </p>
+
+          <h3>Computer Forensics vs. Data Recovery (Sep 25 Q1b &mdash; 4 Marks)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Computer Forensics</th>
+                  <th>Data Recovery</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary Purpose</strong></td>
+                  <td>Investigate an incident/crime and preserve <span class="kw">legally admissible evidence</span> for court.</td>
+                  <td>Restore lost, deleted, or corrupted user files quickly so operations can resume.</td>
+                </tr>
+                <tr>
+                  <td><strong>Original Media Handling</strong></td>
+                  <td>Never altered; always uses <span class="kw">write-blockers</span> and works on a verified <span class="kw">bit-stream copy</span>.</td>
+                  <td>May modify the original drive, timestamps, or file system during repair.</td>
+                </tr>
+                <tr>
+                  <td><strong>Documentation &amp; Law</strong></td>
+                  <td>Strict <span class="kw">legal compliance</span>, hash verification, and unbroken <span class="kw">Chain of Custody</span>.</td>
+                  <td>Minimal documentation; not designed to withstand courtroom cross-examination.</td>
+                </tr>
+                <tr>
+                  <td><strong>Scope of Data</strong></td>
+                  <td>Examines active files, deleted files, <span class="kw">metadata</span>, logs, RAM, slack &amp; unallocated space.</td>
+                  <td>Focuses mainly on retrieving usable user documents/photos/databases.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Crime Scene Detective vs. House Cleaner</div>
+            <p style="margin:0;">
+              Imagine someone broke into your apartment and knocked over a bookshelf. A <strong>Data Recovery technician</strong>
+              is like a <em>house cleaner</em> &mdash; they quickly pick up your books and fix the shelf so you can live normally again,
+              wiping away fingerprints in the process. A <strong>Computer Forensics investigator</strong> is like a <em>CSI detective</em> &mdash;
+              they rope off the room, photograph every angle, dust for prints, bag every clue with tags, and never move a single
+              object before documenting it so a judge will trust the evidence.
+            </p>
+          </div>
+
+          <h3>Digital Artifact vs. Digital Evidence &amp; Data vs. Metadata</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Comparison Pair</th>
+                  <th>Term A</th>
+                  <th>Term B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Artifact vs. Evidence</strong><br><em>(Sep 25 Q1d)</em></td>
+                  <td><span class="kw">Digital Artifact</span>: Any residual trace of user or system activity left on a device (e.g., browser history entry, USB log, thumbnail, temporary file). It is <em>raw technical information</em> and may or may not relate to a crime.</td>
+                  <td><span class="kw">Digital Evidence</span>: A digital artifact that has been <span class="kw">identified as relevant to a case</span>, collected in a <span class="kw">forensically sound</span> manner, verified (hashed), documented with Chain of Custody, and deemed <span class="kw">admissible in court</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data vs. Metadata</strong><br><em>(Week 3 S15)</em></td>
+                  <td><span class="kw">Data</span>: Information stored in device memory; usually <span class="kw">raw and unprocessed</span> (e.g., the text written inside a Word report or pixels of a photo).</td>
+                  <td><span class="kw">Metadata</span>: &ldquo;Data about data&rdquo; &mdash; describes and gives context about the data; <span class="kw">always processed</span> (e.g., file name, file type, file size, MACB timestamps, EXIF camera model).</td>
+                </tr>
+                <tr>
+                  <td><strong>Forensics vs. Forensics Readiness</strong><br><em>(May/Sep 24 Q5d)</em></td>
+                  <td><span class="kw">Digital Forensics</span>: <em>Reactive</em> process performed <strong>after</strong> an incident occurs to collect, analyze, and present evidence.</td>
+                  <td><span class="kw">Digital Forensics Readiness</span>: <em>Proactive</em> organizational planning done <strong>before</strong> an incident to maximize evidence collection ability while minimizing investigation cost and business disruption.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Muddy Footprint &amp; Library Card</div>
+            <ul style="margin:0.2rem 0 0; padding-left:1.25rem;">
+              <li><strong>Artifact vs. Evidence:</strong> A muddy shoe print outside a bank is an <em>artifact</em> (anyone might have walked there). Once police photograph it next to a ruler, pour a plaster cast, log it in an evidence bag, and match it to the suspect's boots, it becomes <em>courtroom evidence</em>.</li>
+              <li><strong>Data vs. Metadata:</strong> The chapters inside a novel are the <em>data</em>. The sticker on the inside cover showing the book's title, author, date borrowed, and last borrower is the <em>metadata</em>.</li>
+            </ul>
+          </div>
+
+          <h3>Major Roles &amp; Technical Mindsets of a Forensic Investigator</h3>
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>6 Core Investigator Roles (Week 1 S37, Week 3 S46)</strong>
+              <ol style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Protect victim's system from further damage/malware.</li>
+                <li>Confirm/dismiss compromise &amp; determine <span class="kw">extent of damage</span>.</li>
+                <li>Answer <span class="kw">Who, What, When, Where, How &amp; Why</span>.</li>
+                <li>Gather data in a <span class="kw">forensically sound manner</span>.</li>
+                <li>Handle, preserve &amp; analyze evidence safely.</li>
+                <li>Prepare an objective report &amp; <span class="kw">present admissible evidence in court</span>.</li>
+              </ol>
+            </div>
+            <div class="def-box">
+              <strong>2 Key Technical Mindsets (Sep 25 Q1e)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.9rem;">
+                <li><span class="kw">Skeptical &amp; Evidence-Driven (Objectivity):</span> Never jump to conclusions from a single artifact (e.g., a username alone does not prove who sat at the keyboard); corroborate across multiple sources and stay unbiased.</li>
+                <li><span class="kw">Methodical / Preservation-First Mindset:</span> Assume every action leaves a trace; think like both a systems engineer (knowing where OS/apps hide traces) and an adversary (spotting anti-forensics or timestamp tampering).</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>6 Benefits of Forensics Readiness (Week 3 S46)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Strengthens company defense in lawsuits.</li>
+                <li>Fast, efficient investigation with minimal business disruption.</li>
+                <li>Extends InfoSec to IP protection, fraud &amp; extortion.</li>
+                <li>Structured log storage cuts internal investigation time/cost.</li>
+                <li>Simplifies handoff with law enforcement.</li>
+                <li>Supports thorough major-incident response.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1.2 -->
+        <section id="sec-1-2" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.2 The 5-Step Crime Scene / Forensic Investigation Process</h2>
+              <div class="slide-ref">Sources: Week 1 (S39 — DFRWS 2001), Week 2 (S06), Week 3 (S09, S17–18), Lecturer Voice Note &amp; TIPS.txt Q1</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m1_t2"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Your lecturer specifically emphasized: <em>&ldquo;Focus on the digital forensic investigation process &mdash; it is the basic framework of the course: the <span class="kw">five steps</span>. <span class="kw">Data collection comes first</span>, then the rest of the steps follow.&rdquo;</em>
+            Look at <strong>Week 1 Slide 39 (DFRWS 2001 diagram)</strong>, which groups the process into <strong>5 visual stages</strong> (splitting Examination &amp; Analysis into two sub-bullets if a question asks for 6 steps, as in <em>Jan 25 Q1c</em>):
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 860 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5-Step Digital Forensic Investigation Process Flowchart">
+              <defs>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+              </defs>
+              <!-- Step 1 -->
+              <rect x="10" y="25" width="145" height="125" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="82" cy="48" r="14" fill="#2563eb"/>
+              <text x="82" y="53" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">1</text>
+              <text x="82" y="79" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Preparation &amp;</text>
+              <text x="82" y="95" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Identification</text>
+              <text x="82" y="116" text-anchor="middle" fill="#475569" font-size="10.5">Verify incident, team,</text>
+              <text x="82" y="131" text-anchor="middle" fill="#475569" font-size="10.5">warrant &amp; target devices</text>
+
+              <line x1="155" y1="88" x2="180" y2="88" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+              <!-- Step 2 -->
+              <rect x="184" y="25" width="145" height="125" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <circle cx="256" cy="48" r="14" fill="#ca8a04"/>
+              <text x="256" y="53" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">2</text>
+              <text x="256" y="84" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Collection</text>
+              <text x="256" y="106" text-anchor="middle" fill="#475569" font-size="10.5">Acquire volatile RAM &amp;</text>
+              <text x="256" y="121" text-anchor="middle" fill="#475569" font-size="10.5">non-volatile media safely</text>
+              <text x="256" y="136" text-anchor="middle" fill="#475569" font-size="10.5">(Write-blocker / Faraday)</text>
+
+              <line x1="329" y1="88" x2="354" y2="88" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+              <!-- Step 3 -->
+              <rect x="358" y="25" width="145" height="125" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <circle cx="430" cy="48" r="14" fill="#059669"/>
+              <text x="430" y="53" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">3</text>
+              <text x="430" y="84" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Preservation</text>
+              <text x="430" y="106" text-anchor="middle" fill="#475569" font-size="10.5">Bit-stream imaging,</text>
+              <text x="430" y="121" text-anchor="middle" fill="#475569" font-size="10.5">SHA-256 hashing &amp;</text>
+              <text x="430" y="136" text-anchor="middle" fill="#475569" font-size="10.5">Chain of Custody</text>
+
+              <line x1="503" y1="88" x2="528" y2="88" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+              <!-- Step 4 -->
+              <rect x="532" y="25" width="145" height="125" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <circle cx="604" cy="48" r="14" fill="#4f46e5"/>
+              <text x="604" y="53" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">4</text>
+              <text x="604" y="79" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Examination &amp;</text>
+              <text x="604" y="95" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Analysis</text>
+              <text x="604" y="116" text-anchor="middle" fill="#475569" font-size="10.5">Work on copy: Autopsy,</text>
+              <text x="604" y="131" text-anchor="middle" fill="#475569" font-size="10.5">Volatility, timeline, 5W/H</text>
+
+              <line x1="677" y1="88" x2="702" y2="88" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+              <!-- Step 5 -->
+              <rect x="706" y="25" width="144" height="125" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <circle cx="778" cy="48" r="14" fill="#e11d48"/>
+              <text x="778" y="53" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">5</text>
+              <text x="778" y="79" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Presentation &amp;</text>
+              <text x="778" y="95" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Reporting</text>
+              <text x="778" y="116" text-anchor="middle" fill="#475569" font-size="10.5">Non-technical summary,</text>
+              <text x="778" y="131" text-anchor="middle" fill="#475569" font-size="10.5">courtroom testimony</text>
+            </svg>
+            <div class="diagram-caption">Figure 1.1 &mdash; The 5-Step Digital Forensics Process (DFRWS 2001, Week 1 Slide 39). Split Step 4 into Examination + Analysis whenever a question asks for 6 steps.</div>
+          </div>
+
+          <h3>Deep Breakdown of Each of the 5 Steps</h3>
+          <ol>
+            <li><strong><span class="kw">Preparation &amp; Identification</span>:</strong> Confirm an incident occurred, obtain written authorization or a search warrant, prepare the investigation team &amp; validated forensic toolkit, secure the scene, and identify all potential evidence sources (PCs, servers, USBs, phones, cloud accounts, logs).</li>
+            <li><strong><span class="kw">Collection (Acquisition)</span>:</strong> Gather digital evidence systematically using forensically sound techniques. Capture <span class="kw">volatile data first</span> (RAM, running processes, network connections) before power-off, then acquire non-volatile storage using <span class="kw">hardware write-blockers</span>. Isolate mobile phones in a <span class="kw">Faraday bag</span>.</li>
+            <li><strong><span class="kw">Preservation</span>:</strong> Create a verified <span class="kw">bit-stream (bit-for-bit) image</span>, compute <span class="kw">cryptographic hashes (SHA-256 / MD5)</span> immediately, label &amp; seal originals in tamper-evident anti-static bags, store securely with at least two copies (one offsite), and start the <span class="kw">Chain of Custody</span> log. <em>Never analyze the original media!</em></li>
+            <li><strong><span class="kw">Examination &amp; Analysis</span>:</strong>
+              <em>Examination</em> extracts and filters raw artifacts from the verified working copy (file systems, deleted files, registry, logs).
+              <em>Analysis</em> correlates those artifacts into a coherent timeline to answer the <span class="kw">5 Goals of Investigation</span>: <strong>What</strong> happened, <strong>Where</strong> it occurred, <strong>When</strong> it happened, <strong>Who</strong> was responsible, and <strong>How</strong> it was done.
+            </li>
+            <li><strong><span class="kw">Presentation (Documentation &amp; Reporting)</span>:</strong> Compile a clear, objective, repeatable final report containing Purpose, Author, a <span class="kw">non-technical Incident Summary</span> (understandable by a judge/jury), Evidence details (how, when, and who acquired it), and findings for court cross-examination.</li>
+          </ol>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Food Poisoning Health Inspector</div>
+            <p style="margin:0;">
+              When a restaurant receives a food-poisoning complaint: (1) <strong>Identify</strong> which kitchen stations and dishes are suspected;
+              (2) <strong>Collect</strong> samples wearing sterile gloves before staff wash the pots; (3) <strong>Preserve</strong> them in sealed, labeled,
+              refrigerated jars with signed custody sheets; (4) <strong>Examine &amp; Analyze</strong> a lab portion under a microscope to find the exact bacteria;
+              (5) <strong>Present</strong> a clear medical report in court that ordinary jurors can understand. If the inspector tasted the soup directly
+              from the pot with a dirty spoon first, the entire case would be thrown out!
+            </p>
+          </div>
+
+          <h3>How the Course's 3 Process Models Map Together (Crosswalk)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>5-Step DFRWS (Week 1 S39)</th>
+                  <th>4-Phase Model (Week 2 S06)</th>
+                  <th>8-Step Process (Week 3 S17–18)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Preparation &amp; Identification</td>
+                  <td>1. <span class="kw">Assess the situation</span></td>
+                  <td>1. Identification</td>
+                </tr>
+                <tr>
+                  <td>2. Collection</td>
+                  <td>2. <span class="kw">Acquire the data</span></td>
+                  <td>2. Preservation &rarr; 3. Collection (Faraday bag)</td>
+                </tr>
+                <tr>
+                  <td>3. Preservation</td>
+                  <td><em>(Included in Acquire: Store &amp; Archive)</em></td>
+                  <td><em>(Ongoing across Collection &amp; Storage)</em></td>
+                </tr>
+                <tr>
+                  <td>4. Examination &amp; Analysis</td>
+                  <td>3. <span class="kw">Analyze the data</span></td>
+                  <td>4. Examination &rarr; 5. Analysis &rarr; 6. Interpretation</td>
+                </tr>
+                <tr>
+                  <td>5. Presentation</td>
+                  <td>4. <span class="kw">Report the investigation</span></td>
+                  <td>7. Documentation &rarr; 8. Presentation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-example">
+            <div class="card-title">&#128269; Worked Example: Applying the 5 Steps to a Department Leak Report</div>
+            <p style="margin:0 0 0.4rem;"><strong>Scenario:</strong> The Finance Department reports suspicious unauthorized bank transfers from an accountant's workstation.</p>
+            <ol style="margin:0; padding-left:1.25rem;">
+              <li><strong>Preparation &amp; Identification:</strong> Obtain written authorization from management, assemble a small forensic team, verify company monitoring policies, photograph the workstation as found, and identify the PC, attached USB drives, and router/firewall logs.</li>
+              <li><strong>Collection:</strong> Because the PC is still powered on, capture volatile RAM first (FTK Imager) to grab active sessions/passwords, then acquire a bit-stream image of the hard drive through a hardware write-blocker.</li>
+              <li><strong>Preservation:</strong> Generate SHA-256 hashes for both the RAM dump and disk image, seal the original drive in an anti-static tamper-evident bag, store a backup offsite, and record every handoff on the Chain of Custody form.</li>
+              <li><strong>Examination &amp; Analysis:</strong> Rehash the working copy in the lab to confirm zero modification; examine browser history, emails, accounting logs, and registry keys (Autopsy / Volatility) to reconstruct the exact timeline and prove who initiated the transfer.</li>
+              <li><strong>Presentation:</strong> Write a formal report with a plain-English incident summary, documented evidence hashes, and timeline charts ready for HR disciplinary action or police prosecution.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 1.3 -->
+        <section id="sec-1-3" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.3 Receiving a Report, Preparing a Team &amp; Public vs. Private Investigations</h2>
+              <div class="slide-ref">Sources: Week 2 (S07–16, S30–35), Jan 25 Q3, Lecturer Voice Note &amp; TIPS.txt Q1</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m1_t3"> Mark as Studied
+            </label>
+          </div>
+
+          <h3>Step Zero After Receiving a Report: The Golden Priority Rule</h3>
+          <p>
+            When a report arrives from police or another department, do <strong>not</strong> blindly rush in and start unplugging cables.
+            Week 2 (Slides 7–9) sets a strict priority order (unless national security or human life is at risk):
+          </p>
+          <ol>
+            <li><strong><span class="kw">Protect the organization from further harm</span></strong> (highest priority &mdash; stop ongoing damage first!)</li>
+            <li><strong>Restore critical services</strong> (if required to keep the organization running)</li>
+            <li><strong>Conduct the incident investigation</strong> (preserving findings for possible future legal submission)</li>
+          </ol>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traffic Light Law Enforcement Decision Model">
+              <rect x="20" y="20" width="215" height="115" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <circle cx="52" cy="52" r="14" fill="#e11d48"/>
+              <text x="76" y="57" fill="#9f1239" font-size="13.5" font-weight="700">RED: No Law Enforcement</text>
+              <text x="36" y="85" fill="#334155" font-size="11.5">Proceed independently with</text>
+              <text x="36" y="102" fill="#334155" font-size="11.5">internal investigation &amp; preserve</text>
+              <text x="36" y="119" fill="#334155" font-size="11.5">evidence for future submission.</text>
+
+              <rect x="272" y="20" width="216" height="115" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <circle cx="304" cy="52" r="14" fill="#eab308"/>
+              <text x="328" y="57" fill="#854d0e" font-size="13" font-weight="700">YELLOW: Legal Decision</text>
+              <text x="288" y="85" fill="#334155" font-size="11.5">Consult legal advisors:</text>
+              <text x="288" y="102" fill="#0f172a" font-size="11.5" font-weight="700">&ldquo;Should Law Enforcement</text>
+              <text x="288" y="119" fill="#0f172a" font-size="11.5" font-weight="700">be involved?&rdquo;</text>
+
+              <rect x="525" y="20" width="215" height="115" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <circle cx="557" cy="52" r="14" fill="#10b981"/>
+              <text x="581" y="57" fill="#065f46" font-size="13" font-weight="700">GREEN: Involve Police</text>
+              <text x="541" y="85" fill="#334155" font-size="11.5">Contact Law Enforcement,</text>
+              <text x="541" y="102" fill="#334155" font-size="11.5">hand over / provide assistance</text>
+              <text x="541" y="119" fill="#334155" font-size="11.5">(continue internal unless told stop).</text>
+            </svg>
+            <div class="diagram-caption">Figure 1.2 &mdash; Initial Law Enforcement Decision Model (Week 2 Slide 7).</div>
+          </div>
+
+          <h3>The 5 Sub-Phases of Initial Assessment &amp; Team Preparation (Week 2 S08–16, Jan 25 Q3a)</h3>
+          <ol>
+            <li><strong>Notify Decision Makers &amp; Obtain <span class="kw">Written Authorization</span>:</strong> Never investigate without documented approval from an authorized executive (unless existing written IR policies already grant authority). Document every decision from minute one.</li>
+            <li><strong>Review Applicable Laws &amp; Internal Policies:</strong>
+              Check legal authority to investigate and verify <span class="kw">privacy policies</span> (many companies publish a <span class="kw">warning banner</span> stating <span class="kw">no expectation of privacy</span> on company computers/email as a condition of employment).
+              Also enforce <span class="kw">Customer Privacy &amp; Confidentiality</span> (Week 2 `(1)` S12): transfer data securely, store locally (not on open network shares), restrict access, and retain documentation post-closure per criminal/civil legal retention rules.
+            </li>
+            <li><strong>Prepare &amp; Identify the <span class="kw">Investigation Team</span> (Week 2 S13 &mdash; Key Lecturer Tip!):</strong>
+              <ul>
+                <li>Select qualified personnel who actually know forensic procedures and clearly define each member's responsibilities.</li>
+                <li>Assign a dedicated <span class="kw">Technical Lead</span> to coordinate technical acquisition and analysis.</li>
+                <li>Keep the team <span class="kw">as small as possible</span> to maintain <span class="kw">confidentiality</span> and prevent internal leaks (especially if the suspect is an insider!).</li>
+                <li>Determine whether the site/organization is <span class="kw">public or private</span>, inspect organizational sites/policies, and if internal skills are lacking, hire a vetted external team after verifying their security clearance and written authorization.</li>
+              </ul>
+            </li>
+            <li><strong>Conduct a Thorough Assessment (Week 2 S14–15):</strong> Identify affected networks/files, obtain <span class="kw">network topology diagrams</span>, identify external/remote storage, capture live network traffic <em>only if ongoing suspicious activity exists</em>, check OS/app states, inspect affected servers, <span class="kw">interview users &amp; system administrators</span> (documenting outcomes), and pull firewall/router logs to trace the attack path.</li>
+            <li><strong>Prepare the <span class="kw">Assessment Document</span> (5 Mandatory Items &mdash; Week 2 S16):</strong>
+              (1) <span class="kw">Initial estimate</span> of business impact,
+              (2) <span class="kw">Detailed network topology diagram</span> marking affected systems,
+              (3) <span class="kw">Summaries of interviews</span> (users &amp; sysadmins),
+              (4) <span class="kw">Reports and logs</span> generated during assessment, and
+              (5) <span class="kw">Proposed course of action</span>.
+            </li>
+          </ol>
+
+          <h3>Public vs. Private / Corporate Investigations (Week 2 S32–34, Jan 25 Q3b)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th><span class="kw">Public Investigations</span></th>
+                  <th><span class="kw">Private / Corporate Investigations</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Who Conducts It</strong></td>
+                  <td>Government &amp; law enforcement agencies (police, FBI, CyberCSI, MCMC).</td>
+                  <td>Private companies, internal IT/security teams, corporate lawyers, private forensic firms.</td>
+                </tr>
+                <tr>
+                  <td><strong>Purpose / Cases</strong></td>
+                  <td>Criminal investigations and criminal prosecution (e.g., hacking, fraud, murder, narcotics).</td>
+                  <td>Policy violations, HR disputes, civil litigation, <span class="kw">embezzlement</span>, <span class="kw">industrial espionage</span>, sabotage, email harassment, data falsification.</td>
+                </tr>
+                <tr>
+                  <td><strong>Legal Authority</strong></td>
+                  <td>Must strictly obey constitutional <span class="kw">Law of Search and Seizure</span>, <span class="kw">probable cause</span>, and obtain a <span class="kw">search warrant</span>.</td>
+                  <td>Governed by internal company policies, employment contracts, warning banners, and civil/labor law.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case Flow / Stages</strong></td>
+                  <td>Follows <span class="kw">three stages</span>: <strong>1. Complaint &rarr; 2. Investigation &rarr; 3. Prosecution</strong> (Week 2 S33).</td>
+                  <td>Internal report &rarr; Authorization &rarr; Assessment/Acquisition &rarr; Disciplinary action, civil suit, or referral to police.</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary Focus</strong></td>
+                  <td>Prosecuting offenders and protecting public safety while safeguarding suspects' legal rights.</td>
+                  <td>Protecting business continuity, intellectual property, reputation, and minimizing downtime.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: City Police Raid vs. Mall Manager Audit</div>
+            <p style="margin:0;">
+              A <strong>Public Investigation</strong> is like city police wanting to search a citizen's private home &mdash; they must convince a judge
+              they have <em>probable cause</em> and carry a signed <em>search warrant</em>. A <strong>Private/Corporate Investigation</strong> is like
+              a shopping mall manager inspecting their own staff lockers and security cameras &mdash; because employees already signed workplace rules
+              agreeing to monitoring (<em>no expectation of privacy</em>), the company can inspect its own devices quickly, though it must still preserve
+              evidence properly in case the dispute goes to court later.
+            </p>
+          </div>
+
+          <h3>High-Yield Legal Terms, Corporate Crimes &amp; Professional Conduct</h3>
+          <div class="def-grid">
+            <div class="def-box">
+              <strong><span class="kw">Embezzlement</span> (Week 2 S34)</strong>
+              When an employee entrusted with a company's finances secretly transfers or steals company money into their own personal account (financial fraud).
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Industrial Espionage</span> (Week 2 S34)</strong>
+              Spying on or secretly gathering confidential trade secrets, product designs, or business information from an organization, usually to benefit a competitor.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Warning Banner</span> (Jan 25 Q3c)</strong>
+              A login screen notice informing users that the system is company property, activity is monitored, and users have <em>no expectation of privacy</em>.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Police Blotter</span> (Jan 25 Q3c)</strong>
+              An official chronological daily log maintained by police recording all reported complaints, incidents, arrests, and initial officer actions.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Voir Dire</span> (Jan 25 Q3c)</strong>
+              Courtroom questioning of a forensic examiner (or juror) before testimony to test their qualifications, training, objectivity, and credibility as an expert witness.
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Search Warrant</span> &amp; <span class="kw">HTCIA</span></strong>
+              <strong>Search Warrant:</strong> Court order authorizing police to search specific locations/devices based on probable cause.<br>
+              <strong>HTCIA</strong> (founded 1989): International non-profit dedicated to <span class="kw">prevention, investigation, and prosecution</span> of high-tech crimes.
+            </div>
+          </div>
+          <p style="margin-top:0.6rem;">
+            <strong>Professional Conduct (Week 2 S35):</strong> Credibility depends on ethics, honesty, continuous training,
+            <span class="kw">Objectivity</span> (forming unbiased, fact-based opinions), and strict <span class="kw">Confidentiality</span> (especially in corporate cases).
+          </p>
+        </section>
+
+        <!-- SECTION 1.4 -->
+        <section id="sec-1-4" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.4 Proper Evidence Handling, Integrity &amp; Legal Admissibility</h2>
+              <div class="slide-ref">Sources: Week 2 (S18–21, S37–39), Week 3 (S62–66), Jan 26 Q1 &amp; Lecturer Voice Note Q1</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m1_t4"> Mark as Studied
+            </label>
+          </div>
+
+          <h3>1. Building &amp; Archiving Your Forensic Toolkit (Week 2 S18 &mdash; Yellow-Highlighted!)</h3>
+          <ul>
+            <li><strong>Decide tools before starting</strong> and list every target <span class="kw">operating system</span> so you bring compatible tools.</li>
+            <li><strong><span class="kw">Archive and preserve backup copies</span> of the exact tool versions</strong> used &mdash; this lets you prove in court <em>how</em> you collected and analyzed the data.</li>
+            <li>Essential toolkit capabilities: collecting/analyzing <span class="kw">metadata</span>, creating <span class="kw">bit-to-bit and logical copies</span>, collecting <span class="kw">volatile data</span>, generating <span class="kw">checksums and digital signatures</span>, hardware <span class="kw">write-blockers</span>, and a <span class="kw">digital camera</span> for physical scene photos.</li>
+          </ul>
+
+          <h3>2. Offline vs. Online Investigations (Week 2 S19)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>How It Works</th>
+                  <th>Pros &amp; Limitations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="kw">Offline Investigation</span></td>
+                  <td>Analysis is performed on a <span class="kw">bit-wise copy</span> (complete image including boot sector, partition table, and unallocated space).</td>
+                  <td><strong>Preferred &amp; safest:</strong> zero risk of damaging original evidence. Limitation: only usable where an image can be created; cannot capture live volatile RAM data after shutdown.</td>
+                </tr>
+                <tr>
+                  <td><span class="kw">Online Investigation</span></td>
+                  <td>Analysis/collection is performed directly on the <span class="kw">original live system</span> while powered on.</td>
+                  <td>Necessary to capture volatile data (RAM, running processes, routing tables, open network sockets), but carries a <strong>high risk of altering evidence</strong> &mdash; requires extreme care and documentation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Proper Storage, Preservation &amp; Chain of Custody Rules (Week 2 S21 &amp; Week 3 S66)</h3>
+          <ul>
+            <li><strong>Write Protection &amp; Hashing:</strong> Always connect suspect drives via a <span class="kw">hardware or software write-blocker</span>, create a bit-stream image, and generate <span class="kw">SHA-256 / MD5 hash values</span> (and digital signatures) immediately at acquisition and again before lab analysis.</li>
+            <li><strong>Physical &amp; Environmental Protection:</strong> Seal originals in <span class="kw">Sirchie tamper-evident evidence bags</span> and <span class="kw">anti-static bags</span>. Protect storage drives from <span class="kw">magnetic fields</span> and <span class="kw">static electricity</span>. Place mobile/wireless devices in a <span class="kw">Faraday bag</span> to block remote wiping.</li>
+            <li><strong>Redundancy &amp; Dual Security:</strong> Make <span class="kw">at least two copies</span> of collected evidence and store one copy in a <span class="kw">secure offsite location</span>. Lock originals in a <span class="kw">tamper-proof physical vault/safe</span> (physically secured, restricted access + Lab Sign-In Sheet) and password-protect/encrypt working media (digitally secured).</li>
+            <li><strong>Unbroken <span class="kw">Chain of Custody</span>:</strong> A chronological written record tracking every person who collected, possessed, transferred, accessed, or stored the evidence from seizure to courtroom.</li>
+          </ul>
+
+          <div class="coc-form" role="region" aria-label="Chain of Custody Form Structure">
+            <div class="coc-header">CHAIN OF CUSTODY FORM (Week 2 Slide 38 Standard Fields)</div>
+            <div class="coc-grid">
+              <div class="coc-cell"><div class="coc-label">Case #</div>CF-2026-041</div>
+              <div class="coc-cell"><div class="coc-label">Suspect</div>[Name / ID]</div>
+              <div class="coc-cell"><div class="coc-label">Examiner</div>[Lead Investigator]</div>
+              <div class="coc-cell"><div class="coc-label">Page #</div>1 of 1</div>
+            </div>
+            <div class="coc-grid">
+              <div class="coc-cell"><div class="coc-label">Item #</div>EX-001</div>
+              <div class="coc-cell"><div class="coc-label">Manufacturer / Model</div>Samsung 970 EVO 1TB</div>
+              <div class="coc-cell"><div class="coc-label">Serial #</div>S4EWNX0M123456</div>
+              <div class="coc-cell"><div class="coc-label">Description &amp; Hash</div>Bit-stream E01 + SHA-256</div>
+            </div>
+            <div class="coc-grid">
+              <div class="coc-cell"><div class="coc-label">Released By (Name &amp; Sig.)</div>First Responder A</div>
+              <div class="coc-cell"><div class="coc-label">Date / Time Released</div>12-Dec-2026 10:15</div>
+              <div class="coc-cell"><div class="coc-label">Received By (Name &amp; Sig.)</div>Lab Custodian B</div>
+              <div class="coc-cell"><div class="coc-label">Date / Time Received</div>12-Dec-2026 10:40</div>
+            </div>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Armored Courier Delivering a Diamond Ring</div>
+            <p style="margin:0;">
+              Think of digital evidence like a priceless diamond ring being shipped to court:
+              the <strong>write-blocker</strong> is the armored glass case preventing anyone from touching it;
+              the <strong>SHA-256 hash</strong> is a unique tamper-evident wax seal (if even one microscopic speck changes, the seal breaks completely);
+              <strong>anti-static/Faraday storage</strong> is the shockproof safe box; and the <strong>Chain of Custody</strong> is the courier's signed
+              tracking receipt at every handoff from pickup to courtroom.
+            </p>
+          </div>
+
+          <h3>4 Fatal Evidence-Handling Mistakes &amp; Courtroom Impact (Directly Targets Jan 26 Q1!)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Improper Practice (Mistake)</th>
+                  <th>Why It Violates Forensic Procedures</th>
+                  <th>Legal / Courtroom Consequence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. No photographs or scene documentation</strong> before touching the computer</td>
+                  <td>Destroys visual proof of the original state (screen contents, running apps, cable connections, surrounding notes/USBs).</td>
+                  <td>Weakens <span class="kw">credibility</span> and repeatability; examiner cannot prove what was actually on screen at seizure.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Directly browsing files on the original hard drive</strong> without a write-blocker/image</td>
+                  <td>OS automatically alters <span class="kw">MACB timestamps</span> (e.g., Last Accessed), writes temp/log files, and can overwrite deleted data in unallocated space.</td>
+                  <td>Compromises <span class="kw">evidence integrity</span>; defense argues files were altered/planted by the investigator &rarr; evidence ruled <span class="kw">inadmissible</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Copying select files onto a personal unlabeled USB drive</strong></td>
+                  <td>Causes <span class="kw">cross-contamination</span> with personal data, omits hidden/deleted files &amp; unallocated space (logical drag-and-drop is NOT a bit-stream image), and prevents item identification.</td>
+                  <td>Fails <span class="kw">authenticity</span> challenge under Rules of Evidence (FRE); no proof the files truly came unmodified from the suspect's PC.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. No Chain of Custody documentation</strong> (and no hash verification)</td>
+                  <td>Leaves unexplained custody gaps &mdash; nobody can prove who held the drive, when it moved, or whether it was tampered with in transit.</td>
+                  <td>Court may <span class="kw">exclude (throw out) the evidence</span> entirely due to broken custody and unproven integrity, collapsing the prosecution/civil case.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 1.5 -->
+        <section id="sec-1-5" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.5 Differentiating Key Terms (Lecturer Tip Spotlight!)</h2>
+              <div class="slide-ref">Sources: Week 1 (S09, S40, S42), Weeks 8–9 (S33–40), Lecturer Voice Note &amp; TIPS.txt Q1</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m1_t5"> Mark as Studied
+            </label>
+          </div>
+
+          <p>
+            Both tip files highlight a comparison question at the end of Q1: <em>&ldquo;differences between cyber, cryptography, etc.&rdquo;</em> /
+            <em>&ldquo;differentiating ...graphy&rdquo;</em>. Memorize both tables below so you can nail any combination they ask!
+          </p>
+
+          <h3>Comparison 1: Cyber Security vs. Computer Forensics (Week 1 Slide 9 Exact Table)</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th><span class="kw">Cyber Security</span></th>
+                  <th><span class="kw">Computer Forensics</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary Goal</strong></td>
+                  <td><strong>Prevent</strong> cyberattacks and secure systems <em>before/during</em> an attack (proactive defense).</td>
+                  <td><strong>Investigate</strong> and recover evidence <em>after</em> a cybercrime or incident occurs (reactive analysis).</td>
+                </tr>
+                <tr>
+                  <td><strong>Main Tools / Skills</strong></td>
+                  <td>Programming, networking, OS hardening, firewalls, IDS/IPS, antivirus setup.</td>
+                  <td>Programming, <span class="kw">disk imaging</span>, <span class="kw">data carving</span>, forensic software (Autopsy, FTK, Volatility).</td>
+                </tr>
+                <tr>
+                  <td><strong>Professionals Involved</strong></td>
+                  <td>Cybersecurity analysts, ethical hackers, network security specialists.</td>
+                  <td>Digital forensic analysts, forensic investigators.</td>
+                </tr>
+                <tr>
+                  <td><strong>Environment</strong></td>
+                  <td>IT departments, SOCs (Security Operations Centers).</td>
+                  <td>Law enforcement, private investigation firms, corporate legal teams.</td>
+                </tr>
+                <tr>
+                  <td><strong>Evidence Handling</strong></td>
+                  <td>Not typically bound by courtroom evidence rules.</td>
+                  <td>Must strictly follow <span class="kw">legal procedures</span>, hashing, and Chain of Custody.</td>
+                </tr>
+                <tr>
+                  <td><strong>Output / Deliverables</strong></td>
+                  <td>Secured systems, incident prevention, risk assessments, patched vulnerabilities.</td>
+                  <td>Recovered data, <span class="kw">forensic reports</span>, legally admissible evidence.</td>
+                </tr>
+                <tr>
+                  <td><strong>Overlap</strong></td>
+                  <td>Shares foundational skills (programming, networking, encryption) with forensics.</td>
+                  <td>Forensic root-cause insights feed back to strengthen future cybersecurity defenses.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Comparison 2: Cryptography vs. Steganography vs. Computer Forensics</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th><span class="kw">Cryptography</span></th>
+                  <th><span class="kw">Steganography</span></th>
+                  <th><span class="kw">Computer Forensics</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Core Goal</strong></td>
+                  <td><strong>Scramble</strong> readable plaintext into unreadable ciphertext so unauthorized people cannot read it.</td>
+                  <td><strong>Hide the very existence</strong> of a secret message inside an ordinary carrier file (image, audio, HTML).</td>
+                  <td><strong>Uncover, preserve &amp; analyze</strong> digital evidence (including encrypted or hidden data) for legal proof.</td>
+                </tr>
+                <tr>
+                  <td><strong>Visibility of Secret</strong></td>
+                  <td>Everyone can <em>see</em> an encrypted file exists, but cannot read its contents without the key.</td>
+                  <td>Nobody even suspects a secret message is present because the host file looks completely normal.</td>
+                  <td>Aims to make hidden or scrambled digital traces visible and verifiable in court.</td>
+                </tr>
+                <tr>
+                  <td><strong>How It Works</strong></td>
+                  <td>Mathematical algorithms &amp; keys (e.g., AES, BitLocker, RSA, SHA-256 hashing).</td>
+                  <td><span class="kw">Insertion</span> (e.g., hidden HTML tags) or <span class="kw">Substitution</span> (altering the last 2 LSBs of image pixels).</td>
+                  <td>Disk imaging, write-blocking, file carving, decryption/cryptanalysis, <span class="kw">steganalysis</span>, log &amp; timeline correlation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Forensic Role / Countermeasure</strong></td>
+                  <td>Used legitimately to protect evidence/drives; used by suspects as <span class="kw">anti-forensics</span> (data transformation). Countered by RAM key extraction / cryptanalysis.</td>
+                  <td>Used for digital watermarks (copyright) or secretly smuggling data. Countered by <span class="kw">steganalysis tools</span> (comparing duplicate file hashes, checking installed steg tools).</td>
+                  <td>The overarching scientific discipline ensuring both legal compliance and technical truth.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-analogy">
+            <div class="card-title">&#128161; Everyday Analogy: Locked Safe vs. Invisible Ink vs. CSI Detective</div>
+            <ul style="margin:0.2rem 0 0; padding-left:1.25rem;">
+              <li><strong>Cyber Security:</strong> Building strong locks, alarm sensors, and security guards around a bank vault to stop robbers from getting in.</li>
+              <li><strong>Cryptography:</strong> Putting your secret diary inside a heavy locked steel safe &mdash; anyone walking past sees the safe, but cannot read the diary without the combination key.</li>
+              <li><strong>Steganography:</strong> Writing your secret message in invisible lemon-juice ink on the back of a normal birthday postcard &mdash; nobody even knows a secret is hidden there!</li>
+              <li><strong>Computer Forensics:</strong> The detective who arrives after a crime, carefully bags both the safe and the postcard without smudging fingerprints, uncovers what was hidden, and presents the proof in court.</li>
+            </ul>
+          </div>
+
+          <h3>Bonus Quick Differentiators</h3>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Pair</th>
+                  <th>Key Difference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cybercrime vs. Cyber Law</strong></td>
+                  <td><strong>Cybercrime</strong> is any illegal/unlawful activity using a computer or network (internal threats or external attacks). <strong>Cyber Law</strong> is the legislation passed by a government (e.g., Malaysia CCA 1997, US CFAA) to prosecute online crimes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Criminal vs. Civil Case</strong></td>
+                  <td><strong>Criminal case</strong> involves breaking government criminal law (prosecuted by the state; e.g., hacking, fraud). <strong>Civil case</strong> involves legal disputes between private parties/companies (e.g., contract/NDA breach, IP lawsuit). Note: Evidence admitted in one can be used in the other!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 1.6 -->
+        <section id="sec-1-6" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.6 Quick-Review Cheat Sheet &amp; Common Exam Traps</h2>
+              <div class="slide-ref">Fast pre-exam checklist for Question 1</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_m1_t6"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="card card-summary">
+            <div class="card-title">&#128203; Q1 One-Minute Memory Recap</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>5-Step Process (DFRWS):</strong> <code>1. Preparation &amp; Identification &rarr; 2. Collection &rarr; 3. Preservation &rarr; 4. Examination &amp; Analysis &rarr; 5. Presentation</code>.</li>
+              <li><strong>4-Phase Model (Week 2):</strong> <code>Assess &rarr; Acquire &rarr; Analyze &rarr; Report</code>.</li>
+              <li><strong>Priority Rule:</strong> <em>Protect organization from further harm</em> &gt; <em>Restore services</em> &gt; <em>Investigate</em> (unless national security / life safety is at risk).</li>
+              <li><strong>Team Prep:</strong> Written authorization &bull; Check laws/policies (no expectation of privacy) &bull; Assign Technical Lead &bull; Keep team <strong>small</strong> for confidentiality &bull; Verify external clearance &bull; Archive toolkit copies.</li>
+              <li><strong>Public vs. Private:</strong> Public = Police + Search Warrant + 3 stages (<code>Complaint &rarr; Investigation &rarr; Prosecution</code>); Private = Corporate policies + Embezzlement / Industrial Espionage.</li>
+              <li><strong>Evidence Integrity Formula:</strong> Photo/document first + Write-blocker + Bit-stream image + SHA-256 hash &amp; rehash + 2 copies (1 offsite) + Anti-static/Faraday tamper-evident bags + Unbroken Chain of Custody.</li>
+              <li><strong>Key Differentiators:</strong> Cyber Security (prevent) vs. Forensics (investigate for court); Cryptography (scramble content) vs. Steganography (hide existence).</li>
+            </ul>
+          </div>
+
+          <div class="card card-trap">
+            <div class="card-title">&#9888;&#65039; Top 5 Q1 Exam Traps (Avoid Losing Easy Marks!)</div>
+            <ol style="margin:0.25rem 0 0; padding-left:1.25rem;">
+              <li><strong>Trap 1 &mdash; Jumping straight to analysis:</strong> Always state that <em>Preparation/Identification, Collection, and Preservation</em> (write-blocker + imaging + hashing) MUST happen <strong>before</strong> examining or analyzing any files.</li>
+              <li><strong>Trap 2 &mdash; Stopping at &ldquo;it's bad&rdquo; for mistakes:</strong> In a Jan 26 Q1 scenario, naming a mistake only gets half marks! You MUST explain <em>technically</em> what goes wrong (e.g., alters MACB timestamps, overwrites unallocated space, causes contamination) AND <em>legally</em> why it hurts <span class="kw">authenticity, integrity, credibility, and court admissibility</span>.</li>
+              <li><strong>Trap 3 &mdash; Confusing Cryptography with Steganography:</strong> Remember: Cryptography hides the <em>meaning</em> (scrambles data so it's unreadable); Steganography hides the <em>existence</em> of the message inside a normal carrier file.</li>
+              <li><strong>Trap 4 &mdash; Saying &ldquo;make a large team&rdquo;:</strong> Week 2 Slide 13 explicitly warns to keep the investigation team <strong>as small as possible</strong> to preserve confidentiality and prevent leaks!</li>
+              <li><strong>Trap 5 &mdash; Writing a technical Incident Summary:</strong> In the final report (Week 2 S28), the Incident Summary must be written for a <strong>non-technical audience</strong> (such as a judge or jury), not filled with raw hex jargon.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 1.7: PAST-PAPER PRACTICE SETS -->
+        <section id="sec-1-7" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>1.7 Past-Paper-Format Practice Questions (Q1 Style &mdash; 40 Marks)</h2>
+              <div class="slide-ref">Matched to UTP TFB2143 / TEB3213 exact structure (20 marks per question). Attempt each question first, then expand the Marking Scheme!</div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar">
+            <span><strong>Instructions:</strong> Show clear reasoning, use exact forensic keywords, and allocate ~36 minutes per 20-mark question.</span>
+            <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+          </div>
+
+          <!-- PRACTICE SET 1A -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 1A &mdash; Case Scenario (Jan 26 Q1 + Lecturer Tips Style)</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="q-stem">
+              <p style="margin:0 0 0.5rem;">
+                <strong>1A.</strong> The Finance Department of a private university receives an urgent tip-off from local police
+                that an internal finance officer may be committing <strong>embezzlement</strong> and leaking confidential tender
+                documents to an external contractor. The university's IT support technician immediately walks into the officer's
+                empty office while the computer is still switched on and performs the following actions:
+              </p>
+              <ul style="margin:0.25rem 0 0.5rem; padding-left:1.3rem;">
+                <li>He invites five colleagues from different departments into the room to help search through folders on the suspect's live desktop without obtaining written authorization.</li>
+                <li>He does not take any photographs of the workstation or screen before opening emails and financial spreadsheets directly on the original hard drive.</li>
+                <li>He copies suspicious PDF files and an encrypted ZIP archive onto his personal unlabeled USB flash drive and hands it to the Finance Manager without filling out any custody log or generating hash values.</li>
+              </ul>
+              <p style="margin:0;">
+                During later inspection, investigators also suspect that secret tender bids may have been hidden inside ordinary campus event photos sent by email. The university now plans to press criminal charges.
+              </p>
+            </div>
+
+            <!-- 1A(a) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> Apply the <strong>FIVE (5)</strong> steps of the digital forensic investigation process to explain how a trained forensic investigator should have handled this case from receiving the report until courtroom presentation.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>Marking Breakdown:</strong> 1 mark per accurately applied step (5 marks) + 1 mark for proper logical sequencing / emphasizing collection &amp; preservation before analysis.</p>
+                  <ol>
+                    <li><strong>Preparation &amp; Identification <span class="scheme-tag">1 mark</span>:</strong> Obtain <span class="kw">written authorization</span> from university management, coordinate with police/legal advisors (Traffic Light decision), review internal monitoring policies, assemble a small authorized team with validated tools, secure the office, photograph the scene, and identify all evidence sources (live PC, USBs, email/finance servers).</li>
+                    <li><strong>Collection <span class="scheme-tag">1 mark</span>:</strong> Because the PC is powered on, collect <span class="kw">volatile data (RAM) first</span> using FTK Imager to capture active sessions/encryption keys before shutdown, then acquire non-volatile storage using a <span class="kw">hardware write-blocker</span>.</li>
+                    <li><strong>Preservation <span class="scheme-tag">1 mark</span>:</strong> Create a verified <span class="kw">bit-stream image</span>, compute <span class="kw">SHA-256 hash values</span> immediately, store originals in tamper-evident anti-static bags with at least two copies (one offsite), and start a complete <span class="kw">Chain of Custody</span> log.</li>
+                    <li><strong>Examination &amp; Analysis <span class="scheme-tag">1 mark</span>:</strong> Rehash the working copy in the lab to confirm zero alteration; never touch the original. Use tools (e.g., Autopsy, Volatility, steganalysis tools) to inspect spreadsheets, emails, encrypted ZIPs, and campus photos to establish a timeline answering <em>Who, What, When, Where, How</em>.</li>
+                    <li><strong>Presentation <span class="scheme-tag">1 mark</span>:</strong> Prepare an objective, repeatable forensic report containing Purpose, Author, a <span class="kw">non-technical Incident Summary</span> for the judge/jury, Evidence acquisition details (who/when/how), and present expert testimony in court.</li>
+                    <li><strong>Sequencing / Forensic Soundness <span class="scheme-tag">1 mark</span>:</strong> Explicitly noting that <em>data collection and preservation strictly precede analysis</em>, ensuring zero modification to original media.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <!-- 1A(b) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Identify <strong>THREE (3)</strong> major mistakes made in team preparation and evidence handling in the scenario above. For each mistake, explain why it violates proper digital forensic procedures.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>Marking Breakdown:</strong> 3 mistakes &times; 2 marks each (1 mark identifying the mistake + 1 mark explaining the procedural violation). <em>Any 3 of the 4 below earn full marks:</em></p>
+                  <ol>
+                    <li><strong>Unprepared, oversized team &amp; no written authorization <span class="scheme-tag">2 marks</span>:</strong> Inviting 5 untrained colleagues without written management approval violates team-preparation best practices (Week 2 S08 &amp; S13). Investigation teams must be authorized, trained, and kept <em>as small as possible</em> to protect confidentiality and prevent internal leaks or evidence mishandling.</li>
+                    <li><strong>No photographs or initial scene documentation <span class="scheme-tag">2 marks</span>:</strong> Failing to photograph the workstation, screen state, and cables before touching it violates scene documentation rules. Examiners can no longer prove the exact pre-investigation state or corroborate running applications.</li>
+                    <li><strong>Directly browsing files on the original live hard drive <span class="scheme-tag">2 marks</span>:</strong> Opening emails and spreadsheets directly on the original disk without a write-blocker or bit-stream copy modifies <span class="kw">MACB timestamps</span>, creates OS artifacts, and risks overwriting deleted data in unallocated space, violating evidence integrity.</li>
+                    <li><strong>Using a personal unlabeled USB &amp; skipping hashing / Chain of Custody <span class="scheme-tag">2 marks</span>:</strong> Copying select files onto a personal USB causes cross-contamination, misses deleted/unallocated data (not a bit-stream copy), and omitting hashes and custody forms leaves no verifiable proof that evidence remained unaltered.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <!-- 1A(c) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Discuss <strong>TWO (2)</strong> legal consequences these mistakes may cause when presenting the evidence in court, and propose <strong>TWO (2)</strong> proper preservation and chain-of-custody controls that should have been used.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>Two Legal Consequences <span class="scheme-tag">2 marks (1 each)</span>:</strong></p>
+                  <ul>
+                    <li><strong>Loss of Admissibility (Evidence Excluded):</strong> Without hash verification or Chain of Custody, opposing counsel can challenge the evidence's <span class="kw">authenticity and integrity</span> under Rules of Evidence (FRE), arguing files were altered, contaminated, or planted &mdash; causing the judge to dismiss the evidence.</li>
+                    <li><strong>Damaged Witness Credibility &amp; Legal Liability:</strong> Improper authorization and privacy violations weaken the examiner's credibility during <em>voir dire</em>/cross-examination and may expose the university to wrongful-termination or privacy counterclaims.</li>
+                  </ul>
+                  <p><strong>Two Proper Preservation &amp; Chain-of-Custody Controls <span class="scheme-tag">2 marks (1 each)</span>:</strong></p>
+                  <ul>
+                    <li><strong>Write-Blocked Bit-Stream Imaging + SHA-256 Hashing:</strong> Acquire a bit-for-bit copy using a hardware write-blocker onto sterile dedicated forensic media, compute SHA-256 hashes immediately and rehash in the lab, and maintain at least two copies (one offsite).</li>
+                    <li><strong>Formal Chain of Custody Form &amp; Tamper-Evident Storage:</strong> Seal originals in labeled anti-static/tamper-evident bags inside a locked safe, recording Item #, Serial #, Examiner, and exact Release/Receive signatures, dates, and times for every transfer.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <!-- 1A(d) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>d.</strong> In the context of this case, clearly differentiate between:
+                  <br>&nbsp;&nbsp;&nbsp;&nbsp;<strong>i.</strong> Cyber Security and Computer Forensics.
+                  <br>&nbsp;&nbsp;&nbsp;&nbsp;<strong>ii.</strong> Cryptography (the encrypted ZIP archive) and Steganography (the suspected hidden tender bids inside campus photos).
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>(i) Cyber Security vs. Computer Forensics <span class="scheme-tag">2 marks</span>:</strong>
+                      <span class="kw">Cyber Security</span> is <em>proactive</em> &mdash; focused on preventing unauthorized access and protecting university financial systems (e.g., firewalls, access controls, DLP).
+                      <span class="kw">Computer Forensics</span> is <em>reactive</em> &mdash; conducted after the suspected leak/embezzlement to systematically recover, preserve, and analyze digital evidence following legal procedures so it is admissible in court.</li>
+                    <li><strong>(ii) Cryptography vs. Steganography <span class="scheme-tag">2 marks</span>:</strong>
+                      <span class="kw">Cryptography</span> scrambles the tender files inside the encrypted ZIP into unreadable ciphertext &mdash; everyone can <em>see</em> the secret archive exists, but cannot read it without the decryption key.
+                      <span class="kw">Steganography</span> hides the <em>very existence</em> of the secret tender bids inside normal-looking campus event photos (via insertion or LSB substitution) so casual observers do not even realize hidden data is present.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- PRACTICE SET 1B -->
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">PRACTICE QUESTION 1B &mdash; Structured Concepts (Sep 25 Q1, May 25 Q1 &amp; Jan 25 Q3 Style)</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <!-- 1B(a) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong>
+                  <br>&nbsp;&nbsp;&nbsp;&nbsp;<strong>i.</strong> Define the term <em>forensically sound</em> in the context of computer forensics.
+                  <br>&nbsp;&nbsp;&nbsp;&nbsp;<strong>ii.</strong> Compare and contrast <em>digital artifact</em> and <em>digital evidence</em> using one concrete example.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>(i) Forensically Sound <span class="scheme-tag">2 marks</span>:</strong> Conducting acquisition, preservation, and analysis using scientifically validated tools and procedures (write-blockers, bit-stream copies, hashing, chain of custody) that <span class="kw">do not alter original evidence</span> and produce repeatable, court-admissible results.</li>
+                    <li><strong>(ii) Digital Artifact vs. Digital Evidence <span class="scheme-tag">4 marks</span>:</strong>
+                      <ul>
+                        <li><em>Digital Artifact</em> (1.5m): Any residual trace of user or system activity stored on a device (e.g., a Windows <code>RunMRU</code> entry or browser history item); raw technical data that may or may not relate to an offense.</li>
+                        <li><em>Digital Evidence</em> (1.5m): A relevant artifact that has been forensically acquired, verified for integrity (hashed), documented via Chain of Custody, and accepted to prove or disprove a fact in legal proceedings.</li>
+                        <li><em>Concrete Example</em> (1m): A USB connection log on a PC is an <em>artifact</em>; once acquired via write-blocker, SHA-256 hashed, documented in Chain of Custody, and linked to a stolen file copy for trial, it becomes <em>digital evidence</em>.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <!-- 1B(b) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Compare <strong>Public</strong> and <strong>Private (Corporate)</strong> computer investigations in terms of authority, scope, and legal constraints, and state the <strong>THREE (3)</strong> stages of a public criminal investigation.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>Comparison <span class="scheme-tag">3 marks (1 mark per dimension)</span>:</strong></p>
+                  <ul>
+                    <li><strong>Authority / Who Conducts:</strong> Public investigations are led by government law enforcement agencies; private investigations are conducted by company IT/security teams, corporate legal counsel, or hired private investigators.</li>
+                    <li><strong>Scope / Purpose:</strong> Public handles criminal offenses and prosecution (e.g., hacking, fraud); private handles internal policy violations, HR misconduct, and civil disputes (e.g., embezzlement, industrial espionage).</li>
+                    <li><strong>Legal Constraints:</strong> Public must obey constitutional <span class="kw">Law of Search and Seizure</span>, probable cause, and search warrants; private relies on internal policies, warning banners (<em>no expectation of privacy</em>), and employment/civil law.</li>
+                  </ul>
+                  <p><strong>Three Stages of a Public Criminal Case (Week 2 S33) <span class="scheme-tag">3 marks (1 mark each)</span>:</strong></p>
+                  <ol>
+                    <li><strong>Complaint:</strong> An alleged crime is reported to law enforcement (logged in police blotter).</li>
+                    <li><strong>Investigation:</strong> Officers gather warrants, seize/acquire evidence forensically, and analyze facts.</li>
+                    <li><strong>Prosecution:</strong> Case and admissible digital evidence are formally presented in court to try the suspect.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <!-- 1B(c) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Explain <strong>FOUR (4)</strong> essential steps an investigator must perform during initial case assessment and team preparation after receiving an incident report.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <p><strong>1 mark per clear step (any 4 of the 5 Week 2 Assessment sub-phases):</strong></p>
+                  <ol>
+                    <li><strong>Notify decision makers &amp; obtain written authorization <span class="scheme-tag">1 mark</span>:</strong> Confirm authority to investigate and remember protecting the organization from further harm takes priority over investigation.</li>
+                    <li><strong>Review applicable laws &amp; internal policies <span class="scheme-tag">1 mark</span>:</strong> Check privacy rights, warning banners, customer confidentiality rules, and whether law enforcement should be contacted (legal advisor consultation).</li>
+                    <li><strong>Assemble a small, qualified investigation team <span class="scheme-tag">1 mark</span>:</strong> Assign a Technical Lead, define roles, keep the team small for confidentiality, and verify security clearance for any external consultants.</li>
+                    <li><strong>Conduct thorough assessment &amp; prepare Assessment Document <span class="scheme-tag">1 mark</span>:</strong> Gather network topology diagrams, interview users/sysadmins, check logs/OS states, and document business impact and proposed course of action.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <!-- 1B(d) -->
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>d.</strong> Distinguish between <strong>Embezzlement</strong> and <strong>Industrial Espionage</strong> in corporate investigations, providing <strong>ONE (1)</strong> digital forensics example for each.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Embezzlement <span class="scheme-tag">2 marks</span>:</strong> Financial fraud in which an employee entrusted with managing company funds secretly diverts or transfers company money into their own bank account (1m). <em>Forensic Example:</em> Investigating altered accounting spreadsheets, falsified invoice logs, and online banking browser history on an accountant's PC (1m).</li>
+                    <li><strong>Industrial Espionage <span class="scheme-tag">2 marks</span>:</strong> Secretly spying on or stealing confidential trade secrets, designs, or proprietary data from an organization, usually for the benefit of a competitor (1m). <em>Forensic Example:</em> Examining USB logs, email attachments, or cloud uploads (e.g., MEGA/Dropbox) showing an engineer exfiltrating confidential CAD product drawings to a rival firm (1m).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
