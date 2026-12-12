@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Predicted Final Exam (100 Marks) — TFB2143 / TEB3213 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Section B &bull; Predicted Final Exam (100 Marks)</span>
+      </div>
+      <div class="topbar-right">
+        <span id="exam-timer" class="progress-pill" aria-live="polite">03:00:00</span>
+        <button id="timer-start" class="btn btn-primary" type="button">Start</button>
+        <button id="timer-pause" class="btn" type="button">Pause</button>
+        <button id="timer-reset" class="btn" type="button">Reset</button>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">UNIVERSITI TEKNOLOGI PETRONAS &bull; TFB2143 / TEB3213 &mdash; COMPUTER FORENSIC</span>
+      <h1>Predicted Final Examination Paper (3 Hours &bull; 100 Marks)</h1>
+      <p>
+        Built in exact UTP Final Examination format: <strong>FIVE (5) compulsory questions</strong> worth <strong>20 marks each</strong>.
+        Integrates your lecturer's Nov 2026 Q1–Q5 voice-note hints with Jan 2026 &amp; Sep 2025 artifact-table rigor.
+        Start the 3-hour countdown above, write full answers before checking the collapsible marking schemes!
+      </p>
+      <div class="facts-strip">
+        <div class="fact-item">
+          <div class="fact-label">Duration</div>
+          <div class="fact-val">3 Hours (180 Minutes)</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Total Marks</div>
+          <div class="fact-val">100 Marks (Q1–Q5 &times; 20m)</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Pace Target</div>
+          <div class="fact-val">~36 Minutes per Question</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Instructions to Candidates</div>
+          <div class="fact-val">Answer ALL 5 Questions</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#128220; Instructions to Candidates (UTP Exam Format)</div>
+      <ol style="margin:0.25rem 0 0; padding-left:1.25rem;">
+        <li>Answer <strong>ALL FIVE (5)</strong> questions. Start each question on a fresh page in your practice booklet.</li>
+        <li>Include exact <span class="kw">forensic terminology</span>, tool names, Registry paths, and legal admissibility reasoning to earn full scheme marks.</li>
+      </ol>
+    </div>
+
+    <div class="exam-toolbar">
+      <span><strong>Exam Paper Total:</strong> 100 Marks across Q1, Q2, Q3, Q4 &amp; Q5.</span>
+      <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+    </div>
+
+    <!-- QUESTION 1 -->
+    <article class="question-card" id="mock-q1">
+      <div class="q-header">
+        <span class="q-title">QUESTION 1 &mdash; Investigation Process, Team Prep, Evidence Handling &amp; Term Comparisons</span>
+        <span class="marks-badge">[Total: 20 marks]</span>
+      </div>
+      <div class="q-stem">
+        <p style="margin:0;">
+          <strong>1.</strong> A regional hospital's IT audit team receives a joint inquiry from local police alleging that a procurement executive leaked
+          secret supplier bids and manipulated invoice spreadsheets. Upon arriving at the executive's workstation before the forensic specialist arrives,
+          a junior IT staffer invites four coworkers from another wing to look through the live open desktop without written authorization, snaps no
+          scene photos, edits an invoice spreadsheet to check macros directly on the C: drive, and drags suspicious folders plus an AES-encrypted
+          <code>bids.7z</code> archive and two campus JPEG flyers (suspected of hiding secret text) onto his personal thumb drive with zero logs or hashes.
+        </p>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>a.</strong> Apply the <strong>FIVE (5)</strong> steps of the digital forensic investigation process (emphasizing why collection precedes analysis) to describe how the case should properly proceed from initial report receipt through court presentation.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ol>
+              <li><strong>Preparation &amp; Identification <span class="scheme-tag">1 mark</span>:</strong> Obtain written management/police authorization, apply Traffic Light model, review privacy policies, keep team small, photograph scene, and identify PC/cloud/USB targets.</li>
+              <li><strong>Collection <span class="scheme-tag">1 mark</span>:</strong> Capture volatile RAM first (live PC via FTK Imager) before shutdown, then connect hardware write-blocker for storage.</li>
+              <li><strong>Preservation <span class="scheme-tag">1 mark</span>:</strong> Create bit-stream image, generate SHA-256 hashes immediately, keep 2 sealed copies (1 offsite), and start Chain of Custody.</li>
+              <li><strong>Examination &amp; Analysis <span class="scheme-tag">1 mark</span>:</strong> Rehash working copy in lab; examine spreadsheets, encrypted archive &amp; JPEG steganography via Autopsy/Volatility to answer <em>5W/H</em>.</li>
+              <li><strong>Presentation <span class="scheme-tag">1 mark</span>:</strong> Deliver an objective report featuring a non-technical Incident Summary for judge/jury + full hash/custody documentation.</li>
+              <li><strong>Sequence Integrity <span class="scheme-tag">1 mark</span>:</strong> Explain explicitly why Collection &amp; Preservation strictly precede Examination/Analysis so original data stays unaltered.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>b.</strong> Compare how a <strong>Public</strong> police-led investigation differs from an internal <strong>Private (Corporate)</strong> investigation regarding authorization, team preparation, and legal rules, and identify <strong>THREE (3)</strong> handling mistakes made by the junior IT staffer.
+          </div>
+          <span class="marks-badge">[8 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+          <div class="answer-content">
+            <p><strong>Public vs. Private (4m):</strong> Public = law enforcement requiring probable cause &amp; Search Warrants across Complaint &rarr; Investigation &rarr; Prosecution (2m); Private = corporate team following internal warning banners / no-expectation-of-privacy policies, keeping teams small &amp; confidential (2m).</p>
+            <p><strong>3 Handling Mistakes (4m — ~1.3m each):</strong> (1) Unauthorized oversized 5-person group violating confidentiality; (2) Zero scene photos + directly opening/modifying files on original C: drive altering MACB timestamps &amp; unallocated space; (3) Copying onto personal USB (logical copy, misses deleted files, zero SHA-256 hashes or Chain of Custody).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>c.</strong> Explain how those mistakes threaten <strong>legal admissibility</strong> in court, and clearly contrast <strong>Computer Forensics vs. Cyber Security</strong> and <strong>Cryptography (<code>bids.7z</code>) vs. Steganography (campus JPEG flyers)</strong>.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Court Admissibility Risk <span class="scheme-tag">2 marks</span>:</strong> Opposing counsel challenges authenticity/integrity under Rules of Evidence (alteration + missing CoC), causing exclusion.</li>
+              <li><strong>Forensics vs. Cyber Security <span class="scheme-tag">2 marks</span>:</strong> Cyber Security proactively prevents intrusion; Computer Forensics reactively acquires &amp; proves past events legally for court.</li>
+              <li><strong>Cryptography vs. Steganography <span class="scheme-tag">2 marks</span>:</strong> Cryptography hides meaning via ciphertext (<code>bids.7z</code> visibility remains obvious); Steganography conceals the <em>existence</em> of hidden messages inside normal carrier images.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- QUESTION 2 -->
+    <article class="question-card" id="mock-q2">
+      <div class="q-header">
+        <span class="q-title">QUESTION 2 &mdash; 3 Core Principles, Week 11 Diagram, Volatility, FTK Imager &amp; Hashing</span>
+        <span class="marks-badge">[Total: 20 marks]</span>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>a.</strong> State the <strong>THREE (3)</strong> core principles of digital forensics and draw/describe the complete <strong>Week 11 Slide 20 Mobile vs. Computer Forensics Process Flowchart</strong> (including all named tools).
+          </div>
+          <span class="marks-badge">[10 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [10 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>3 Core Principles <span class="scheme-tag">3 marks</span>:</strong> (1) Securing the Crime Scene; (2) Limiting Evidence Interaction; (3) Maintaining Chain of Custody.</li>
+              <li><strong>Week 11 Slide 20 Flowchart <span class="scheme-tag">7 marks</span>:</strong> Shared Identification (Victim interview &rarr; Mobile or PC? &rarr; Verify Crime &rarr; Resources &rarr; Trusted Tools &rarr; Plans) [2m] &rarr; Mobile single stream (<code>XRY &rarr; Hash &rarr; XAMN</code>) [2m] vs. Computer dual stream (Volatile <code>FTK Imager &rarr; Hash &rarr; Volatility</code> + Non-Volatile <code>FTK Imager &rarr; Hash &rarr; Autopsy</code>) [2m] &rarr; Shared Final Report [1m].</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>b.</strong> Explain why investigators capture RAM before pulling the power plug using the <strong>Order of Volatility</strong>, outline the <strong>FTK Imager</strong> live RAM capture steps, and differentiate <strong>Forensic Imaging vs. Disk Cloning</strong>.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Order of Volatility <span class="scheme-tag">2 marks</span>:</strong> Collect most transient data first (CPU registers/cache &rarr; RAM passwords/keys/malware &rarr; active network connections/processes &rarr; SSD/HDD) before power loss destroys volatile memory.</li>
+              <li><strong>FTK Imager RAM Steps <span class="scheme-tag">2 marks</span>:</strong> Connect sterile external drive &rarr; <em>File &rarr; Capture Memory</em> &rarr; set external destination &amp; <code>memdump.mem</code> (+ pagefile) &rarr; verify SHA-256 via <code>certutil</code> / <code>fc</code>.</li>
+              <li><strong>Imaging vs. Cloning <span class="scheme-tag">2 marks</span>:</strong> Imaging creates verifiable non-bootable container files (<code>.E01/.dd</code>) storing metadata &amp; hashes; Cloning creates an immediately bootable physical drive copy.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>c.</strong> Volatility <code>pstree</code> on a RAM capture reveals <code>explorer.exe (PID 412) &rarr; svchost.exe (PID 918)</code> inside <code>C:\Users\Finance\AppData\Roaming</code>, and after mounting the disk copy without read-only protection, its <code>SHA-256</code> hash fails to match acquisition. Explain both findings cleanly.
+          </div>
+          <span class="marks-badge">[4 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Volatility Anomaly <span class="scheme-tag">2 marks</span>:</strong> Genuine <code>svchost.exe</code> runs from <code>C:\Windows\System32</code> spawned by <code>services.exe</code>; launching from <code>AppData\Roaming</code> under <code>explorer.exe</code> signals masquerading malware (follow up with <code>netscan</code>, <code>cmdline</code>, <code>malfind</code>).</li>
+              <li><strong>SHA-256 Mismatch <span class="scheme-tag">2 marks</span>:</strong> Proves the working image was modified during mounting (OS indexing/antivirus writes without read-only/write-blocker), rendering that working copy inadmissible &rarr; discard and re-copy from the verified sealed backup.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- QUESTION 3 -->
+    <article class="question-card" id="mock-q3">
+      <div class="q-header">
+        <span class="q-title">QUESTION 3 &mdash; Cyber Attacks, Threat Model Triangle, Cloud/Email Verification &amp; Privacy</span>
+        <span class="marks-badge">[Total: 20 marks]</span>
+      </div>
+      <div class="q-stem">
+        <p style="margin:0;">
+          <strong>3.</strong> Confidential research blueprints belonging to a UTP faculty team were shared across a campus shared drive,
+          <strong>OneDrive</strong>, <strong>Dropbox</strong>, and university <strong>Email</strong>. Three sub-suspects (two research students and one external industry visitor)
+          had access before a suspected leak and file deletion occurred. Management wants a threat assessment and verification before trusting any account.
+        </p>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>a.</strong> Distinguish <strong>Passive vs. Active network attacks</strong> (X.800) with two examples each, and explain <strong>Phishing vs. Pharming</strong>.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Passive Attacks <span class="scheme-tag">2 marks</span>:</strong> Monitor communications without modifying data (<em>Release of Message Contents</em>, <em>Traffic Analysis</em>).</li>
+              <li><strong>Active Attacks <span class="scheme-tag">2 marks</span>:</strong> Modify streams or disrupt service (any 2: <em>Masquerade</em>, <em>Replay Attack</em>, <em>Modification</em>, <em>DoS</em>).</li>
+              <li><strong>Phishing vs. Pharming <span class="scheme-tag">2 marks</span>:</strong> Phishing deceives users via fake email links; Pharming poisons DNS so legitimate domains redirect to spoofed servers.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>b.</strong> Draw a labeled <strong>Threat Model Triangle</strong> for this incident, state the <strong>Risk formula</strong>, and list the <strong>FOUR (4)</strong> key entities involved.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Triangle &amp; Risk Formula <span class="scheme-tag">3 marks</span>:</strong> Triangle linking Threat (Actor) &harr; Vulnerability (excess permissions/shared links) &harr; Asset (research blueprints across OneDrive/Dropbox/Email/shared drive) around <code>Risk = Threats &times; Vulnerabilities</code>.</li>
+              <li><strong>4 Key Entities <span class="scheme-tag">3 marks</span>:</strong> Student(s), Lecturer/Research Lead, University (UTP IT &amp; Policy), and External Parties (industry visitor / cloud vendors / public).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>c.</strong> Explain how investigators use <strong>Autopsy</strong>, <strong>SHA-256 hash verification</strong>, and <strong>Email/Cloud logs</strong> to audit the 3 sub-suspects' claims, confirm whether deleted data remains recoverable, and store seized evidence cleanly under <strong>Data Privacy</strong> rules (UTP &amp; external).
+          </div>
+          <span class="marks-badge">[8 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Verification (4m):</strong> Hash seeded baseline files vs. OneDrive/Dropbox/shared-drive copies with SHA-256; run Autopsy for local sync caches, browser SQLite <code>History</code>, <code>LNK</code>/Recycle Bin; inspect raw email headers (origin IP/<code>ESMTP</code>/<code>.pst</code>) &amp; proxy/cloud audit logs.</li>
+              <li><strong>Data Still There? (2m):</strong> Check OneDrive/Dropbox version history &amp; cloud Recycle Bin + Autopsy unallocated/slack carving.</li>
+              <li><strong>Privacy &amp; Storage (2m):</strong> Protect both internal UTP &amp; external third-party data under clear policies; store evidence locally offline &amp; encrypted (never open shared drives!), with write-blockers + 2 copies (1 offsite).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- QUESTION 4 -->
+    <article class="question-card" id="mock-q4">
+      <div class="q-header">
+        <span class="q-title">QUESTION 4 &mdash; Police Scene Response, Standards, Hearsay &amp; Innocent Suspects</span>
+        <span class="marks-badge">[Total: 20 marks]</span>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>a.</strong> Police arrive at an engineering office where a desktop is running, an unlocked phone sits on the desk, handwritten password sticky notes lie beside the keyboard, and door-badge logs show the accused employee swiped out 10 minutes before her username unlocked the workstation. Explain the <strong>NIJ 4-step physical + digital response</strong>.
+          </div>
+          <span class="marks-badge">[8 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+          <div class="answer-content">
+            <ol>
+              <li><strong>Secure &amp; Evaluate <span class="scheme-tag">2 marks</span>:</strong> Safety/HAZMAT check, perimeter control, block keyboard touching, secure building door-card &amp; CCTV records.</li>
+              <li><strong>Document Physical + Digital <span class="scheme-tag">2 marks</span>:</strong> Photograph running screens, cables, sticky notes, dongles, and collect latent fingerprints (<code>AFIS</code>).</li>
+              <li><strong>Collect <span class="scheme-tag">2 marks</span>:</strong> Capture volatile RAM first; isolate smartphone immediately in Faraday / Paraben StrongHold bag; image critical shared servers onsite if seizure harms innocent business operations.</li>
+              <li><strong>Package &amp; Transport <span class="scheme-tag">2 marks</span>:</strong> Anti-static/tamper-evident bags away from heat/magnets + signed Chain of Custody.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>b.</strong> Summarize the role of <strong>NIST SP 800-101</strong>, <strong>SWGDE</strong>, and <strong>FRE (Hearsay: Computer-Generated vs. Computer-Stored records)</strong> in preserving court admissibility.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>NIST SP 800-101 <span class="scheme-tag">2 marks</span>:</strong> Mobile forensic standard (Preservation &rarr; Acquisition &rarr; Examination &amp; Analysis &rarr; Reporting).</li>
+              <li><strong>SWGDE <span class="scheme-tag">1.5 marks</span>:</strong> Defines validated lab standards for recovering and examining digital media consistently.</li>
+              <li><strong>FRE Hearsay <span class="scheme-tag">2.5 marks</span>:</strong> Computer-Generated records (automated DHCP/SSH/firewall logs) qualify as hearsay exceptions when systems work properly; Computer-Stored records (human-authored emails/docs) require corroborating testimony/business-record proof.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>c.</strong> Explain how a Search Warrant <strong>Limiting Phrase</strong> and the <strong>Plain View Doctrine</strong> protect unrelated <strong>innocent information</strong>, and describe <strong>TWO (2)</strong> forensic checks (inspired by Labs 7 &amp; 9) to prevent wrongly blaming an innocent account holder.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>Limiting Phrase <span class="scheme-tag">1.5 marks</span>:</strong> Judge's warrant restriction instructing examiners to separate and ignore commingled innocent personal/third-party files.</li>
+              <li><strong>Plain View Doctrine <span class="scheme-tag">1.5 marks</span>:</strong> Allows warrantless seizure only if officer is lawfully present, uses unenhanced ordinary senses, and sees contraband strictly by chance.</li>
+              <li><strong>Protecting Innocent Suspects <span class="scheme-tag">3 marks</span>:</strong> Remember <code>username &ne; person</code> &amp; <code>badge swipe &ne; holder</code>: (1) Correlate PC unlock Event <code>4801</code> &amp; USB copy against physical door-card logs + <strong>CCTV footage</strong> (Lab 9); (2) Check SSH logs for odd-hour brute-forcing, shared source ports, or broken chronological timestamps indicating tampering (Lab 7).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- QUESTION 5 -->
+    <article class="question-card" id="mock-q5">
+      <div class="q-header">
+        <span class="q-title">QUESTION 5 &mdash; Storage Blocks, File Systems, Windows Registry &amp; Labs 8–9</span>
+        <span class="marks-badge">[Total: 20 marks]</span>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>a.</strong> Explain the roles of <strong>Sector</strong>, <strong>Cluster</strong>, <strong>LCN</strong>, <strong>MBR (<code>0x01BE</code> / <code>55 AA</code>)</strong>, <strong>File Slack Space</strong>, and <strong>Unallocated Space</strong> in storage forensics.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <p>1 mark each: (1) <strong>Sector</strong> = smallest physical disk unit (512B/4KB); (2) <strong>Cluster</strong> = OS allocation block grouping consecutive sectors; (3) <strong>LCN</strong> = sequential cluster index from 0 used by <code>$MFT</code>; (4) <strong>MBR</strong> = Sector 0 holding partition table (<code>0x01BE</code>, max 4 primary / 3 primary + 1 extended) + boot signature <code>55 AA</code>; (5) <strong>File Slack</strong> = unused tail inside an allocated cluster holding old data fragments; (6) <strong>Unallocated Space</strong> = free clusters where deleted files remain intact for carving until overwritten.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>b.</strong> Compare Windows (<strong>FAT32, exFAT, NTFS</strong>) and Macintosh (<strong>HFS+, APFS</strong>) file systems, and explain why an NTFS zip timestamp on a Malaysian suspect PC (UTC+8) might differ by <strong>8 hours</strong> from a FAT32 USB timestamp.
+          </div>
+          <span class="marks-badge">[6 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>File Systems <span class="scheme-tag">4 marks</span>:</strong> FAT32 (allocation table, 4 GB limit, local time); exFAT (flash/SD, large files); NTFS (<code>$MFT</code>, UTC, ACLs, EFS, ADS, journaling); HFS+ / APFS (Mac legacy vs. SSD-optimized encrypted APFS; Intel Mac Boot Camp can also host NTFS).</li>
+              <li><strong>8-Hour Mismatch <span class="scheme-tag">2 marks</span>:</strong> NTFS stores UTC while FAT32 uses local UTC+8 (or clock skew/timestomping &mdash; verify via Registry <code>TimeZoneInformation</code> and <code>$MFT</code> <code>$STANDARD_INFORMATION</code> vs. <code>$FILE_NAME</code>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="subpart">
+        <div class="subpart-row">
+          <div class="subpart-text">
+            <strong>c.</strong> Name the <strong>SEVEN (7)</strong> Windows Registry hive files with their disk folder paths, identify the <strong>TWO (2)</strong> USB forensic Registry keys plus Event IDs (<code>4624/4801/4663</code>) from Lab 9, and state how Lab 8's <strong>BrowsingHistoryView + PowerShell</strong> workflow verifies browser evidence.
+          </div>
+          <span class="marks-badge">[8 marks]</span>
+        </div>
+        <details class="answer-box">
+          <summary>View Model Answer &amp; Marking Scheme [8 marks]</summary>
+          <div class="answer-content">
+            <ul>
+              <li><strong>7 Registry Hives <span class="scheme-tag">3.5 marks</span>:</strong> <code>SYSTEM, SOFTWARE, SECURITY, SAM, DEFAULT</code> inside <code>C:\Windows\System32\config\</code> + <code>NTUSER.DAT</code> (<code>C:\Users\&lt;user&gt;\</code>) + <code>UsrClass.dat</code> (<code>AppData\Local\Microsoft\Windows\</code>).</li>
+              <li><strong>2 USB Keys + Event IDs <span class="scheme-tag">2.5 marks</span>:</strong> <code>USBSTOR</code> (vendor/model/serial #) + <code>MountedDevices</code> (drive letter mapping) + Event IDs <code>4624</code> (logon), <code>4801</code> (unlock), <code>4663</code> (file access).</li>
+              <li><strong>Lab 8 Browser Workflow <span class="scheme-tag">2 marks</span>:</strong> Parse Chrome/Edge SQLite <code>History</code> with NirSoft <code>BrowsingHistoryView</code> after running <code>Get-ChildItem -Recurse -Filter History .\Image | Get-FileHash -Algorithm SHA256</code> before &amp; after analysis; corroborate search queries with proxy/USB evidence.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

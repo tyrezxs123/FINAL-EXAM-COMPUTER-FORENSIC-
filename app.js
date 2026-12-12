@@ -111,10 +111,71 @@
     });
   }
 
+  function initExamTimer() {
+    const display = document.getElementById("exam-timer");
+    if (!display) return;
+
+    const startBtn = document.getElementById("timer-start");
+    const pauseBtn = document.getElementById("timer-pause");
+    const resetBtn = document.getElementById("timer-reset");
+    const TOTAL_SECONDS = 3 * 60 * 60;
+    let remaining = TOTAL_SECONDS;
+    let intervalId = null;
+
+    function formatTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return h + ":" + m + ":" + s;
+    }
+
+    function render() {
+      display.textContent = formatTime(remaining);
+    }
+
+    if (startBtn) {
+      startBtn.addEventListener("click", function () {
+        if (intervalId !== null) return;
+        intervalId = window.setInterval(function () {
+          if (remaining > 0) {
+            remaining--;
+            render();
+          } else {
+            window.clearInterval(intervalId);
+            intervalId = null;
+          }
+        }, 1000);
+      });
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function () {
+        if (intervalId !== null) {
+          window.clearInterval(intervalId);
+          intervalId = null;
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (intervalId !== null) {
+          window.clearInterval(intervalId);
+          intervalId = null;
+        }
+        remaining = TOTAL_SECONDS;
+        render();
+      });
+    }
+
+    render();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initModuleCheckboxes();
     initDashboardProgress();
     initAnswerControls();
+    initExamTimer();
   });
 })();

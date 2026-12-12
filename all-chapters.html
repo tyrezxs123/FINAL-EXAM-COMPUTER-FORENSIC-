@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Chapters Compendium (Weeks 1–11) — TEB3213 / TFB2143 Computer Forensic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="index.html">&larr; Dashboard</a>
+        <span class="brand-pill">Section B &bull; All Chapters Compendium (Weeks 1–11)</span>
+      </div>
+      <div class="topbar-right">
+        <span id="module-progress-text" class="progress-pill">0 / 6 studied (0%)</span>
+        <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Complete Syllabus Safety Net &bull; Weeks 1–11 &bull; Zero Exam Surprises</span>
+      <h1>All Chapters Compendium: Hardware, Graphics Hex, Steganography, Cyber Laws, Scripting, Network &amp; Mobile</h1>
+      <p>
+        Every remaining topic across <strong>Weeks 1 to 11</strong> outside the core Q1–Q5 tips: Malaysia &amp; US cyber laws,
+        6 anti-forensics techniques, hardware storage interfaces (IDE/PATA, SATA, eSATA, SCSI, ZIF, UltraBlock), BIOS boot sequence &amp; VMs,
+        graphics recovery &amp; JPEG hex headers (<code>FF D8 FF E0</code> / <code>JFIF</code> / <code>FF D9</code>), steganography (LSB),
+        Python/PowerShell commands, OSI 7-layer networking, email header tracing, and mobile extraction tiers.
+      </p>
+      <div class="progress-track" style="margin-top: 1rem; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);">
+        <div id="module-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="card card-tip">
+      <div class="card-title">&#127919; Why Section B Matters for Scoring 85%+</div>
+      <p style="margin:0;">
+        Even when Q1–Q5 follow your lecturer's main blueprint, UTP papers frequently embed <strong>2- to 5-mark subparts</strong>
+        from other weeks (e.g., <em>Jan 25 Q5</em> on JPEG quality loss &amp; Wireshark/Honeypots, <em>Sep 25 Q4–Q5</em> on Android vs. iOS &amp; fragmented JPEG carving,
+        <em>Sep 24 Q2b</em> on OSI / network forensics). Master these 6 compact sections so zero surprise subparts can cost you marks!
+      </p>
+    </div>
+
+    <div class="layout-with-toc">
+      <aside class="toc-sidebar" aria-label="Compendium sections">
+        <h3 class="toc-title">On This Page</h3>
+        <ul class="toc-list">
+          <li><a href="#sec-b-1">B.1 Cyber Laws &amp; Anti-Forensics</a></li>
+          <li><a href="#sec-b-2">B.2 Hardware, Boot Sequence &amp; VMs</a></li>
+          <li><a href="#sec-b-3">B.3 Graphics, RAW, Exif &amp; Loss</a></li>
+          <li><a href="#sec-b-4">B.4 JPEG Hex, Carving &amp; Steganography</a></li>
+          <li><a href="#sec-b-5">B.5 Network, OSI &amp; Python/PowerShell</a></li>
+          <li><a href="#sec-b-6">B.6 Email Headers &amp; Mobile Forensics</a></li>
+          <li><a href="#sec-b-7">B.7 Bonus Syllabus Practice (20m)</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- SECTION B.1 -->
+        <section id="sec-b-1" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.1 Cyber Laws (Malaysia &amp; US) &amp; 6 Anti-Forensics Techniques</h2>
+              <div class="slide-ref">Sources: Week 1 (Slides 27–31, 42)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_all_t1"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Malaysia Cyber Laws (4 Passed Acts)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><span class="kw">Computer Crimes Act 1997 (CCA 1997)</span> &mdash; unauthorized access/modification</li>
+                <li><span class="kw">Digital Signature Act 1997 (DSA 1997)</span> &mdash; electronic identity validation</li>
+                <li><span class="kw">Telemedicine Act 1997</span> &mdash; remote healthcare authorization</li>
+                <li><span class="kw">Communications &amp; Multimedia Act 1998 (CMA 1998)</span> &mdash; network content/service regulation</li>
+                <li><em>Additional:</em> Personal Data Protection (PDPA), E-Government, E-Transactions bills; US <span class="kw">CFAA (1986)</span>; <span class="kw">World Cybercrime Index (WCI 2024)</span>.</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>6 Anti-Forensics Techniques (Week 1 S42)</strong>
+              <ol style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.9rem;">
+                <li><span class="kw">Data Destruction</span> (secure wiping tools, defragmentation)</li>
+                <li><span class="kw">Data Hiding</span> (hidden/deleted partitions, ADS, slack space)</li>
+                <li><span class="kw">Data Transformation</span> (encryption, steganography)</li>
+                <li><span class="kw">Data Contraception</span> (running purely in RAM/virtual memory)</li>
+                <li><span class="kw">Data Fabrication</span> (planting/spoofing false logs or evidence)</li>
+                <li><span class="kw">File System Alteration</span> (timestomping, corrupted headers)</li>
+              </ol>
+              <p style="margin:0.35rem 0 0; font-size:0.85rem;"><em>Mobile examples:</em> remote factory reset/wipe, encrypted vault apps, fake GPS spoofing.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B.2 -->
+        <section id="sec-b-2" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.2 Computer Hardware, Boot Sequence, Encryption &amp; VMs</h2>
+              <div class="slide-ref">Sources: Week 6 (Slides 5–22) &amp; Week 7 (Slides 21, 25–31)</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_all_t2"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Interface / Component</th>
+                  <th>Key Technical Facts &amp; Exam Dates</th>
+                  <th>Forensic Relevance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><span class="kw">SCSI</span> (1986, Larry Boucher)</strong></td>
+                  <td>Command/physical bus supporting <strong>daisy-chaining</strong> multiple devices on one port.</td>
+                  <td>Older enterprise servers require compatible SCSI controllers or portable imagers like <span class="kw">RoadMASSter 3</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">IDE / EIDE / PATA</span> (1986)</strong></td>
+                  <td>Western Digital / Compaq 40-pin flat ribbon cable; controller built into drive (ATA/ATAPI).</td>
+                  <td>Must verify physical <strong>Master / Slave jumper</strong> pin settings before connecting to write-blockers.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">SATA (2003) / eSATA / ZIF</span></strong></td>
+                  <td>High-speed serial replacement for PATA; eSATA = external port; ZIF = tiny 1.8&Prime; laptop drives (Toshiba).</td>
+                  <td>Keep SATA, eSATA &amp; ZIF adapters ready in Extensive Field Kit (SSD uses Flash ICs &mdash; beware TRIM!).</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">UltraBlock Card Reader</span></strong></td>
+                  <td>USB hardware write-blocked reader for CF, SD, MMC, and xD camera/phone cards.</td>
+                  <td>Prevents Windows from auto-mounting or writing thumbnails/timestamps to flash cards.</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="kw">Encryption &amp; VMs</span></strong></td>
+                  <td>Windows <span class="kw">BitLocker</span> &amp; 3rd-party WDE (<span class="kw">PGP, TrueCrypt, BestCrypt</span>); VirtualBox / VMware / Hyper-V (<code>.vmdk, .vmem, .vmsn, .vmx</code>).</td>
+                  <td>Never image WDE encrypted offline without capturing live RAM keys first! VMs let examiners boot copied drives safely (watch VM-escape/VM-based attacks).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMOS BIOS Forensic Boot Sequence">
+              <defs>
+                <marker id="arrB2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+                </marker>
+              </defs>
+              <rect x="16" y="24" width="160" height="85" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="96" y="54" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">1. Power On &amp; POST</text>
+              <text x="96" y="75" text-anchor="middle" fill="#334155" font-size="10.5">BIOS / UEFI checks hardware</text>
+              <text x="96" y="91" text-anchor="middle" fill="#334155" font-size="10.5">&amp; reads CMOS setup</text>
+
+              <line x1="176" y1="66" x2="212" y2="66" stroke="#1e40af" stroke-width="2" marker-end="url(#arrB2)"/>
+
+              <rect x="215" y="24" width="190" height="85" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <text x="310" y="54" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="700">2. Change Boot Order</text>
+              <text x="310" y="75" text-anchor="middle" fill="#334155" font-size="10.5">Force CMOS/UEFI to boot</text>
+              <text x="310" y="91" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="700">Forensic CD / USB FIRST</text>
+
+              <line x1="405" y1="66" x2="441" y2="66" stroke="#1e40af" stroke-width="2" marker-end="url(#arrB2)"/>
+
+              <rect x="444" y="24" width="170" height="85" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="529" y="54" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">3. Safe Read-Only OS</text>
+              <text x="529" y="75" text-anchor="middle" fill="#334155" font-size="10.5">Live forensic OS loads into</text>
+              <text x="529" y="91" text-anchor="middle" fill="#334155" font-size="10.5">RAM; suspect HDD stays idle</text>
+
+              <line x1="614" y1="66" x2="650" y2="66" stroke="#1e40af" stroke-width="2" marker-end="url(#arrB2)"/>
+
+              <rect x="653" y="24" width="150" height="85" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="728" y="54" text-anchor="middle" fill="#3730a3" font-size="12" font-weight="700">4. Image Disk</text>
+              <text x="728" y="75" text-anchor="middle" fill="#334155" font-size="10.5">Record BIOS clock offset,</text>
+              <text x="728" y="91" text-anchor="middle" fill="#334155" font-size="10.5">image &amp; SHA-256 hash</text>
+            </svg>
+            <div class="diagram-caption">Figure B.1 &mdash; Forensic Boot Sequence Rule (Week 7): Never boot from the suspect HDD; boot from a trusted forensic CD/USB after noting CMOS date/time!</div>
+          </div>
+        </section>
+
+        <!-- SECTION B.3 -->
+        <section id="sec-b-3" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.3 Graphics Files, Compression, RAW / Exif &amp; Quality Loss</h2>
+              <div class="slide-ref">Sources: Weeks 8 &amp; 9 (Slides 3–18), May/Sep 24 Q2a &amp; Jan 25 Q5b</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_all_t3"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>3 Graphics Categories</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><span class="kw">Bitmap / Raster</span>: Grid of pixels; resolution-dependent (pixelates when enlarged). Standard: <code>.bmp, .jpg, .png, .gif, .tif</code>. Strictly, Bitmap = 1-bit B&amp;W (<em>all bitmaps are raster, not all raster are bitmaps</em>).</li>
+                <li><span class="kw">Vector</span>: Mathematical lines/curves (<code>.hpgl, .dxf, .svg, .ai</code>); stays sharp when zoomed.</li>
+                <li><span class="kw">Metafile</span>: Hybrid raster + vector layers (e.g., scanned photo + CAD text).</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>Camera Formats, Loss &amp; Recovery Causes</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><span class="kw">RAW</span>: Uncompressed proprietary &ldquo;digital negative&rdquo; converted via <span class="kw">demosaicing</span>.</li>
+                <li><span class="kw">Exif (JEITA)</span>: Stores camera make/model, timestamp, ISO, GPS at the <strong>start</strong> of JPEG/TIFF files (tools: <em>Exif Reader, IrfanView, ProDiscover, Autopsy</em>).</li>
+                <li><strong>JPEG Quality Loss (Jan 25 Q5b):</strong> Repeated lossy re-compression, low capture resolution, upscaling, poor lens/lighting, or data corruption.</li>
+                <li><strong>3 Causes of Lost Graphics:</strong> (1) Deletion, (2) Disk formatting/corruption, (3) Malware/hardware failure.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B.4 -->
+        <section id="sec-b-4" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.4 JPEG Hex Headers, Carving &amp; Steganography (Yellow Highlight!)</h2>
+              <div class="slide-ref">Sources: Weeks 8 &amp; 9 (Slides 15–41), Sep 25 Q5a &amp; Jan 25 Q5a</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_all_t4"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JPEG Hex Signature Header and EOI Footer Breakdown">
+              <rect x="16" y="18" width="235" height="90" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+              <text x="133" y="42" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="700">SOI + APP0 / APP1 Header</text>
+              <text x="133" y="64" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Consolas, monospace">FF D8 FF E0 00 10</text>
+              <text x="133" y="84" text-anchor="middle" fill="#334155" font-size="10.5">(Or FF D8 FF E1 for Exif JPEG)</text>
+
+              <rect x="266" y="18" width="278" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="405" y="42" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">Offset 6 Identifier String</text>
+              <text x="405" y="64" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Consolas, monospace">4A 46 49 46 00 = &ldquo;JFIF&rdquo;</text>
+              <text x="405" y="84" text-anchor="middle" fill="#334155" font-size="10.5">(Search unallocated space for &ldquo;FIF&rdquo; if tampered!)</text>
+
+              <rect x="559" y="18" width="245" height="90" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="681" y="42" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">End of Image (EOI Footer)</text>
+              <text x="681" y="64" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Consolas, monospace">... FF D9</text>
+              <text x="681" y="84" text-anchor="middle" fill="#334155" font-size="10.5">Other Headers: PNG=89 50 4E 47 | PDF=25 50 44 46</text>
+
+              <text x="410" y="135" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="700">EMTS Kayak Case: Tampered bytes &ldquo;7A 7A 7A 7A&rdquo; (zzzz / zFIF) &rarr; Carve &ldquo;FIF&rdquo; in ProDiscover &amp; repair offset 0 + 6 in WinHex!</text>
+            </svg>
+            <div class="diagram-caption">Figure B.2 &mdash; Standard JPEG Hex Header/Footer Signature (Weeks 8–9 Slide 19 Yellow Highlight).</div>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Contiguous vs. Fragmented Carving (Sep 25 Q5a)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>Contiguous files:</strong> Header-Footer carving scans from SOI (<code>FF D8</code>) to EOI (<code>FF D9</code>).</li>
+                <li><strong>Fragmented (non-contiguous) files:</strong> Use <span class="kw">Bifragment Gap Carving</span> or smart content-based carving to skip unrelated clusters between fragments.</li>
+                <li>Always verify carved matches to eliminate <strong>false positives</strong>.</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong><span class="kw">Steganography</span> &amp; <span class="kw">Steganalysis</span></strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><span class="kw">Insertion</span>: Adding hidden data inside structure without altering visible media (e.g., HTML <code>&lt;input type=&quot;hidden&quot;&gt;</code>).</li>
+                <li><span class="kw">Substitution (LSB)</span>: Replacing the last 2 least significant bits of RGB pixel bytes with secret payload bits.</li>
+                <li><strong>Steganalysis Clues:</strong> Duplicate image files having <em>different SHA-256 hashes</em>, installed stego tools, altered file size/histogram. (Used for digital watermarks &mdash; note: no single international copyright law).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B.5 -->
+        <section id="sec-b-5" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.5 Network Forensics, OSI 7 Layers &amp; Python / PowerShell</h2>
+              <div class="slide-ref">Sources: Week 3 (S34–35, S41–43), Week 10 (S20–28), Sep 24 Q2b &amp; Jan 25 Q5c</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_all_t5"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="7-Layer OSI Model Forensic Map">
+              <rect x="20" y="14" width="780" height="24" rx="5" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="410" y="30" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">L7 Application (People) &mdash; HTTP, SMTP, DNS, POP3, IMAP | Wireshark, Email Headers</text>
+
+              <rect x="20" y="41" width="780" height="24" rx="5" fill="#eef2ff" stroke="#4f46e5"/>
+              <text x="410" y="57" text-anchor="middle" fill="#3730a3" font-size="11.5" font-weight="700">L6 Presentation (Seem) &mdash; TLS/SSL Encryption, ASCII, JPEG | SSL Keys in RAM</text>
+
+              <rect x="20" y="68" width="780" height="24" rx="5" fill="#ecfdf5" stroke="#059669"/>
+              <text x="410" y="84" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">L5 Session (To) &mdash; Session IDs, Auth Tokens, RPC | Proxy &amp; Auth Logs</text>
+
+              <rect x="20" y="95" width="780" height="24" rx="5" fill="#fefce8" stroke="#ca8a04"/>
+              <text x="410" y="111" text-anchor="middle" fill="#854d0e" font-size="11.5" font-weight="700">L4 Transport (Need) &mdash; TCP / UDP Ports (443, 8080, 22, 25) | Firewall, NetFlow</text>
+
+              <rect x="20" y="122" width="780" height="24" rx="5" fill="#ffedd5" stroke="#ea580c"/>
+              <text x="410" y="138" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="700">L3 Network (Data) &mdash; IPv4 Classes A/B/C + NAT, 128-bit IPv6 | Router Logs, ARP</text>
+
+              <rect x="20" y="149" width="780" height="24" rx="5" fill="#fff1f2" stroke="#e11d48"/>
+              <text x="410" y="165" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="700">L2 Data Link (Processing) &mdash; MAC Addresses, Ethernet Frames | Switch CAM Tables, DHCP</text>
+
+              <rect x="20" y="176" width="780" height="24" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+              <text x="410" y="192" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">L1 Physical (All) &mdash; Cables, Fiber, Wi-Fi Signals | Network TAPs, Signal Interference</text>
+            </svg>
+            <div class="diagram-caption">Figure B.3 &mdash; Week 10 S26 Mnemonic (Bottom-Up): <em>All People Seem To Need Data Processing</em>.</div>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Network Forensics Tools &amp; Architecture</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>10 Logging Devices:</strong> Proxy, Web, DHCP, SMTP, DNS servers, Routers, Switches, Hubs, IDS (<span class="kw">NIDS/NNIDS/HIDS/IPS</span>) &amp; Firewalls (Packet/App/Proxy/Stateful/NGFW).</li>
+                <li><strong>Wireshark (Jan 25 Q5c):</strong> Real-time PCAP capture, Deep Packet Inspection (DPI), display filters, SSL decryption.</li>
+                <li><strong>Defense in Depth &amp; Honeypots:</strong> Layered controls (physical/network/host/app); <span class="kw">Honeypot</span> = decoy system luring &amp; logging attackers safely.</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>Python &amp; PowerShell Forensics (Week 3)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><code>hashlib</code> (Python): Computes SHA-256 / MD5 file digests for evidence integrity verification.</li>
+                <li><code>PIL / Pillow</code> (Python): Uses <code>_getexif()</code> to extract camera make, date/time &amp; GPS metadata.</li>
+                <li><code>scapy</code> (Python): Runs <code>sniff()</code> to capture and dissect live/PCAP network packets.</li>
+                <li><code>Get-Acl</code> (PowerShell): Lists exact Windows file/folder owner and Read/Write/Execute ACL permissions!</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B.6 -->
+        <section id="sec-b-6" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.6 Email Header Tracing &amp; Mobile Forensics Extraction Tiers</h2>
+              <div class="slide-ref">Sources: Week 10 (Slides 30–51), Week 11 (Slides 3–23) &amp; Sep 25 Q4</div>
+            </div>
+            <label class="studied-toggle">
+              <input type="checkbox" data-progress-key="cf_progress_all_t6"> Mark as Studied
+            </label>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-box">
+              <strong>Email Forensics Checklist (Week 10)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li>Extract raw email headers (e.g., <code>OutlookHeader.txt</code>) and read <code>Received:</code> hops <strong>bottom-to-top</strong> to locate the <span class="kw">originating IP address</span>, timestamps, attachment filenames, Message-ID &amp; <span class="kw">ESMTP</span> ID.</li>
+                <li>Look up IP ownership via <span class="kw"><code>arin.net</code></span> or <span class="kw"><code>internic.com</code></span> and corroborate with router/firewall/SMTP logs.</li>
+                <li>Outlook stores mail offline in <code>.pst</code> / <code>.ost</code> container files; verify SPF/DKIM/DMARC alignment.</li>
+              </ul>
+            </div>
+            <div class="def-box">
+              <strong>Mobile Evidence &amp; Extraction Levels (Week 11 &amp; Sep 25 Q4)</strong>
+              <ul style="margin:0.25rem 0 0; padding-left:1.15rem; font-size:0.9rem;">
+                <li><strong>4 Mobile Evidence Sources:</strong> 1) <span class="kw">SIM Card</span> (IMSI, phone #, operator); 2) <span class="kw">5 Mobile Logs</span> (App, Network, Location, System, User Behavior); 3) <span class="kw">Phone Books/Contacts</span> (social links); 4) <span class="kw">Text Messages</span> (timeline/motive).</li>
+                <li><strong>5 Extraction Tiers (Least &rarr; Most Invasive):</strong> Manual &rarr; Logical &rarr; File System &rarr; Physical &rarr; Chip-Off / JTAG (tools: Cellebrite UFED, <span class="kw">XRY / XAMN</span>).</li>
+                <li><strong>Android vs. iOS:</strong> Android allows SQLite/ADB/SD card extraction; iOS relies heavily on APFS full-disk encryption + iTunes/Finder backups &amp; keychain/plist extraction. Always place live phones in a <span class="kw">Paraben StrongHold / Faraday bag</span>!</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B.7: BONUS PRACTICE QUESTIONS -->
+        <section id="sec-b-7" class="study-section">
+          <div class="study-section-header">
+            <div>
+              <h2>B.7 Bonus All-Chapters Practice Questions (20 Marks)</h2>
+              <div class="slide-ref">Covers Graphics Hex Repair, Steganography, Hardware/Boot, Scripting &amp; Mobile/Email</div>
+            </div>
+          </div>
+
+          <div class="exam-toolbar">
+            <span><strong>Instructions:</strong> Quick cross-syllabus check covering non-core chapters.</span>
+            <button id="toggle-all-answers" class="btn btn-primary" type="button">Show All Model Answers</button>
+          </div>
+
+          <article class="question-card">
+            <div class="q-header">
+              <span class="q-title">ALL-CHAPTERS BONUS SET &mdash; Weeks 1, 3, 6, 8, 9, 10 &amp; 11</span>
+              <span class="marks-badge">[Total: 20 marks]</span>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>a.</strong> In the EMTS kayak theft investigation, a recovered JPEG image fails to open because its first 4 hex bytes were altered to <code>7A 7A 7A 7A</code> (ASCII <code>zFIF</code>). Give the standard JPEG hex header and EOI footer signatures, state how to search unallocated space &amp; repair it, and distinguish <strong>Header-Footer Carving</strong> from <strong>Bifragment Gap Carving</strong>.
+                </div>
+                <span class="marks-badge">[6 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>JPEG Hex Signatures <span class="scheme-tag">2 marks</span>:</strong> Standard JFIF header = <code>FF D8 FF E0 00 10</code> with ASCII <code>JFIF</code> (<code>4A 46 49 46</code>) at offset 6; Exif = <code>FF D8 FF E1</code>; Footer (EOI) = <code>FF D9</code>.</li>
+                    <li><strong>Repair Procedure <span class="scheme-tag">2 marks</span>:</strong> Search unallocated space for <code>FIF</code> in ProDiscover (filtering false positives), then patch offset <code>0</code> back to <code>FF D8 FF E0</code> and offset <code>6</code> back to <code>4A</code> (<code>J</code>) using <span class="kw">WinHex</span>.</li>
+                    <li><strong>Carving Methods <span class="scheme-tag">2 marks</span>:</strong> Header-Footer works on contiguous deleted files (<code>FF D8 &rarr; FF D9</code>); Bifragment Gap Carving recovers non-contiguous fragmented files split across non-adjacent clusters.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>b.</strong> Differentiate between <strong>Insertion</strong> and <strong>Substitution (LSB)</strong> steganography, and give <strong>TWO (2)</strong> steganalysis clues an examiner checks for.
+                </div>
+                <span class="marks-badge">[4 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [4 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>Insertion vs. LSB Substitution <span class="scheme-tag">2 marks</span>:</strong> Insertion appends hidden data inside file/HTML structure without altering display (e.g., <code>&lt;input type=&quot;hidden&quot;&gt;</code>); Substitution alters the least significant 2 bits of image pixel bytes to carry payload bits invisibly.</li>
+                    <li><strong>2 Steganalysis Clues <span class="scheme-tag">2 marks</span>:</strong> (1) Identical-looking carrier photos producing different SHA-256 hash values; (2) Discovery of steganography utilities or anomalous file size/statistical noise.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>c.</strong> Explain why an investigator changes the <strong>CMOS/BIOS boot sequence</strong> before acquiring an unknown PC, and state the forensic purpose of <code>RoadMASSter 3</code>, <code>UltraBlock Card Reader</code>, Python <code>Pillow</code>, and PowerShell <code>Get-Acl</code>.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>BIOS Boot Rule <span class="scheme-tag">1 mark</span>:</strong> Forces the PC to boot from a read-only forensic CD/USB so booting Windows doesn't alter suspect drive timestamps or unallocated data.</li>
+                    <li><strong>Tools &amp; Commands <span class="scheme-tag">4 marks (1m each)</span>:</strong> <code>RoadMASSter 3</code> (portable imager supporting SCSI/legacy interfaces); <code>UltraBlock</code> (write-blocked flash card reader); Python <code>Pillow</code> (<code>_getexif()</code> camera metadata); PowerShell <code>Get-Acl</code> (file owner &amp; Read/Write/Execute permissions).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="subpart">
+              <div class="subpart-row">
+                <div class="subpart-text">
+                  <strong>d.</strong> State the <strong>7 layers of the OSI Model</strong> using the lecture mnemonic, explain how an investigator finds the <strong>true sender IP</strong> in forged emails, and list <strong>THREE (3)</strong> mobile evidence sources preserved inside a Faraday bag.
+                </div>
+                <span class="marks-badge">[5 marks]</span>
+              </div>
+              <details class="answer-box">
+                <summary>View Model Answer &amp; Marking Scheme [5 marks]</summary>
+                <div class="answer-content">
+                  <ul>
+                    <li><strong>OSI 7 Layers <span class="scheme-tag">2 marks</span>:</strong> Physical &rarr; Data Link &rarr; Network &rarr; Transport &rarr; Session &rarr; Presentation &rarr; Application (<em>All People Seem To Need Data Processing</em>).</li>
+                    <li><strong>Email Tracing <span class="scheme-tag">1.5 marks</span>:</strong> Export raw header (<code>OutlookHeader.txt</code>), read <code>Received:</code> lines bottom-to-top to extract originating IP &amp; <code>ESMTP</code> ID, and trace ownership via <code>arin.net</code>/<code>internic.com</code>.</li>
+                    <li><strong>3 Mobile Evidence Sources <span class="scheme-tag">1.5 marks</span>:</strong> Any 3 of: SIM card, 5 mobile logs, contacts/phone books, and text messages.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
