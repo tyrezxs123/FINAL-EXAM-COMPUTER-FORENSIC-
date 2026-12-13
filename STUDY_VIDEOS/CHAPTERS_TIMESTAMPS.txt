@@ -1,0 +1,32 @@
+TEB3213 / TFB2143 - COMPUTER FORENSIC VIDEO CHAPTERS
+Master Video: TEB3213_Computer_Forensic_Full_Exam_Mastery.mp4 (Total Duration: 32:00)
+========================================================================
+
+00:00 - Chapter 1 (Q1): Investigation Process, Team Prep & Evidence Handling (04:38)
+  File: Ch01_Q1_Investigation_Process_Team_and_Evidence_Handling.mp4
+  Focus: Question 1 Focus | 20 Marks | Weeks 1, 2, 3 & 5
+
+04:38 - Chapter 2 (Q2): 3 Core Principles, Diagrams, FTK Imager, Autopsy & Volatility (05:30)
+  File: Ch02_Q2_Principles_Diagrams_Tools_and_Hashing.mp4
+  Focus: Question 2 Focus | 20 Marks | Weeks 3, 6, 7, 11 & Lab 5
+
+10:08 - Chapter 3 (Q3): Cyber Attacks, Threat Model, Cloud Verification & Data Privacy (03:56)
+  File: Ch03_Q3_Cyber_Attacks_Threat_Model_and_Cloud_Privacy.mp4
+  Focus: Question 3 Focus | 20 Marks | Weeks 1, 2, 10 & Lab 8
+
+14:04 - Chapter 4 (Q4): Police Arrival, Forensic Standards & Innocent Suspects (04:12)
+  File: Ch04_Q4_Police_Arrival_Standards_and_Innocent_Suspects.mp4
+  Focus: Question 4 Focus | 20 Marks | Weeks 5, 11 & Labs 7 & 9
+
+18:16 - Chapter 5 (Q5 Part 1): Storage Blocks Deep Dive & File Systems (04:42)
+  File: Ch05_Q5_Part1_Storage_Blocks_Deep_Dive_and_File_Systems.mp4
+  Focus: Question 5 Focus (User Requested Deep Dive) | Weeks 3, 5, 6, 7
+
+22:58 - Chapter 6 (Q5 Part 2): Windows Registry Deep Dive & Labs 8–9 (03:29)
+  File: Ch06_Q5_Part2_Windows_Registry_and_Labs_8_and_9.mp4
+  Focus: Question 5 Focus | Weeks 5, 7 & Last 2 Labs (Lab 8 & Lab 9)
+
+26:27 - Chapter 7 (All Remaining Chapters): Complete Weeks 1–11 Compendium (05:33)
+  File: Ch07_All_Remaining_Chapters_Weeks_1_to_11.mp4
+  Focus: Complete Syllabus Backup | Cyber Laws, Hardware, Graphics, Python, Network & Mobile
+

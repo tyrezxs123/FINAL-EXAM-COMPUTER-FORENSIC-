@@ -1,0 +1,8 @@
+# Exclude heavy MP4 binaries so GitHub pushes stay fast (keep locally for offline player)
+*.mp4
+ANIMATED_VIDEOS/
+
+# Build scripts & Python bytecode cache
+STUDY_VIDEOS/_scripts/
+__pycache__/
+*.pyc

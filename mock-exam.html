@@ -99,6 +99,10 @@
               <li><strong>Presentation <span class="scheme-tag">1 mark</span>:</strong> Deliver an objective report featuring a non-technical Incident Summary for judge/jury + full hash/custody documentation.</li>
               <li><strong>Sequence Integrity <span class="scheme-tag">1 mark</span>:</strong> Explain explicitly why Collection &amp; Preservation strictly precede Examination/Analysis so original data stays unaltered.</li>
             </ol>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Your lecturer's voice note stresses: <em>&ldquo;Data collection comes first, then the rest of the steps follow.&rdquo;</em> Explicitly writing that you <strong>never analyze original media</strong> guarantees the 6th sequencing mark.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -115,6 +119,10 @@
           <div class="answer-content">
             <p><strong>Public vs. Private (4m):</strong> Public = law enforcement requiring probable cause &amp; Search Warrants across Complaint &rarr; Investigation &rarr; Prosecution (2m); Private = corporate team following internal warning banners / no-expectation-of-privacy policies, keeping teams small &amp; confidential (2m).</p>
             <p><strong>3 Handling Mistakes (4m — ~1.3m each):</strong> (1) Unauthorized oversized 5-person group violating confidentiality; (2) Zero scene photos + directly opening/modifying files on original C: drive altering MACB timestamps &amp; unallocated space; (3) Copying onto personal USB (logical copy, misses deleted files, zero SHA-256 hashes or Chain of Custody).</p>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Notice how each mistake states both <strong>what went wrong</strong> AND <strong>the exact procedural/technical rule violated</strong> (confidentiality, MACB timestamps, unallocated space, CoC) &mdash; required for full marks in Jan 26 Q1-style grading.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -134,6 +142,10 @@
               <li><strong>Forensics vs. Cyber Security <span class="scheme-tag">2 marks</span>:</strong> Cyber Security proactively prevents intrusion; Computer Forensics reactively acquires &amp; proves past events legally for court.</li>
               <li><strong>Cryptography vs. Steganography <span class="scheme-tag">2 marks</span>:</strong> Cryptography hides meaning via ciphertext (<code>bids.7z</code> visibility remains obvious); Steganography conceals the <em>existence</em> of hidden messages inside normal carrier images.</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Don't mix up hiding <em>meaning</em> (Cryptography) with hiding <em>existence</em> (Steganography). Pair missing Chain of Custody/hashes directly with failing authenticity &amp; integrity so a judge excludes the exhibit.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -160,6 +172,10 @@
               <li><strong>3 Core Principles <span class="scheme-tag">3 marks</span>:</strong> (1) Securing the Crime Scene; (2) Limiting Evidence Interaction; (3) Maintaining Chain of Custody.</li>
               <li><strong>Week 11 Slide 20 Flowchart <span class="scheme-tag">7 marks</span>:</strong> Shared Identification (Victim interview &rarr; Mobile or PC? &rarr; Verify Crime &rarr; Resources &rarr; Trusted Tools &rarr; Plans) [2m] &rarr; Mobile single stream (<code>XRY &rarr; Hash &rarr; XAMN</code>) [2m] vs. Computer dual stream (Volatile <code>FTK Imager &rarr; Hash &rarr; Volatility</code> + Non-Volatile <code>FTK Imager &rarr; Hash &rarr; Autopsy</code>) [2m] &rarr; Shared Final Report [1m].</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">This diagram appeared for 15 marks in both May 24 and May 25. Examiners award marks specifically for the <strong>5 exact tool names</strong> (<code>XRY</code>, <code>XAMN</code>, <code>FTK Imager</code>, <code>Volatility</code>, <code>Autopsy</code>) and noting that Computer splits into two parallel streams.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -179,6 +195,10 @@
               <li><strong>FTK Imager RAM Steps <span class="scheme-tag">2 marks</span>:</strong> Connect sterile external drive &rarr; <em>File &rarr; Capture Memory</em> &rarr; set external destination &amp; <code>memdump.mem</code> (+ pagefile) &rarr; verify SHA-256 via <code>certutil</code> / <code>fc</code>.</li>
               <li><strong>Imaging vs. Cloning <span class="scheme-tag">2 marks</span>:</strong> Imaging creates verifiable non-bootable container files (<code>.E01/.dd</code>) storing metadata &amp; hashes; Cloning creates an immediately bootable physical drive copy.</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Pulling the plug wipes RAM (encryption keys/fileless malware); pairing FTK Imager's <em>Capture Memory</em> menu steps with Lab 5's <code>certutil</code> + <code>fc</code> rehash check locks in every mark.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -197,6 +217,10 @@
               <li><strong>Volatility Anomaly <span class="scheme-tag">2 marks</span>:</strong> Genuine <code>svchost.exe</code> runs from <code>C:\Windows\System32</code> spawned by <code>services.exe</code>; launching from <code>AppData\Roaming</code> under <code>explorer.exe</code> signals masquerading malware (follow up with <code>netscan</code>, <code>cmdline</code>, <code>malfind</code>).</li>
               <li><strong>SHA-256 Mismatch <span class="scheme-tag">2 marks</span>:</strong> Proves the working image was modified during mounting (OS indexing/antivirus writes without read-only/write-blocker), rendering that working copy inadmissible &rarr; discard and re-copy from the verified sealed backup.</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Never call a hash mismatch &ldquo;minor alteration&rdquo; &mdash; due to the avalanche effect, even a 1-bit write voids working-copy integrity until you revert to the sealed master backup and mount strictly read-only.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -231,6 +255,10 @@
               <li><strong>Active Attacks <span class="scheme-tag">2 marks</span>:</strong> Modify streams or disrupt service (any 2: <em>Masquerade</em>, <em>Replay Attack</em>, <em>Modification</em>, <em>DoS</em>).</li>
               <li><strong>Phishing vs. Pharming <span class="scheme-tag">2 marks</span>:</strong> Phishing deceives users via fake email links; Pharming poisons DNS so legitimate domains redirect to spoofed servers.</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Think: <em>Passive = eavesdropping through a wall</em> (prevent via encryption); <em>Active = forging or cashing a check twice</em> (detect via hashes/logs).</p>
+            </div>
           </div>
         </details>
       </div>
@@ -249,6 +277,10 @@
               <li><strong>Triangle &amp; Risk Formula <span class="scheme-tag">3 marks</span>:</strong> Triangle linking Threat (Actor) &harr; Vulnerability (excess permissions/shared links) &harr; Asset (research blueprints across OneDrive/Dropbox/Email/shared drive) around <code>Risk = Threats &times; Vulnerabilities</code>.</li>
               <li><strong>4 Key Entities <span class="scheme-tag">3 marks</span>:</strong> Student(s), Lecturer/Research Lead, University (UTP IT &amp; Policy), and External Parties (industry visitor / cloud vendors / public).</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Your lecturer's voice note literally instructs: <em>&ldquo;Draw the triangle!&rdquo;</em> and lists <em>Student, Lecturer, University, External Parties</em>. Always sketch and label all 3 corners visibly.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -268,6 +300,10 @@
               <li><strong>Data Still There? (2m):</strong> Check OneDrive/Dropbox version history &amp; cloud Recycle Bin + Autopsy unallocated/slack carving.</li>
               <li><strong>Privacy &amp; Storage (2m):</strong> Protect both internal UTP &amp; external third-party data under clear policies; store evidence locally offline &amp; encrypted (never open shared drives!), with write-blockers + 2 copies (1 offsite).</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Zero-trust forensic verification pairs SHA-256 baseline matching with Autopsy sync/LNK/browser logs and cloud/proxy audit trails; Week 2 S12 forbids storing acquired evidence on shared network drives.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -296,6 +332,10 @@
               <li><strong>Collect <span class="scheme-tag">2 marks</span>:</strong> Capture volatile RAM first; isolate smartphone immediately in Faraday / Paraben StrongHold bag; image critical shared servers onsite if seizure harms innocent business operations.</li>
               <li><strong>Package &amp; Transport <span class="scheme-tag">2 marks</span>:</strong> Anti-static/tamper-evident bags away from heat/magnets + signed Chain of Custody.</li>
             </ol>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Q4 explicitly requires <strong>both sides</strong>: mentioning only digital collection without HAZMAT, sticky notes, AFIS fingerprints, door badges, and CCTV loses half the marks.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -315,6 +355,10 @@
               <li><strong>SWGDE <span class="scheme-tag">1.5 marks</span>:</strong> Defines validated lab standards for recovering and examining digital media consistently.</li>
               <li><strong>FRE Hearsay <span class="scheme-tag">2.5 marks</span>:</strong> Computer-Generated records (automated DHCP/SSH/firewall logs) qualify as hearsay exceptions when systems work properly; Computer-Stored records (human-authored emails/docs) require corroborating testimony/business-record proof.</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">The split between <em>Computer-Generated</em> and <em>Computer-Stored</em> records was highlighted in cyan on Week 5 Slide 23 &mdash; naming both exact terms earns the full hearsay distinction marks.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -334,6 +378,10 @@
               <li><strong>Plain View Doctrine <span class="scheme-tag">1.5 marks</span>:</strong> Allows warrantless seizure only if officer is lawfully present, uses unenhanced ordinary senses, and sees contraband strictly by chance.</li>
               <li><strong>Protecting Innocent Suspects <span class="scheme-tag">3 marks</span>:</strong> Remember <code>username &ne; person</code> &amp; <code>badge swipe &ne; holder</code>: (1) Correlate PC unlock Event <code>4801</code> &amp; USB copy against physical door-card logs + <strong>CCTV footage</strong> (Lab 9); (2) Check SSH logs for odd-hour brute-forcing, shared source ports, or broken chronological timestamps indicating tampering (Lab 7).</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Covering <strong>both</strong> meanings of &ldquo;innocent&rdquo; &mdash; filtering commingled innocent files via Limiting Phrases (Week 5) AND exonerating wrongly accused account holders via CCTV/SSH log corroboration (Labs 7 &amp; 9) &mdash; covers every possible angle.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -357,6 +405,10 @@
           <summary>View Model Answer &amp; Marking Scheme [6 marks]</summary>
           <div class="answer-content">
             <p>1 mark each: (1) <strong>Sector</strong> = smallest physical disk unit (512B/4KB); (2) <strong>Cluster</strong> = OS allocation block grouping consecutive sectors; (3) <strong>LCN</strong> = sequential cluster index from 0 used by <code>$MFT</code>; (4) <strong>MBR</strong> = Sector 0 holding partition table (<code>0x01BE</code>, max 4 primary / 3 primary + 1 extended) + boot signature <code>55 AA</code>; (5) <strong>File Slack</strong> = unused tail inside an allocated cluster holding old data fragments; (6) <strong>Unallocated Space</strong> = free clusters where deleted files remain intact for carving until overwritten.</p>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Keep Sector (hardware 512B) distinct from Cluster (OS allocation block), and link LCN + MBR <code>0x01BE</code> + Unallocated carving directly to how deleted files survive.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -375,6 +427,10 @@
               <li><strong>File Systems <span class="scheme-tag">4 marks</span>:</strong> FAT32 (allocation table, 4 GB limit, local time); exFAT (flash/SD, large files); NTFS (<code>$MFT</code>, UTC, ACLs, EFS, ADS, journaling); HFS+ / APFS (Mac legacy vs. SSD-optimized encrypted APFS; Intel Mac Boot Camp can also host NTFS).</li>
               <li><strong>8-Hour Mismatch <span class="scheme-tag">2 marks</span>:</strong> NTFS stores UTC while FAT32 uses local UTC+8 (or clock skew/timestomping &mdash; verify via Registry <code>TimeZoneInformation</code> and <code>$MFT</code> <code>$STANDARD_INFORMATION</code> vs. <code>$FILE_NAME</code>).</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">This exact 8-hour gap was tested in Sep 25 Q2b(iii). Always state both timezone storage differences (UTC vs. UTC+8) AND how <code>$MFT</code> checks rule out timestomping.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -394,6 +450,10 @@
               <li><strong>2 USB Keys + Event IDs <span class="scheme-tag">2.5 marks</span>:</strong> <code>USBSTOR</code> (vendor/model/serial #) + <code>MountedDevices</code> (drive letter mapping) + Event IDs <code>4624</code> (logon), <code>4801</code> (unlock), <code>4663</code> (file access).</li>
               <li><strong>Lab 8 Browser Workflow <span class="scheme-tag">2 marks</span>:</strong> Parse Chrome/Edge SQLite <code>History</code> with NirSoft <code>BrowsingHistoryView</code> after running <code>Get-ChildItem -Recurse -Filter History .\Image | Get-FileHash -Algorithm SHA256</code> before &amp; after analysis; corroborate search queries with proxy/USB evidence.</li>
             </ul>
+            <div class="card card-tip" style="margin:0.65rem 0 0;">
+              <div class="card-title">Why / Examiner Explanation</div>
+              <p style="margin:0;">Week 7 Slide 11 highlighted all 7 hive paths in yellow, and your tips target the &ldquo;two USB keys&rdquo; (<code>USBSTOR</code> + <code>MountedDevices</code>) plus Labs 8–9 commands and Event IDs (<code>4624/4801/4663</code>).</p>
+            </div>
           </div>
         </details>
       </div>
