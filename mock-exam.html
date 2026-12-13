@@ -103,6 +103,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Your lecturer's voice note stresses: <em>&ldquo;Data collection comes first, then the rest of the steps follow.&rdquo;</em> Explicitly writing that you <strong>never analyze original media</strong> guarantees the 6th sequencing mark.</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">Before opening <code>invoices.xlsx</code>, the forensic specialist photographs the live monitor, captures 16 GB of RAM onto a sterile external SSD, images the PC drive via a hardware write-blocker (<code>SHA-256: 9F4C...</code>), seals the original HDD in a vault, and inspects only a verified clone inside Autopsy.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -122,6 +126,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Notice how each mistake states both <strong>what went wrong</strong> AND <strong>the exact procedural/technical rule violated</strong> (confidentiality, MACB timestamps, unallocated space, CoC) &mdash; required for full marks in Jan 26 Q1-style grading.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">Double-clicking <code>invoices.xlsx</code> on <code>C:</code> immediately overwrites its <strong>Last Accessed</strong> timestamp and lets Windows write temporary lock files (<code>~$invoices.xlsx</code>) into clusters that may hold previously deleted supplier bid drafts; meanwhile, one of the 4 unvetted coworkers leaks rumors of the investigation.</p>
             </div>
           </div>
         </details>
@@ -145,6 +153,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Don't mix up hiding <em>meaning</em> (Cryptography) with hiding <em>existence</em> (Steganography). Pair missing Chain of Custody/hashes directly with failing authenticity &amp; integrity so a judge excludes the exhibit.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;"><code>bids.7z</code> is clearly flagged as an encrypted archive requiring a password (<strong>Cryptography</strong>), whereas <code>convocation_flyer.jpg</code> looks like a normal 4 MB campus photo on screen while hiding secret bidder prices inside the last 2 least-significant bits of its pixel bytes (<strong>Steganography</strong>).</p>
             </div>
           </div>
         </details>
@@ -176,6 +188,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">This diagram appeared for 15 marks in both May 24 and May 25. Examiners award marks specifically for the <strong>5 exact tool names</strong> (<code>XRY</code>, <code>XAMN</code>, <code>FTK Imager</code>, <code>Volatility</code>, <code>Autopsy</code>) and noting that Computer splits into two parallel streams.</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">In an insider leak involving both a smartphone and an office laptop: the phone goes through the single Mobile branch (<code>XRY</code> extraction &rarr; <code>SHA-256</code> hash &rarr; <code>XAMN</code> WhatsApp review), while the laptop splits in two (<code>FTK Imager</code> RAM capture &rarr; <code>Volatility</code> AND <code>FTK Imager</code> disk image &rarr; <code>Autopsy</code>) before combining into one court Report.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -199,6 +215,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Pulling the plug wipes RAM (encryption keys/fileless malware); pairing FTK Imager's <em>Capture Memory</em> menu steps with Lab 5's <code>certutil</code> + <code>fc</code> rehash check locks in every mark.</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">A suspect uses BitLocker full-disk encryption and runs a PowerShell payload purely in memory. Capturing <code>E:\memdump.mem</code> via FTK Imager before shutdown recovers the BitLocker volume master key from RAM, whereas pulling the plug first locks the investigator out of the encrypted SSD forever.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -220,6 +240,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Never call a hash mismatch &ldquo;minor alteration&rdquo; &mdash; due to the avalanche effect, even a 1-bit write voids working-copy integrity until you revert to the sealed master backup and mount strictly read-only.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">Running <code>netscan</code> on PID <code>918</code> reveals an active <code>SYN_SENT</code> connection to attacker C2 IP <code>185.22.4.9:443</code>; meanwhile, discarding the altered image copy whose hash flipped from <code>A5F6...</code> to <code>93B4...</code> and restoring the sealed backup preserves clean court admissibility.</p>
             </div>
           </div>
         </details>
@@ -259,6 +283,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Think: <em>Passive = eavesdropping through a wall</em> (prevent via encryption); <em>Active = forging or cashing a check twice</em> (detect via hashes/logs).</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">An attacker sniffing campus Wi-Fi to count when OneDrive uploads spike performs <strong>Traffic Analysis (Passive)</strong>; an attacker who sends a forged UTP HR email linking to <code>utp-login-portal.com</code> performs <strong>Phishing (Active)</strong>, while poisoning DNS so <code>onedrive.com</code> itself resolves to a rogue IP is <strong>Pharming</strong>.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -280,6 +308,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Your lecturer's voice note literally instructs: <em>&ldquo;Draw the triangle!&rdquo;</em> and lists <em>Student, Lecturer, University, External Parties</em>. Always sketch and label all 3 corners visibly.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">On your triangle: Top corner = <strong>Threat</strong> (external visitor / compromised student login), Left corner = <strong>Vulnerability</strong> (Anyone-with-link sharing on OneDrive/Dropbox &amp; unmonitored email forwarding), Right corner = <strong>Asset</strong> (faculty research CAD blueprints); Center = <code>Risk = Threats &times; Vulnerabilities</code>.</p>
             </div>
           </div>
         </details>
@@ -303,6 +335,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Zero-trust forensic verification pairs SHA-256 baseline matching with Autopsy sync/LNK/browser logs and cloud/proxy audit trails; Week 2 S12 forbids storing acquired evidence on shared network drives.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">If Student A claims they never touched <code>Blueprint_Final.dwg</code>, yet OneDrive audit logs show an upload from external IP <code>175.139.x.x</code>, Autopsy shows the file synced locally, and its SHA-256 digest (<code>8C1A...</code>) matches the lecturer's master blueprint identically, the logs refute the student's claim cleanly.</p>
             </div>
           </div>
         </details>
@@ -336,6 +372,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Q4 explicitly requires <strong>both sides</strong>: mentioning only digital collection without HAZMAT, sticky notes, AFIS fingerprints, door badges, and CCTV loses half the marks.</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">Officers bag the sticky note reading <code>Pass#2026!</code> for handwriting/AFIS fingerprint comparison, slip the unlocked desk iPhone into a Paraben StrongHold Faraday bag to stop remote iCloud wipe, pull hallway CCTV showing who entered at 08:50, and image the shared server onsite so 50 innocent staff aren't shut down.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -359,6 +399,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">The split between <em>Computer-Generated</em> and <em>Computer-Stored</em> records was highlighted in cyan on Week 5 Slide 23 &mdash; naming both exact terms earns the full hearsay distinction marks.</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">An automatic door-badge timestamp or firewall NAT log created by the server itself (<strong>Computer-Generated</strong>) is admitted as an exception to hearsay once system clock accuracy is verified; a colleague's email saying <em>&ldquo;Sarah leaked the file&rdquo;</em> (<strong>Computer-Stored</strong>) requires witness testimony in court.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -381,6 +425,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Covering <strong>both</strong> meanings of &ldquo;innocent&rdquo; &mdash; filtering commingled innocent files via Limiting Phrases (Week 5) AND exonerating wrongly accused account holders via CCTV/SSH log corroboration (Labs 7 &amp; 9) &mdash; covers every possible angle.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">Just like <strong>Lab 9</strong>, seeing <code>meiling</code> unlock <code>PC-SALES-07</code> at <code>12:41</code> looks damning &mdash; until physical access logs show Mei Ling swiped out at <code>12:31</code>, IT tech Daniel swiped in at <code>12:39</code>, and hallway CCTV proves Mei Ling was outside at lunch.</p>
             </div>
           </div>
         </details>
@@ -409,6 +457,10 @@
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Keep Sector (hardware 512B) distinct from Cluster (OS allocation block), and link LCN + MBR <code>0x01BE</code> + Unallocated carving directly to how deleted files survive.</p>
             </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">Saving a 1 KB text file inside a 4 KB NTFS cluster (LCN <code>#42</code>) occupies only 1 KB of active data, leaving <strong>3 KB of File Slack Space</strong> holding old deleted fragments. Emptying Recycle Bin later turns LCN <code>#42</code> into <strong>Unallocated Space</strong> while keeping all 1 KB intact until overwritten.</p>
+            </div>
           </div>
         </details>
       </div>
@@ -430,6 +482,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">This exact 8-hour gap was tested in Sep 25 Q2b(iii). Always state both timezone storage differences (UTC vs. UTC+8) AND how <code>$MFT</code> checks rule out timestomping.</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">If an investigator plugs a FAT32 USB in Kuala Lumpur at <code>16:00 MYT (UTC+8)</code>, the USB stamps <code>16:00</code> while NTFS <code>$MFT</code> records <code>08:00 UTC</code> &mdash; an exact 8-hour offset. Checking <code>TimeZoneInformation</code> (<code>Malay Peninsula Standard Time</code>) confirms it is a normal timezone difference rather than timestomping.</p>
             </div>
           </div>
         </details>
@@ -453,6 +509,10 @@
             <div class="card card-tip" style="margin:0.65rem 0 0;">
               <div class="card-title">Why / Examiner Explanation</div>
               <p style="margin:0;">Week 7 Slide 11 highlighted all 7 hive paths in yellow, and your tips target the &ldquo;two USB keys&rdquo; (<code>USBSTOR</code> + <code>MountedDevices</code>) plus Labs 8–9 commands and Event IDs (<code>4624/4801/4663</code>).</p>
+            </div>
+            <div class="card card-example" style="margin:0.55rem 0 0;">
+              <div class="card-title">&#128269; Concrete Example</div>
+              <p style="margin:0;">In <strong>Lab 9</strong>, Event <code>4801</code> shows unlock at <code>12:41</code>, <code>USBSTOR</code> reveals <code>KINGSTON 16GB</code> serial <code>0019E0...</code>, <code>MountedDevices</code> maps it to drive <code>E:</code>, and Event <code>4663</code> records file access on <code>Price_List_2027.xlsx</code> &mdash; while <strong>Lab 8</strong> checks <code>History</code> hashes via <code>Get-FileHash</code> before attributing web uploads.</p>
             </div>
           </div>
         </details>
